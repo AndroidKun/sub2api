@@ -1,0 +1,43 @@
+backend/internal/service/account_demotion_service.go
+  s_31663b988fa2ef::t_09c3ca9ebe0fce 556
+  s_31663b988fa2ef::t_94b17577b405d6 500
+  s_31663b988fa2ef::t_c0a4e573ffd40a 146
+  s_31663b988fa2ef::t_83f3f37bde84d1 17
+  s_31663b988fa2ef::t_787e28a3821b15 358
+  s_31663b988fa2ef::t_9e55454e0d5274 107,116,122
+  s_31663b988fa2ef::t_e12b8d3f0345b7 226-279,281-357,359-426,428-499,501-528,530-539,541-548,550-555,557-562,564-565,567-589
+  s_31663b988fa2ef::t_a7aecbc6896015 280
+  s_31663b988fa2ef::t_ba8393a8c0dc2d 427
+  s_31663b988fa2ef::t_1d8393119197f9 529
+  s_31663b988fa2ef::t_f363c91ac83957 563,566
+  s_31663b988fa2ef::t_b2ab1c83fab8bc 549
+  s_31663b988fa2ef::t_95ed279b366989 1-16,18-95,97-106,108-115,117-121,123-145,147-152,154-225
+  s_31663b988fa2ef::t_394174bd41c6e4 96
+  s_31663b988fa2ef::t_1bf4c06e204605 153
+  s_31663b988fa2ef::t_9c3336abf21f62 540
+backend/internal/service/wire.go
+  s_31663b988fa2ef::t_59ece8cdaea6a1 688-700
+  s_31663b988fa2ef::t_e021dd7eb06c4a 951
+backend/internal/config/config.go
+  s_31663b988fa2ef::t_59c3f974f1ec93 1756-1793
+  s_31663b988fa2ef::t_5818c53aa88d8e 2460-2471
+  s_31663b988fa2ef::t_db9735637fe7e3 1735-1737
+  s_31663b988fa2ef::t_43900bdffd310a 1794-1795
+  s_31663b988fa2ef::t_cc4066a3cd845e 2472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "32a7418a582623fa211f2dc08628d3c7ca38334e",
+  "prompts": {},
+  "sessions": {
+    "s_31663b988fa2ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "adcf928c-baa0-47c5-ae31-deee59962378",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
