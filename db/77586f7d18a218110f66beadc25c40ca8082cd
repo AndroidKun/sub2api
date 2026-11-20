@@ -1,0 +1,32 @@
+backend/cmd/server/wire_gen.go
+  s_2c2bf1981320a3::t_4ca5867d0b89fe 364-365,455,527-529
+  s_2c2bf1981320a3::t_6ea1cd600844bb 530-532
+backend/cmd/server/wire.go
+  s_2c2bf1981320a3::t_360d481a6a1c4f 137
+  s_2c2bf1981320a3::t_c3493d78b8d75c 210-215
+Dockerfile.localbuild
+  s_2c2bf1981320a3::t_eade8240901d7c 1-161
+backend/go.sum
+  s_2c2bf1981320a3::t_a3c5216415ed16 260-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "db77586f7d18a218110f66beadc25c40ca8082cd",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_2c2bf1981320a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "435a6e45-4976-4e4f-be0e-61a4eef45418",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
