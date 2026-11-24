@@ -1,0 +1,165 @@
+backend/internal/service/gateway_count_tokens.go
+  aea782f1958b6d52 459,613
+backend/internal/service/openai_gateway_passthrough.go
+  aea782f1958b6d52 14-15,696,849-1010,1118-1177
+frontend/src/types/index.ts
+  aea782f1958b6d52 1287,1624,1645
+backend/internal/service/openai_images.go
+  aea782f1958b6d52 950
+backend/internal/repository/account_repo_grok_managed_extra_test.go
+  aea782f1958b6d52 145-146,155
+backend/internal/service/crs_sync_service.go
+  aea782f1958b6d52 1166,1184-1187
+frontend/src/i18n/locales/zh/admin/ops.ts
+  aea782f1958b6d52 365-370
+backend/internal/service/gateway_upstream_request.go
+  aea782f1958b6d52 235
+backend/internal/server/routes/gateway_key_billing_test.go
+  aea782f1958b6d52 38-49,59,63-65,90-92,94,141,153,167-168,173-232,234
+backend/internal/service/openai_alpha_search.go
+  aea782f1958b6d52 286,427
+backend/internal/service/account_service.go
+  aea782f1958b6d52 139-146,148
+backend/internal/service/upstream_billing_probe.go
+  aea782f1958b6d52 20-21,28,35-38,77-78,266,618,623-632,634,640,656,660,665,668,675,677-682,693,700,703,706-707,710,713,716,719-734,737-798,807,829-833,885,896,902
+backend/internal/service/error_passthrough_runtime.go
+  aea782f1958b6d52 3-6,48-63,76-91,98,101,103,123
+backend/internal/service/command_code_usage.go
+  aea782f1958b6d52 185
+backend/internal/service/openai_gateway_grok.go
+  aea782f1958b6d52 1601
+frontend/src/i18n/locales/en/admin/ops.ts
+  aea782f1958b6d52 365-370
+backend/internal/service/openai_gateway_forward.go
+  aea782f1958b6d52 1548
+backend/internal/service/upstream_billing_probe_multiplatform_test.go
+  aea782f1958b6d52 121-156
+frontend/src/api/admin/accounts.ts
+  aea782f1958b6d52 1053-1069,1210
+backend/internal/repository/account_repo.go
+  aea782f1958b6d52 64,453,462,464,470,499,526,528,551-562,625,681-682,705,730,742,762-763,769-787,2968,2975,2980,2987,2998,3006,3063-3066,3077
+backend/internal/handler/admin/account_handler.go
+  aea782f1958b6d52 139,161,1067,1200
+backend/internal/service/grok_audio.go
+  aea782f1958b6d52 89,180,285
+backend/internal/service/upstream_models.go
+  aea782f1958b6d52 1094,1165,1247,1308
+backend/internal/server/routes/admin.go
+  aea782f1958b6d52 373
+backend/internal/service/admin_service.go
+  aea782f1958b6d52 423,457
+frontend/src/i18n/locales/zh/admin/accounts.ts
+  aea782f1958b6d52 189-196,1045-1063
+backend/internal/service/account_header_override_vars.go
+  aea782f1958b6d52 1-334
+backend/internal/service/account_header_override_vars_test.go
+  aea782f1958b6d52 1-379
+backend/internal/service/gateway_service.go
+  aea782f1958b6d52 1436
+backend/internal/service/openai_gateway_messages_anthropic_native.go
+  aea782f1958b6d52 230
+backend/internal/service/grok_observed_models.go
+  aea782f1958b6d52 155
+backend/internal/service/account_header_override.go
+  aea782f1958b6d52 4,168,171-174,181-185,202-212,268-271
+backend/internal/service/cline_usage.go
+  aea782f1958b6d52 82
+backend/internal/service/ops_upstream_context.go
+  aea782f1958b6d52 471-476,513-514
+backend/go.mod
+  aea782f1958b6d52 29
+backend/internal/service/upstream_billing_probe_test.go
+  aea782f1958b6d52 118,130-135,1312-1375
+backend/internal/repository/account_repo_upstream_billing_probe_update_test.go
+  aea782f1958b6d52 84-85,94,175-176,185,214-215,226,374-375,401
+backend/internal/service/cn_provider_balance_service.go
+  aea782f1958b6d52 159
+frontend/src/i18n/locales/en/admin/accounts.ts
+  aea782f1958b6d52 343-350,933-951
+backend/internal/repository/account_repo_upstream_billing_probe_cas_test.go
+  aea782f1958b6d52 45,78,102,127,162,180,203
+backend/internal/repository/account_repo_opencode_go_usage_test.go
+  aea782f1958b6d52 79,192,194
+backend/internal/handler/admin/account_upstream_billing_probe_test.go
+  aea782f1958b6d52 23,28-39
+backend/internal/server/api_contract_test.go
+  aea782f1958b6d52 1911
+backend/internal/service/openai_ws_pool.go
+  aea782f1958b6d52 94-96,2375-2376
+backend/internal/service/grok_quota_service.go
+  aea782f1958b6d52 175,400
+backend/internal/service/seedance.go
+  aea782f1958b6d52 117
+backend/internal/repository/upstream_billing_probe_persistence_integration_test.go
+  aea782f1958b6d52 33,75,78,110,121,136,151,278,318,324,401,545-576
+backend/internal/service/cn_provider_quota_service.go
+  aea782f1958b6d52 210
+backend/internal/service/openai_gateway_cc_pipeline.go
+  aea782f1958b6d52 264
+backend/internal/service/openai_apikey_responses_probe.go
+  aea782f1958b6d52 195
+backend/internal/service/openai_gateway_count_tokens.go
+  aea782f1958b6d52 479
+backend/internal/service/account_test_service.go
+  aea782f1958b6d52 601,955,1162,1799,1872,2163,2297,3086
+backend/internal/service/openai_ws_forwarder_payload.go
+  aea782f1958b6d52 185-187
+backend/internal/service/gateway_anthropic_passthrough.go
+  aea782f1958b6d52 367
+backend/internal/service/model_protocol_catalog.go
+  aea782f1958b6d52 227-228
+backend/internal/service/openai_compact_stream_bridge.go
+  aea782f1958b6d52 112-134,138,151
+backend/internal/server/middleware/api_key_auth.go
+  aea782f1958b6d52 176-177
+backend/internal/service/admin_account.go
+  aea782f1958b6d52 103-104,328-330,422,425,446-450,458-460,538-540,682-686,691,706,728,764-769,783,791,800-802,819,916-920,930,932,939-941,978,1008,1152-1159,1183
+backend/internal/service/openai_codex_models_service.go
+  aea782f1958b6d52 1786-1787
+backend/internal/repository/account_repo_ollama_cloud_usage_integration_test.go
+  aea782f1958b6d52 232,424
+backend/internal/server/middleware/api_key_auth_google.go
+  aea782f1958b6d52 120-122
+backend/internal/service/api_key_service.go
+  aea782f1958b6d52 1046-1061
+backend/internal/handler/gateway_key_billing.go
+  aea782f1958b6d52 4,6,19,37,63-71,73-89
+backend/internal/service/grok_media.go
+  aea782f1958b6d52 759,863,926
+backend/internal/service/openai_passthrough_error_forwarding_test.go
+  aea782f1958b6d52 1-584
+backend/internal/service/account_header_override_test.go
+  aea782f1958b6d52 6,147,183,191,206,212
+backend/internal/server/middleware/api_key_auth_test.go
+  aea782f1958b6d52 389-406,415
+backend/internal/handler/admin/account_upstream_billing_probe.go
+  aea782f1958b6d52 5,95-149
+backend/internal/service/account_test_service_cn_adaptive.go
+  aea782f1958b6d52 95,190,280
+backend/internal/service/admin_account_upstream_billing_probe_test.go
+  aea782f1958b6d52 31,46-47,49-50,53-54,914-932
+frontend/src/api/admin/ops.ts
+  aea782f1958b6d52 26-27
+backend/internal/service/openai_embeddings.go
+  aea782f1958b6d52 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "7288c0a6522b67a0080af5b98fc42321bdf2dead",
+  "prompts": {
+    "aea782f1958b6d52": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_df497aa6dffeLk4k2hFI4Wuenz",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 22777,
+      "total_deletions": 258,
+      "accepted_lines": 56079,
+      "overriden_lines": 0
+    }
+  }
+}
