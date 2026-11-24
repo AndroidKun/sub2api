@@ -1,0 +1,25 @@
+backend/cmd/server/wire_gen_test.go
+  aea782f1958b6d52 107
+backend/cmd/server/VERSION
+  aea782f1958b6d52 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "c8f72188a7f851487c80a7ed7b1c35075495befb",
+  "prompts": {
+    "aea782f1958b6d52": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_df497aa6dffeLk4k2hFI4Wuenz",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 2,
+      "total_deletions": 1,
+      "accepted_lines": 53603,
+      "overriden_lines": 0
+    }
+  }
+}
