@@ -1,0 +1,31 @@
+# Usage TPS alert example config.
+# Copy to usage_tps_alert.yaml and fill in the DSN.
+#
+# Every poll it scans usage_logs for the groups below, keeps rows whose
+# output_tokens * 1000.0 / duration_ms exceeds tps_threshold, and pushes one
+# Lark card per cycle when anything matches. Nothing is written to the DB.
+
+database:
+  dsn: "postgres://USER:PASSWORD@127.0.0.1:5432/sub2api?sslmode=disable"
+
+groups:
+  - CCMAX
+  - SVIP-CCMAX
+  - GPT PRO
+  - GPT Pool
+  - GPT Discount
+
+tps_threshold: 250              # tok/s; strictly greater-than, 250.0 does not alert
+window_minutes: 5               # look at the most recent N minutes
+poll_interval_minutes: 5        # daemon cadence; use --once for cron
+lookback_minutes: 60            # after downtime, resume at most this far back
+query_limit: 500                # max rows fetched per cycle
+
+# Watermark file (last usage_logs.id + last run time). Relative to the CWD.
+# Delete it to force a fresh window on the next start.
+state_file: "scripts/.usage_tps_alert_state.json"
+
+alert:
+  lark_webhook_url: "https://open.larksuite.com/open-apis/bot/v2/hook/9e5658f1-4eb4-4bc9-8737-2fd8044a8974"
+  max_items: 30                 # rows expanded in the card; the rest are counted
+  notify_when_clear: false      # true sends a short "本轮无超阈值记录" message too
