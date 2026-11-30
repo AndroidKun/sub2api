@@ -202,15 +202,12 @@ def _row_block(r: dict[str, Any]) -> str:
     who = f"user {r.get('user_id')}"
     if r.get("user_email"):
         who += f"（{r['user_email']}）"
-    key = f"key {r.get('api_key_id')}"
-    if r.get("api_key_name"):
-        key += f"（{r['api_key_name']}）"
     account = f"账号 {r.get('account_id')}"
     if r.get("account_name"):
         account += f"（{r['account_name']}）"
     return "\n".join([
         f"{headline} · TPS **{float(r['output_tps']):.1f}** · {r.get('output_tokens')} tok / {r.get('duration_ms')} ms",
-        f"{who} · {key} · {account} · #{r.get('id')} · {_fmt_time(r.get('created_at'))}",
+        f"{who} · {account} · #{r.get('id')} · {_fmt_time(r.get('created_at'))}",
     ])
 
 
