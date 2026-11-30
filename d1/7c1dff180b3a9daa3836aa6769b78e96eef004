@@ -1,0 +1,24 @@
+scripts/usage_tps_alert.py
+  s_b5271a786e4900::t_aae102684c40dd 210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d17c1dff180b3a9daa3836aa6769b78e96eef004",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_b5271a786e4900": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "039df124-f650-40fa-b0b5-5d1a486950be",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
