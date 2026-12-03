@@ -1,0 +1,29 @@
+backend/internal/service/pricing_service_test.go
+  744ad3ef161c9865 1422-1481
+backend/internal/handler/admin/channel_handler.go
+  744ad3ef161c9865 659-660,667
+backend/internal/service/pricing_service.go
+  744ad3ef161c9865 22,1896-1897,1901,1904,1906-1913
+backend/internal/service/gemini_carbon_pricing_test.go
+  744ad3ef161c9865 10,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "059a6c5c9ec6db5c2b9622b2bf62a79cf226fbbd",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 46,
+      "overriden_lines": 0
+    }
+  }
+}

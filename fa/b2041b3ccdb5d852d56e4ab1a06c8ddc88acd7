@@ -1,0 +1,25 @@
+backend/internal/pkg/apicompat/responses_to_anthropic_thinking_budget_test.go
+  744ad3ef161c9865 1-75
+backend/internal/pkg/apicompat/responses_to_anthropic_request.go
+  744ad3ef161c9865 150,155-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "fab2041b3ccdb5d852d56e4ab1a06c8ddc88acd7",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 93,
+      "overriden_lines": 0
+    }
+  }
+}

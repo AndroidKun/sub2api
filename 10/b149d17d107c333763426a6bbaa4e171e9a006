@@ -1,0 +1,35 @@
+backend/internal/service/gateway_forward_as_chat_completions_test.go
+  744ad3ef161c9865 17,252-336
+backend/internal/pkg/apicompat/types.go
+  744ad3ef161c9865 208-212,220-222
+backend/internal/pkg/apicompat/anthropic_to_responses_response.go
+  744ad3ef161c9865 165-167,172-182,255,361-363,632-634,779
+backend/internal/pkg/apicompat/anthropic_thinking_tokens_usage_test.go
+  744ad3ef161c9865 1-104
+backend/internal/service/gateway_forward_as_responses.go
+  744ad3ef161c9865 644,774-779,781-790,792-798,804
+backend/internal/service/gateway_forward_as_responses_test.go
+  744ad3ef161c9865 673-701
+backend/internal/service/gateway_service.go
+  744ad3ef161c9865 567-578,813,1068-1082
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "10b149d17d107c333763426a6bbaa4e171e9a006",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 260,
+      "overriden_lines": 0
+    }
+  }
+}

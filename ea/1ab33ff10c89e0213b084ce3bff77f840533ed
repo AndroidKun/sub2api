@@ -1,0 +1,25 @@
+backend/internal/pkg/apicompat/chatcompletions_responses_null_tool_index_test.go
+  744ad3ef161c9865 1-96
+backend/internal/pkg/apicompat/chatcompletions_responses_bridge.go
+  744ad3ef161c9865 659-660,1717-1718,1902-1905,1909,1915
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "ea1ab33ff10c89e0213b084ce3bff77f840533ed",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 117,
+      "overriden_lines": 0
+    }
+  }
+}

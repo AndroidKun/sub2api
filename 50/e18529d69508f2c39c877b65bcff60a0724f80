@@ -1,0 +1,29 @@
+backend/internal/service/openai_quota_service.go
+  744ad3ef161c9865 349-352,408-411,421
+backend/internal/service/openai_quota_spark_window_test.go
+  744ad3ef161c9865 248-251,313-314
+backend/internal/service/openai_quota_manual_reset_test.go
+  744ad3ef161c9865 1-98
+backend/internal/service/openai_quota_manual_reset.go
+  744ad3ef161c9865 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "50e18529d69508f2c39c877b65bcff60a0724f80",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 153,
+      "overriden_lines": 0
+    }
+  }
+}

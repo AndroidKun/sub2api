@@ -1,0 +1,25 @@
+backend/internal/pkg/antigravity/request_transformer.go
+  744ad3ef161c9865 304,468-469,516-552
+backend/internal/pkg/antigravity/system_notice_test.go
+  744ad3ef161c9865 1-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "d05ff87613e34e62988297dd0bc5f7fb5f5b27af",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 282,
+      "overriden_lines": 0
+    }
+  }
+}

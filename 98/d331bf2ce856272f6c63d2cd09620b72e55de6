@@ -1,0 +1,35 @@
+backend/internal/service/openai_gateway_failed_event_sanitize_test.go
+  744ad3ef161c9865 1-5,7-86
+backend/internal/service/openai_ws_forwarder_v2.go
+  744ad3ef161c9865 479-481,820
+backend/internal/service/openai_ws_forwarder_ingress.go
+  744ad3ef161c9865 1199-1200
+backend/internal/service/openai_gateway_response_handling.go
+  744ad3ef161c9865 2071-2072
+backend/internal/service/openai_ws_http_bridge.go
+  744ad3ef161c9865 294-295,338-341,914-915
+backend/internal/service/openai_ws_v2_passthrough_adapter.go
+  744ad3ef161c9865 648-650
+backend/internal/service/openai_ws_failed_event_safety_review_test.go
+  744ad3ef161c9865 1-178,180-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "98d331bf2ce856272f6c63d2cd09620b72e55de6",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 410,
+      "overriden_lines": 0
+    }
+  }
+}

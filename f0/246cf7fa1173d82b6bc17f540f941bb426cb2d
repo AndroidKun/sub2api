@@ -1,0 +1,29 @@
+backend/internal/service/content_moderation_image_safety.go
+  744ad3ef161c9865 1-18,30-31,34,39-40,43-44,81-121,124-185
+backend/internal/repository/content_moderation_repo_test.go
+  744ad3ef161c9865 70-78
+backend/internal/repository/content_moderation_repo.go
+  744ad3ef161c9865 283-285
+backend/internal/service/content_moderation_image_safety_test.go
+  744ad3ef161c9865 1-8,10-59,100-208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "f0246cf7fa1173d82b6bc17f540f941bb426cb2d",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 106,
+      "overriden_lines": 0
+    }
+  }
+}

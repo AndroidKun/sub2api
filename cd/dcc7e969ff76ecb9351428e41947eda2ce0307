@@ -1,0 +1,29 @@
+backend/internal/service/openai_gateway_chat_completions_raw.go
+  744ad3ef161c9865 186,385,552
+backend/internal/service/openai_gateway_ollama_cloud_max_tokens_test.go
+  744ad3ef161c9865 145,156,163,168-169
+backend/internal/service/openai_gateway_ollama_cloud_cc_reasoning_test.go
+  744ad3ef161c9865 155,177-179,195-245,321-363
+backend/internal/service/openai_gateway_ollama_cloud_cc_reasoning.go
+  744ad3ef161c9865 14-21,57-67,69-70,76-77,83-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "cddcc7e969ff76ecb9351428e41947eda2ce0307",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 131,
+      "overriden_lines": 0
+    }
+  }
+}

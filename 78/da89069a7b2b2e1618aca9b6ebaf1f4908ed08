@@ -1,0 +1,33 @@
+deploy/config.example.yaml
+  744ad3ef161c9865 242,526-534
+deploy/docker-compose.standalone.yml
+  744ad3ef161c9865 110-112
+deploy/docker-compose.yml
+  744ad3ef161c9865 141-143
+deploy/docker-compose.local.yml
+  744ad3ef161c9865 144-146
+deploy/.env.example
+  744ad3ef161c9865 328
+deploy/docker-compose.dev.yml
+  744ad3ef161c9865 62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "78da89069a7b2b2e1618aca9b6ebaf1f4908ed08",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 33,
+      "overriden_lines": 0
+    }
+  }
+}

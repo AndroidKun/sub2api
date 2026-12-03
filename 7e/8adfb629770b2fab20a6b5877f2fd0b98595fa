@@ -1,0 +1,23 @@
+backend/internal/handler/usage_handler.go
+  744ad3ef161c9865 53,62,69,73-95,97-98,103-105,107-110,296,440
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "7e8adfb629770b2fab20a6b5877f2fd0b98595fa",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    }
+  }
+}

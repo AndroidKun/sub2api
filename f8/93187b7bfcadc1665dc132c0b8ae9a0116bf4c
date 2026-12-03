@@ -1,0 +1,29 @@
+backend/internal/handler/admin/setting_handler_runtime.go
+  744ad3ef161c9865 550-551
+backend/internal/pkg/websearch/manager_testsearch_test.go
+  744ad3ef161c9865 1-78
+backend/internal/pkg/websearch/manager.go
+  744ad3ef161c9865 353-354,359,366,371-372
+backend/internal/handler/admin/setting_handler_websearch_emulation_test.go
+  744ad3ef161c9865 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "f893187b7bfcadc1665dc132c0b8ae9a0116bf4c",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 123,
+      "overriden_lines": 0
+    }
+  }
+}

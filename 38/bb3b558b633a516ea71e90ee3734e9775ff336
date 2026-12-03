@@ -1,0 +1,25 @@
+frontend/src/i18n/locales/en/admin/resources.ts
+  744ad3ef161c9865 128,524
+frontend/src/i18n/locales/zh/admin/resources.ts
+  744ad3ef161c9865 145,521
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "38bb3b558b633a516ea71e90ee3734e9775ff336",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 4,
+      "overriden_lines": 0
+    }
+  }
+}

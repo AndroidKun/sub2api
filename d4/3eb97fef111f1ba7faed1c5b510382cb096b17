@@ -1,0 +1,25 @@
+backend/internal/pkg/websearch/tavily_test.go
+  744ad3ef161c9865 4,6,17-24,26-48,50
+backend/internal/pkg/websearch/tavily.go
+  744ad3ef161c9865 57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "d43eb97fef111f1ba7faed1c5b510382cb096b17",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 36,
+      "overriden_lines": 0
+    }
+  }
+}

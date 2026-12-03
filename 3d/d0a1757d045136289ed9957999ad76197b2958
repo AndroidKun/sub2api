@@ -1,0 +1,493 @@
+frontend/src/i18n/locales/zh/admin/channels.ts
+  aea782f1958b6d52 153
+backend/internal/handler/gateway_compat_effort_policy_test.go
+  aea782f1958b6d52 17,27-62
+backend/internal/service/billing_service.go
+  aea782f1958b6d52 115,162-168,635-648,663-665,1410,1585,1635,1727,1969,1976-1983,2133,2167,2177,2197,2209,2689-2699
+backend/internal/handler/openai_gateway_handler.go
+  aea782f1958b6d52 1269-1272,2613-2614,2620-2629,3101-3102,3108-3112
+backend/internal/handler/openai_page_context.go
+  aea782f1958b6d52 17-20,51-53,56-58,92,94-99
+backend/internal/service/anthropic_chat_stream_usage_test.go
+  aea782f1958b6d52 30-32
+backend/internal/service/upstream_models.go
+  aea782f1958b6d52 686-689,740-741,1729
+backend/internal/service/openai_gateway_buffered_hosted_items.go
+  aea782f1958b6d52 1-474
+backend/internal/server/api_contract_test.go
+  aea782f1958b6d52 1500
+backend/internal/service/openai_gateway_messages_tool_search_test.go
+  aea782f1958b6d52 1-234
+backend/internal/service/channel.go
+  aea782f1958b6d52 104
+backend/internal/service/openai_gateway_chat_completions_raw.go
+  aea782f1958b6d52 323-330,390-391,393
+backend/internal/handler/gateway_handler_responses.go
+  aea782f1958b6d52 109-112,184-185,187
+backend/internal/handler/request_body_read_log_test.go
+  aea782f1958b6d52 19,51
+backend/internal/service/channel_pricing_multipliers_test.go
+  aea782f1958b6d52 221-223
+backend/internal/service/openai_gateway_response_handling.go
+  aea782f1958b6d52 189,191-192,195-196,663,983-985,1000-1012
+frontend/src/i18n/locales/en/admin/channels.ts
+  aea782f1958b6d52 153
+backend/internal/service/admin_service_create_user_test.go
+  aea782f1958b6d52 111-118,126,157-261
+backend/internal/service/openai_gateway_cc_pipeline.go
+  aea782f1958b6d52 34-49
+backend/internal/service/antigravity_gateway_upstream.go
+  aea782f1958b6d52 153,341,343,375
+backend/internal/pkg/apicompat/responses_anthropic_cache_creation_test.go
+  aea782f1958b6d52 4,101-197
+backend/internal/service/account_usage_window_cost_test.go
+  aea782f1958b6d52 1-98
+backend/internal/pkg/apicompat/responses_to_anthropic.go
+  aea782f1958b6d52 23,56,58-69,71-73,89,110,124-129,159-178,327-332,380-383,675-678,733,821-826
+backend/internal/service/user_platform_quota_defaults.go
+  aea782f1958b6d52 1-34
+backend/internal/service/billing_inflight_reservation_test.go
+  aea782f1958b6d52 9-11,19,81-87,89-95,450-464,490-493
+backend/internal/handler/admin/channel_handler.go
+  aea782f1958b6d52 72,149,282,367,371,385
+backend/internal/pkg/requestmodel/conflict.go
+  aea782f1958b6d52 1-472
+backend/internal/service/openai_alpha_search.go
+  aea782f1958b6d52 103,182,543,550-556
+backend/internal/repository/account_repo.go
+  aea782f1958b6d52 1661-1682,1706,1714
+frontend/src/i18n/locales/zh/admin/accounts.ts
+  aea782f1958b6d52 304-305
+frontend/src/i18n/locales/en/admin/settings.ts
+  aea782f1958b6d52 463-464,579
+backend/internal/service/openai_gateway_responses_anthropic_native.go
+  aea782f1958b6d52 285
+backend/internal/service/openai_ws_v2_passthrough_adapter.go
+  aea782f1958b6d52 16,984-988
+backend/internal/pkg/apicompat/chatcompletions_anthropic_bridge.go
+  aea782f1958b6d52 414,521,525,536-541,712-717,741
+backend/internal/service/admin_user.go
+  aea782f1958b6d52 159,163-174
+backend/internal/service/token_refresh_service.go
+  aea782f1958b6d52 897,909-919,932
+backend/internal/service/openai_gateway_messages.go
+  aea782f1958b6d52 175-184,227-229,236-238,854,943,959,986,1011,1141,1160-1162
+backend/internal/service/antigravity_gateway_retry.go
+  aea782f1958b6d52 645-650
+backend/internal/server/middleware/ingress_reject.go
+  aea782f1958b6d52 32-33
+backend/internal/server/middleware/group_model_allowlist_test.go
+  aea782f1958b6d52 144-146
+backend/internal/repository/channel_repo_pricing_reasoning_test.go
+  aea782f1958b6d52 33,59,61,72
+backend/internal/service/openai_codex_tool_names.go
+  aea782f1958b6d52 4,136,169-175,180-195,197-200,203-213
+backend/internal/service/openai_gateway_grok_test.go
+  aea782f1958b6d52 1161-1162,1167-1169
+backend/internal/repository/ops_repo_openai_token_stats.go
+  aea782f1958b6d52 42-43
+backend/internal/pkg/apicompat/anthropic_cache_creation_usage_test.go
+  aea782f1958b6d52 1-323
+backend/internal/pkg/apicompat/responses_web_search_sources.go
+  aea782f1958b6d52 1-60
+backend/internal/pkg/apicompat/responses_to_chatcompletions.go
+  aea782f1958b6d52 59-70,537-539,603-606,616,670
+backend/internal/service/admin_service.go
+  aea782f1958b6d52 724-725,769,800
+backend/internal/pkg/requestmodel/conflict_test.go
+  aea782f1958b6d52 1-379
+backend/internal/service/gateway_anthropic_apikey_passthrough_test.go
+  aea782f1958b6d52 1290,1344-1412,1425
+backend/internal/service/openai_gateway_request_body.go
+  aea782f1958b6d52 1111-1116,1121,1131,1136,1141,1146,1546,1939-1962,1964-1966,1983,2267-2268,2272,2294-2308,2311,2807-2815,2817-2819,2891
+backend/internal/service/account.go
+  aea782f1958b6d52 960-961,974,979-984
+backend/internal/service/gateway_cache_creation_usage_test.go
+  aea782f1958b6d52 1-708
+backend/internal/repository/channel_ultrafast_pricing_integration_test.go
+  aea782f1958b6d52 1-86
+backend/internal/securityaudit/coordinator.go
+  aea782f1958b6d52 16-17,43
+backend/internal/service/openai_gateway_messages_chat_fallback.go
+  aea782f1958b6d52 76
+backend/internal/pkg/openai/codex_gpt62_sol.json
+  aea782f1958b6d52 1-189
+backend/internal/service/gateway_request.go
+  aea782f1958b6d52 192-278,284-285,287-288,291,293,295-296,299-300,318-320,327,337-340,343,353-354,360-361,364,367,369,373,375,378-379,386,392,499-510,512
+backend/internal/service/openai_gateway_buffered_stream_parity_test.go
+  aea782f1958b6d52 1-437
+backend/internal/service/channel_service.go
+  aea782f1958b6d52 807
+backend/internal/securityaudit/prompt_snapshot.go
+  aea782f1958b6d52 639-661,729-741,743
+backend/internal/service/openai_compat_model.go
+  aea782f1958b6d52 11-13,33
+backend/internal/pkg/httputil/body_read_error.go
+  aea782f1958b6d52 6,106-121
+backend/internal/service/oauth_refresh_api.go
+  aea782f1958b6d52 8,38-41,46-48,216-226,278-297,414-471
+backend/internal/repository/scheduler_cache_payload_unit_test.go
+  aea782f1958b6d52 1-116
+backend/internal/service/upstream_models_test.go
+  aea782f1958b6d52 18-63
+frontend/src/components/admin/channel/types.ts
+  aea782f1958b6d52 35
+backend/internal/repository/channel_repo_pricing.go
+  aea782f1958b6d52 19,68-69,71,103,188,264-265,268
+backend/internal/service/grok_media.go
+  aea782f1958b6d52 36,39-46,1042,1073
+backend/internal/service/openai_images_test.go
+  aea782f1958b6d52 1441-1483
+backend/internal/service/openai_responses_namespace_equivalence_test.go
+  aea782f1958b6d52 1-241
+backend/internal/service/grok_search_count.go
+  aea782f1958b6d52 16-18,23-27,46,51-83
+backend/internal/service/model_pricing_resolver.go
+  aea782f1958b6d52 251
+backend/internal/handler/openai_page_context_test.go
+  aea782f1958b6d52 57-58,60,63-67,73-74,96,116-123,148,168,180-207
+frontend/src/api/admin/settings.ts
+  aea782f1958b6d52 1561
+backend/internal/pkg/apicompat/anthropic_tool_search.go
+  aea782f1958b6d52 1-271
+backend/internal/securityaudit/prompt_scanner.go
+  aea782f1958b6d52 8,18-22,24-27,33-37
+backend/internal/service/gateway_cache_ttl_override_test.go
+  aea782f1958b6d52 1-396
+frontend/src/i18n/locales/en/admin/accounts.ts
+  aea782f1958b6d52 511-512
+backend/internal/pkg/claude/sampling.go
+  aea782f1958b6d52 1-21
+backend/internal/service/websearch_config_exa_test.go
+  aea782f1958b6d52 1-17
+backend/internal/service/openai_stream_idle_timeout_test.go
+  aea782f1958b6d52 1-112
+backend/internal/handler/gateway_models_test.go
+  aea782f1958b6d52 26-101
+backend/internal/service/kimi_anthropic_usage_test.go
+  aea782f1958b6d52 249-264
+backend/internal/service/openai_responses_tool_schema_benchmark_test.go
+  aea782f1958b6d52 1-129
+backend/resources/model-pricing/model_prices_and_context_window.json
+  aea782f1958b6d52 47-154
+backend/internal/service/gateway_systemone.go
+  aea782f1958b6d52 14,47-55,65,105
+backend/cmd/server/wire_gen.go
+  aea782f1958b6d52 200
+backend/internal/handler/openai_gateway_ws_model_conflict_test.go
+  aea782f1958b6d52 1-128
+backend/internal/handler/openai_gateway_handler_test.go
+  aea782f1958b6d52 1962-1963,3241-3253
+frontend/src/i18n/locales/zh/admin/settings.ts
+  aea782f1958b6d52 458-459,572
+backend/internal/pkg/requestmodel/requestmodel_test.go
+  aea782f1958b6d52 258-294
+backend/internal/service/openai_images_responses.go
+  aea782f1958b6d52 7,304-308
+backend/internal/pkg/apicompat/responses_web_search_sources_test.go
+  aea782f1958b6d52 1-130
+backend/internal/handler/gateway_handler_chat_completions.go
+  aea782f1958b6d52 177-178,180
+backend/internal/service/openai_gateway_buffered_server_side_search_test.go
+  aea782f1958b6d52 1-65
+backend/internal/repository/ops_repo_openai_token_stats_integration_test.go
+  aea782f1958b6d52 1-66
+backend/internal/service/openai_ws_forwarder_ingress_session_test.go
+  aea782f1958b6d52 4076,4199-4200,4204-4207,4212,4216,4218
+backend/internal/server/middleware/request_field_conflict.go
+  aea782f1958b6d52 1-95
+backend/internal/service/openai_gpt62_test.go
+  aea782f1958b6d52 1-296
+backend/internal/service/openai_model_alias.go
+  aea782f1958b6d52 40-42,172
+backend/internal/service/antigravity_bare429_after_loop_test.go
+  aea782f1958b6d52 1-80
+backend/internal/service/openai_compat_prompt_cache_key.go
+  aea782f1958b6d52 19
+backend/internal/service/gateway_forward_as_chat_completions_test.go
+  aea782f1958b6d52 117,135-137
+backend/internal/service/gateway_claude_oauth_body.go
+  aea782f1958b6d52 1094-1102,1232-1235,1237-1239,1243-1280
+backend/internal/pkg/websearch/exa_test.go
+  aea782f1958b6d52 1-91
+backend/internal/service/gateway_forward_as_responses_test.go
+  aea782f1958b6d52 255,273-275,372-400
+backend/internal/service/openai_codex_model_metadata.go
+  aea782f1958b6d52 6,9-13,60-83,105,129-146,150,231,256,282,286-298
+backend/internal/service/openai_responses_namespace_benchmark_test.go
+  aea782f1958b6d52 13-15,25,32,34,49,59-65
+frontend/src/i18n/locales/zh/dashboard.ts
+  aea782f1958b6d52 688
+backend/internal/service/antigravity_gateway_streaming.go
+  aea782f1958b6d52 206-208,235,264,307,309-315,320,347
+backend/internal/service/openai_gateway_kimi_dynamic_tools_test.go
+  aea782f1958b6d52 1-55
+backend/internal/service/openai_ws_forwarder_ingress.go
+  aea782f1958b6d52 15,240-244,420-422,705-707
+backend/internal/service/gateway_request_json_bench_test.go
+  aea782f1958b6d52 13-32,34-38,69-72,76,97-98
+backend/internal/service/grok_search_usage_billing_test.go
+  aea782f1958b6d52 1-147
+backend/internal/service/openai_cache_write_ttl_test.go
+  aea782f1958b6d52 107-172
+backend/internal/service/composite_platform.go
+  aea782f1958b6d52 54-65
+backend/internal/service/antigravity_bare429_scope.go
+  aea782f1958b6d52 1-67
+backend/internal/service/openai_oauth_model_support_test.go
+  aea782f1958b6d52 31,46-48,84,88-116,131,155-156
+backend/internal/service/account_test_service_payload_test.go
+  aea782f1958b6d52 1-55
+backend/internal/service/websearch_config.go
+  aea782f1958b6d52 23,25,42
+backend/internal/handler/grok_media_errors_test.go
+  aea782f1958b6d52 6,8-10,12,17,26-186
+backend/internal/service/account_test_service_typesafe.go
+  aea782f1958b6d52 42,44,63
+backend/internal/server/routes/gateway_request_field_conflict_test.go
+  aea782f1958b6d52 1-238
+backend/internal/service/composite_platform_thinking_test.go
+  aea782f1958b6d52 1-82
+backend/internal/server/middleware/request_field_conflict_test.go
+  aea782f1958b6d52 1-282
+backend/internal/server/routes/gateway_model_allowlist_test.go
+  aea782f1958b6d52 72,97
+backend/internal/pkg/websearch/exa.go
+  aea782f1958b6d52 1-112
+backend/internal/service/openai_cursor_warmup_pipeline_test.go
+  aea782f1958b6d52 171
+backend/internal/service/openai_gateway_upstream_errors.go
+  aea782f1958b6d52 305
+backend/internal/pkg/apicompat/responses_to_anthropic_tool_input_test.go
+  aea782f1958b6d52 1-80
+backend/internal/pkg/openai/constants.go
+  aea782f1958b6d52 28-29,89-96,186-189,232-250,292,317,319-321,327-336
+backend/internal/pkg/openai/codex_gpt62_astra.json
+  aea782f1958b6d52 1-173
+backend/internal/service/antigravity_gateway_claude.go
+  aea782f1958b6d52 395
+backend/internal/service/gateway_upstream_response.go
+  aea782f1958b6d52 1264-1265,1294,1301,1304-1305,1307,1326,1335,1339-1340,1343,1360-1381,1390,1392-1393,1395,1407-1411,1444,1446,1450,1456,1468-1469,1474-1481,1484-1485,1527-1528,1544
+backend/internal/service/image_generation_intent_prefilter_benchmark_test.go
+  aea782f1958b6d52 1-102
+backend/internal/service/openai_codex_transform.go
+  aea782f1958b6d52 16-17,72-73
+frontend/src/i18n/locales/en/admin/overview.ts
+  aea782f1958b6d52 1277
+backend/internal/service/openai_codex_model_metadata_test.go
+  aea782f1958b6d52 9,13-103
+backend/internal/service/antigravity_gateway_compat.go
+  aea782f1958b6d52 502,504
+backend/internal/handler/admin/channel_handler_test.go
+  aea782f1958b6d52 14,464,478,488,498-511
+backend/internal/service/antigravity_quota_fetcher_test.go
+  aea782f1958b6d52 10,559-710
+frontend/src/i18n/locales/zh/admin/overview.ts
+  aea782f1958b6d52 1275
+backend/internal/service/openai_gateway_native_cache_creation_test.go
+  aea782f1958b6d52 1-226
+backend/internal/handler/request_body_limit_test.go
+  aea782f1958b6d52 13,41
+backend/internal/service/antigravity_tool_result_images_test.go
+  aea782f1958b6d52 6,79-95
+backend/internal/pkg/claude/sampling_test.go
+  aea782f1958b6d52 1-40
+backend/internal/service/claude55_thinking.go
+  aea782f1958b6d52 1-27
+backend/internal/service/image_generation_intent_prefilter_test.go
+  aea782f1958b6d52 1-147
+backend/internal/service/oauth_refresh_api_test.go
+  aea782f1958b6d52 8,14-15,36-39,42-45,116-148,151-159,176,184-186,702-913
+backend/internal/service/openai_gateway_deepseek_anthropic_thinking.go
+  aea782f1958b6d52 1-110
+backend/internal/service/openai_gateway_service_hotpath_test.go
+  aea782f1958b6d52 42-56
+backend/internal/service/gateway_cache_compatibility_boundary_test.go
+  aea782f1958b6d52 1-274
+backend/internal/service/billing_service_test.go
+  aea782f1958b6d52 304,1625-1649
+backend/internal/service/gateway_request_scan_equivalence_test.go
+  aea782f1958b6d52 1-326
+backend/internal/service/openai_gateway_messages_anthropic_native.go
+  aea782f1958b6d52 34-35,81-86,600-606
+backend/internal/repository/account_repo_temp_unsched_test.go
+  aea782f1958b6d52 7,262,266-336
+backend/internal/service/gateway_anthropic_passthrough.go
+  aea782f1958b6d52 658,669,671-674,676,688-698,713,718-723,727-729,731-734,736,756
+backend/internal/service/openai_gateway_chat_completions_raw_test.go
+  aea782f1958b6d52 1283-1378
+backend/internal/service/gateway_compaction_cache_ttl_test.go
+  aea782f1958b6d52 1-87
+backend/internal/service/bedrock_request.go
+  aea782f1958b6d52 768
+backend/internal/service/token_refresh_service_test.go
+  aea782f1958b6d52 8,50-52,259-287,1246-1361
+backend/internal/service/account_test_service.go
+  aea782f1958b6d52 322,350-356,699-720,738
+backend/internal/service/channel_ultrafast_pricing_test.go
+  aea782f1958b6d52 1-82
+backend/internal/pkg/apicompat/anthropic_to_responses_response.go
+  aea782f1958b6d52 32-48,150,153,158,243-246,258-279,346,605-607,614
+backend/internal/handler/request_body_read_log.go
+  aea782f1958b6d52 19-20,22
+backend/internal/service/openai_gateway_responses_chat_fallback.go
+  aea782f1958b6d52 87-90,508-509,517-528
+backend/internal/service/openai_gateway_chat_completions.go
+  aea782f1958b6d52 26-27,33-74,193-196,282-284,953
+backend/internal/service/anthropic_prompt_total_test.go
+  aea782f1958b6d52 1-353
+backend/internal/service/gateway_request_scan_benchmark_test.go
+  aea782f1958b6d52 1-94
+backend/internal/repository/custom_admin_key_review_test.go
+  aea782f1958b6d52 47
+backend/internal/service/openai_gateway_request_timeout_test.go
+  aea782f1958b6d52 1-71
+backend/internal/service/openai_ws_http_bridge_test.go
+  aea782f1958b6d52 2167-2175,2204,2228,2233,2256-2260
+backend/migrations/252_channel_pricing_ultrafast_multiplier.sql
+  aea782f1958b6d52 1-18
+backend/internal/service/openai_reasoning_effort_policy_test.go
+  aea782f1958b6d52 5,55-82
+backend/internal/service/openai_responses_tool_schema.go
+  aea782f1958b6d52 5,90,100-135,137-145,148-149,151-171,178,290-292,327-331,381,397,403,409,416,426-427,431-433,441,445,631-673,675,680,682,689,691,693,697,702,704,709,713,715,717,719,735-742,769-770,773-807
+backend/internal/server/middleware/request_body_read_failure.go
+  aea782f1958b6d52 12-14,20-21
+backend/internal/service/gateway_service.go
+  aea782f1958b6d52 666-670
+backend/internal/service/openai_gateway_grok_405_test.go
+  aea782f1958b6d52 20,25
+backend/internal/service/openai_images_direct_test.go
+  aea782f1958b6d52 129-154
+backend/internal/pkg/apicompat/chatcompletions_responses_bridge.go
+  aea782f1958b6d52 64,1541-1544,1556-1558
+backend/internal/service/gateway_systemone_test.go
+  aea782f1958b6d52 104-137
+backend/internal/repository/scheduler_cache_integration_test.go
+  aea782f1958b6d52 60,105-106,108-112
+backend/internal/service/openai_gateway_buffered_hosted_items_test.go
+  aea782f1958b6d52 1-777
+backend/internal/service/openai_gateway_ollama_cloud_cc_reasoning.go
+  aea782f1958b6d52 81-82,97-109
+backend/internal/service/anthropic_models_list.go
+  aea782f1958b6d52 1-47
+backend/internal/service/openai_alpha_search_test.go
+  aea782f1958b6d52 624-723
+backend/internal/service/antigravity_gateway_gemini.go
+  aea782f1958b6d52 358
+backend/internal/service/antigravity_quota_fetcher.go
+  aea782f1958b6d52 60-67,98
+backend/internal/service/gateway_forward_as_chat_completions.go
+  aea782f1958b6d52 360
+backend/internal/service/openai_responses_namespace.go
+  aea782f1958b6d52 17-21,128,172,199-202,207,214-216,218-220,229,234-236,239-240,247,250-252
+backend/internal/service/gateway_usage_billing.go
+  aea782f1958b6d52 855,1271-1287,1298
+backend/internal/service/grok_media_input_validation_test.go
+  aea782f1958b6d52 1-99
+backend/internal/service/antigravity_bare429_request_scope_test.go
+  aea782f1958b6d52 1-123
+backend/internal/pkg/apicompat/anthropic_to_responses.go
+  aea782f1958b6d52 85
+backend/internal/service/token_refresh_service_candidates_test.go
+  aea782f1958b6d52 6,73-83,91-114
+backend/internal/repository/channel_repo_pricing_time_test.go
+  aea782f1958b6d52 19,36,108,111,121,124,156,159,169,172
+backend/internal/service/openai_gateway_service.go
+  aea782f1958b6d52 230-231,236-237
+backend/internal/service/account_test_service_typesafe_test.go
+  aea782f1958b6d52 63-74
+backend/internal/service/account_stats_pricing_test.go
+  aea782f1958b6d52 249-314
+frontend/src/i18n/locales/en/dashboard.ts
+  aea782f1958b6d52 683
+backend/internal/service/openai_gateway_usage.go
+  aea782f1958b6d52 156-176,205-206,413-414,486-489,491-492,594,767-771,773-778
+backend/internal/service/account_usage_service.go
+  aea782f1958b6d52 100-106,129,1471,1475-1484,1488-1508,1513,1515-1516,1518-1520,1522-1523
+backend/internal/service/openai_json_object_field_edit_test.go
+  aea782f1958b6d52 1-186
+backend/internal/server/routes/custom_admin_key_group_models_test.go
+  aea782f1958b6d52 172
+backend/internal/handler/gateway_handler.go
+  aea782f1958b6d52 1198-1213
+backend/internal/service/openai_gateway_chat_completions_anthropic_native.go
+  aea782f1958b6d52 49,283
+backend/internal/securityaudit/prompt_service.go
+  aea782f1958b6d52 115-129
+backend/internal/service/account_stats_pricing.go
+  aea782f1958b6d52 253
+backend/internal/server/routes/composite_platform_test.go
+  aea782f1958b6d52 418-497
+backend/internal/service/openai_responses_tool_schema_scan_test.go
+  aea782f1958b6d52 1-334
+backend/internal/repository/scheduler_cache.go
+  aea782f1958b6d52 1348-1351
+backend/internal/handler/openai_gateway_ws_model_allowlist_test.go
+  aea782f1958b6d52 130-131,139,145-152
+backend/internal/server/routes/gateway.go
+  aea782f1958b6d52 34-48,63-67,200,207,219-220,248,260,365,392,409,415,523,540,619
+backend/internal/pkg/websearch/manager.go
+  aea782f1958b6d52 24,467-468
+backend/internal/pkg/apicompat/anthropic_cache_read_usage_test.go
+  aea782f1958b6d52 1-42
+backend/internal/pkg/apicompat/anthropic_tool_search_test.go
+  aea782f1958b6d52 1-256
+backend/internal/pkg/websearch/provider.go
+  aea782f1958b6d52 7
+backend/internal/service/antigravity_gateway_service_test.go
+  aea782f1958b6d52 1433-1463,1815,1822
+frontend/src/api/admin/channels.ts
+  aea782f1958b6d52 55
+backend/internal/pkg/websearch/types.go
+  aea782f1958b6d52 30
+backend/internal/service/openai_gateway_messages_web_search_sources_test.go
+  aea782f1958b6d52 1-123
+backend/internal/service/gemini_messages_compat_service_test.go
+  aea782f1958b6d52 993-996,1015-1022,1028
+backend/internal/securityaudit/prompt_memory_optimization_test.go
+  aea782f1958b6d52 1-225
+backend/internal/service/openai_model_mapping.go
+  aea782f1958b6d52 28-30,33
+backend/internal/service/openai_json_object_field_edit.go
+  aea782f1958b6d52 1-88
+backend/internal/pkg/apicompat/types.go
+  aea782f1958b6d52 83-85,128-129,171-205,210-214,223-280,350-353,439-440,491-500,609-612,631-634,927-968
+backend/internal/handler/grok_media.go
+  aea782f1958b6d52 403-407
+backend/internal/service/gemini_messages_compat_service.go
+  aea782f1958b6d52 3683-3710
+backend/internal/service/openai_codex_models_service.go
+  aea782f1958b6d52 15,423,548-563,1025,1052-1061,2125-2126,2243-2257,2482-2483,2528-2534
+backend/internal/service/openai_gateway_deepseek_anthropic_thinking_test.go
+  aea782f1958b6d52 1-207
+backend/internal/service/auth_service.go
+  aea782f1958b6d52 1976,1979
+backend/internal/service/pricing_service.go
+  aea782f1958b6d52 94-110,1713-1720
+backend/internal/service/gateway_forward_as_responses.go
+  aea782f1958b6d52 311-315,317-319,323,325,331,341-344,350-402,419-420,566
+backend/internal/pkg/requestmodel/requestmodel.go
+  aea782f1958b6d52 47-52,54-56,58-59
+backend/internal/service/image_generation_intent.go
+  aea782f1958b6d52 4,40-72,75-107,109-117,120-123,126-131,133-135,138,167-169,172,303,312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "3dd0a1757d045136289ed9957999ad76197b2958",
+  "prompts": {
+    "aea782f1958b6d52": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_df497aa6dffeLk4k2hFI4Wuenz",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49728,
+      "total_deletions": 993,
+      "accepted_lines": 49728,
+      "overriden_lines": 0
+    }
+  }
+}

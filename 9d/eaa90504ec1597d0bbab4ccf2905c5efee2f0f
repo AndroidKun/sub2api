@@ -1,0 +1,25 @@
+backend/internal/repository/scheduler_cache_unit_test.go
+  744ad3ef161c9865 7,376-426
+backend/internal/repository/scheduler_cache.go
+  744ad3ef161c9865 19,1210-1211,1250,1293,1397,1426-1440
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "9deaa90504ec1597d0bbab4ccf2905c5efee2f0f",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 69,
+      "overriden_lines": 0
+    }
+  }
+}

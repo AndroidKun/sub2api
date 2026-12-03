@@ -1,0 +1,47 @@
+backend/internal/handler/openai_images_safety.go
+  744ad3ef161c9865 1-61
+backend/internal/repository/content_moderation_accounts_unit_test.go
+  744ad3ef161c9865 1-22
+backend/internal/service/content_moderation.go
+  744ad3ef161c9865 524,526-527,621-622,640-641,1105,1131,1145,1231,1312-1322,1324-1333,1335-1366,1368-1438,1447-1448,1450,1452-1453,1457,1460,1468-1469,1471,1473-1478,1514-1515,1539,1545-1561,1565-1580,1584-1586,1691-1692,2102,2141,2161,2673-2678,2806-2807,3393
+backend/internal/handler/openai_gateway_handler_test.go
+  744ad3ef161c9865 1367-1374
+backend/internal/repository/content_moderation_accounts.go
+  744ad3ef161c9865 1-7,9-16,18-24,34-67,69-167
+backend/internal/service/content_moderation_accounts.go
+  744ad3ef161c9865 1-60,62-73,75-76,78,82-94,96-100,102-296
+backend/internal/service/content_moderation_accounts_test.go
+  744ad3ef161c9865 1-110,112-122,125-363,378-468
+backend/internal/service/content_moderation_cyber_test.go
+  744ad3ef161c9865 90,119,224,255,276-279,334,389,412,440
+backend/internal/service/content_moderation_image_safety.go
+  744ad3ef161c9865 1-18,30-31,34,39-40,43-44,81-121,123-184
+backend/internal/service/content_moderation_input.go
+  744ad3ef161c9865 147-148,308,315,501-513,519-521
+backend/internal/handler/openai_gateway_handler.go
+  744ad3ef161c9865 3405,3690-3696,3834-3839,3842
+backend/internal/service/content_moderation_test.go
+  744ad3ef161c9865 499,551,598,646,809,1062,1128,1199,1251,1298,1465,1534,1676,1791
+backend/internal/service/content_moderation_engines.go
+  744ad3ef161c9865 167,170-172,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "cc9f9c2568acc04cdc90ac092e9fc66d3ffe1c63",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 106,
+      "overriden_lines": 0
+    }
+  }
+}

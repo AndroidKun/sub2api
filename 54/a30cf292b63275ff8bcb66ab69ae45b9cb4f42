@@ -1,0 +1,27 @@
+backend/internal/service/openai_compact_stream_bridge.go
+  744ad3ef161c9865 11,140-145,155
+backend/internal/service/openai_compact_stream_failure_created_at_test.go
+  744ad3ef161c9865 37-41,51
+backend/internal/service/openai_compact_sse_keepalive_test.go
+  744ad3ef161c9865 11,268-269,346-429
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "54a30cf292b63275ff8bcb66ab69ae45b9cb4f42",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 33,
+      "overriden_lines": 0
+    }
+  }
+}

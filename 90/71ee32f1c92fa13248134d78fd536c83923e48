@@ -1,0 +1,25 @@
+backend/internal/service/openai_kimi_k31_compat_test.go
+  744ad3ef161c9865 1-19,24-69,74-80,82-90,92,94-97
+backend/internal/service/openai_gateway_request_body.go
+  744ad3ef161c9865 2871
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "9071ee32f1c92fa13248134d78fd536c83923e48",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 11,
+      "overriden_lines": 0
+    }
+  }
+}

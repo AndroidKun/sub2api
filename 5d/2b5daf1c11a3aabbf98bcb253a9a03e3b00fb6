@@ -1,0 +1,25 @@
+backend/internal/handler/openai_page_context.go
+  744ad3ef161c9865 15,104-107,113-114,120-132,134-138,141
+backend/internal/handler/openai_page_context_test.go
+  744ad3ef161c9865 59-126,128-143,145-149,153-167,177-179,181-183,185-196,198-238,307,402,470-528
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "5d2b5daf1c11a3aabbf98bcb253a9a03e3b00fb6",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 92,
+      "overriden_lines": 0
+    }
+  }
+}

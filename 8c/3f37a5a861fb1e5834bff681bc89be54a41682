@@ -1,0 +1,27 @@
+backend/internal/service/openai_codex_models_etag.go
+  744ad3ef161c9865 1-31,39-100,115-176,181-184,191-252
+backend/internal/service/openai_codex_models_etag_test.go
+  744ad3ef161c9865 1-209
+backend/internal/service/openai_codex_models_etag_ws_test.go
+  744ad3ef161c9865 1-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "8c3f37a5a861fb1e5834bff681bc89be54a41682",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 99,
+      "overriden_lines": 0
+    }
+  }
+}

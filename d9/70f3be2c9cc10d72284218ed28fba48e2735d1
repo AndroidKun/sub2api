@@ -1,0 +1,37 @@
+frontend/src/i18n/locales/zh/admin/resources.ts
+  744ad3ef161c9865 143
+frontend/src/i18n/locales/en/admin/resources.ts
+  744ad3ef161c9865 126
+backend/internal/service/proxy.go
+  744ad3ef161c9865 69
+backend/internal/handler/dto/mappers.go
+  744ad3ef161c9865 565,611
+backend/internal/handler/dto/types.go
+  744ad3ef161c9865 464-478,491-505
+frontend/src/types/index.ts
+  744ad3ef161c9865 1440,2325,2341-2342
+backend/internal/service/admin_service.go
+  744ad3ef161c9865 608-609
+backend/internal/service/admin_proxy.go
+  744ad3ef161c9865 303-304,592-595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "d970f3be2c9cc10d72284218ed28fba48e2735d1",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 46,
+      "overriden_lines": 0
+    }
+  }
+}

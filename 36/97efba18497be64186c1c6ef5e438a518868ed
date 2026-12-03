@@ -1,0 +1,41 @@
+backend/internal/service/openai_codex_models_pinned.go
+  744ad3ef161c9865 153-163
+backend/internal/service/openai_codex_models_service.go
+  744ad3ef161c9865 461-462,475,810,1343-1365,1372-1374,1386,1578-1590,2197-2200,2203,2206-2207,2738-2740
+backend/internal/service/openai_codex_models_etag_ws_test.go
+  744ad3ef161c9865 1-179
+backend/internal/service/openai_ws_v2_passthrough_adapter.go
+  744ad3ef161c9865 651-653,660-662,982-983
+backend/internal/handler/openai_codex_models_handler.go
+  744ad3ef161c9865 70,89,150,154-162
+backend/internal/handler/gateway_models_test.go
+  744ad3ef161c9865 530-532
+backend/internal/service/openai_codex_models_etag.go
+  744ad3ef161c9865 1-31,33-160,162-223
+backend/internal/service/openai_codex_models_etag_test.go
+  744ad3ef161c9865 1-160
+backend/internal/service/openai_codex_models_service_test.go
+  744ad3ef161c9865 841-842,910-986,1242,3998-4021
+backend/internal/service/openai_ws_forwarder_ingress.go
+  744ad3ef161c9865 1213-1214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "3697efba18497be64186c1c6ef5e438a518868ed",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 615,
+      "overriden_lines": 0
+    }
+  }
+}

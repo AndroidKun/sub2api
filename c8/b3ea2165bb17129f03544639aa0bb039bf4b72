@@ -1,0 +1,25 @@
+backend/internal/service/grok_free_quota_gate_test.go
+  744ad3ef161c9865 56-83,85,89-90,118,123-126,140-145,149-150,166-167,187,196,202-211,236-237,250,279,324
+backend/internal/service/openai_gateway_grok_search_billing_test.go
+  744ad3ef161c9865 110-111,149-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "c8b3ea2165bb17129f03544639aa0bb039bf4b72",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 16,
+      "overriden_lines": 0
+    }
+  }
+}

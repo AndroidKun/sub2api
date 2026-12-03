@@ -1,0 +1,25 @@
+backend/internal/pkg/apicompat/types.go
+  744ad3ef161c9865 209-213,221-223,405-406,415-418,420
+backend/internal/pkg/apicompat/responses_input_arguments_test.go
+  744ad3ef161c9865 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "468b39ec8d4f4760117e7cfff4654f94962ea693",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 74,
+      "overriden_lines": 0
+    }
+  }
+}
