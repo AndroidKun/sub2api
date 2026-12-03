@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
+	"time"
 
 	entsql "entgo.io/ent/dialect/sql"
 	"github.com/Wei-Shaw/sub2api/ent"
@@ -99,6 +101,7 @@ var ProviderSet = wire.NewSet(
 	NewUserGroupRateRepository,
 	NewErrorPassthroughRepository,
 	NewTLSFingerprintProfileRepository,
+	ProvideListingRepositoryWithInit,
 	NewPluginRepository,
 	NewPluginKVStore,
 	NewChannelRepository,
@@ -234,4 +237,15 @@ func ProvideSQLDB(client *ent.Client) (*sql.DB, error) {
 // 提供：*redis.Client
 func ProvideRedis(cfg *config.Config) *redis.Client {
 	return InitRedis(cfg)
+}
+
+// ProvideListingRepositoryWithInit creates listing repository and ensures tables exist
+func ProvideListingRepositoryWithInit(db *sql.DB) (*ListingRepository, error) {
+	repo := NewListingRepository(db)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := repo.EnsureTables(ctx); err != nil {
+		return nil, fmt.Errorf("listing repository init failed: %w", err)
+	}
+	return repo, nil
 }

@@ -108,6 +108,9 @@ func RegisterAdminRoutes(
 		// TLS 指纹模板管理
 		registerTLSFingerprintProfileRoutes(admin, h)
 
+		// AI导航收录管理
+		registerListingRoutes(admin, h)
+
 		// 本地进程插件管理
 		registerPluginRoutes(admin, h, stepUpAuth)
 
@@ -770,6 +773,21 @@ func registerTLSFingerprintProfileRoutes(admin *gin.RouterGroup, h *handler.Hand
 		profiles.POST("", h.Admin.TLSFingerprintProfile.Create)
 		profiles.PUT("/:id", h.Admin.TLSFingerprintProfile.Update)
 		profiles.DELETE("/:id", h.Admin.TLSFingerprintProfile.Delete)
+	}
+}
+
+func registerListingRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
+	listings := admin.Group("/listings")
+	{
+		listings.GET("", h.Admin.Listing.ListSites)
+		listings.GET("/stats", h.Admin.Listing.GetStats)
+		listings.GET("/:id", h.Admin.Listing.GetSiteByID)
+		listings.POST("", h.Admin.Listing.CreateSite)
+		listings.PUT("/:id", h.Admin.Listing.UpdateSite)
+		listings.DELETE("/:id", h.Admin.Listing.DeleteSite)
+		listings.POST("/:id/submissions", h.Admin.Listing.CreateSubmission)
+		listings.GET("/:id/submissions", h.Admin.Listing.ListSubmissions)
+		listings.GET("/:id/referrals", h.Admin.Listing.ListReferrals)
 	}
 }
 

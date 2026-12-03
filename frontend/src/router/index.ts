@@ -670,6 +670,16 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/admin/listings',
+    name: 'AdminListings',
+    component: () => import('@/views/admin/ListingsView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+      title: 'AI 导航收录管理'
+    }
+  },
+  {
     path: '/admin/affiliates',
     redirect: '/admin/affiliates/invites'
   },
