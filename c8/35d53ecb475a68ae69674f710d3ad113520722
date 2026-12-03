@@ -1,0 +1,63 @@
+scripts/account_check/scripts/account_check.example.yaml
+  s_3821ccebf9e8ce::t_5aa1a4a2f511c0 16,20
+  h_9c7af6b86e2ae9 1-15,21-51,53-59,61-69
+  s_3821ccebf9e8ce::t_2c4bad77ce0e7d 52,60
+  s_3821ccebf9e8ce::t_465c89f1e13691 17-19
+scripts/account_check/doc/需求介绍.txt
+  h_9c7af6b86e2ae9 1-30
+scripts/account_check/doc/account_check.DEPLOY.md
+  s_3821ccebf9e8ce::t_322dae815d36d6 97-99
+  s_3821ccebf9e8ce::t_02e7225ad0752d 1-93,103-110,120-312,317,321,323-325,330-331,376-436,439-533
+  s_3821ccebf9e8ce::t_1f4954d0125b96 115
+  s_3821ccebf9e8ce::t_28459046f5909a 313-316,318-320,322,326-329,332-375
+  s_3821ccebf9e8ce::t_878eed2841ae18 437-438
+  s_3821ccebf9e8ce::t_7514a217f1aa75 96,100
+  s_3821ccebf9e8ce::t_83d1e285009162 94-95
+  s_3821ccebf9e8ce::t_f45d8726b5bfff 101-102
+  s_3821ccebf9e8ce::t_a9d4ace3cd4a60 111-114
+  s_3821ccebf9e8ce::t_340a7e9cbee6c3 116-119
+scripts/account_check/scripts/account_check.py
+  s_3821ccebf9e8ce::t_d25805642e8ca6 418-420,430
+  s_3821ccebf9e8ce::t_b049d28ea7c1c7 647
+  s_3821ccebf9e8ce::t_b1338fbdf3df76 104,111
+  s_3821ccebf9e8ce::t_3e010994783981 175-238
+  s_3821ccebf9e8ce::t_9ec7542b71826c 135-140
+  s_3821ccebf9e8ce::t_d4fc02cab5ed5e 597-600
+  s_3821ccebf9e8ce::t_8b220338b83905 165-174
+  s_3821ccebf9e8ce::t_35cb5ca563c34b 601-604
+  s_3821ccebf9e8ce::t_ce26d8e13ddf76 716-717
+  s_3821ccebf9e8ce::t_5c2fa4d8a79b1b 860-863,866-878,888,890-896
+  s_3821ccebf9e8ce::t_8f24d823b3b172 828-832,834
+  s_3821ccebf9e8ce::t_9f7ecc5d8c3fb1 590
+  s_3821ccebf9e8ce::t_2770bc2cf8197b 27
+  h_9c7af6b86e2ae9 1-26,28-82,86-103,105-110,112-134,141-164,239-278,281-360,362-417,421-429,431-589,591-596,605-646,648-656,696-715,718-827,833,835-859,864-865,879-887,889,897-911
+  s_3821ccebf9e8ce::t_c3dc5e7f45cd6d 83-85
+  s_3821ccebf9e8ce::t_e599302205f2df 361
+  s_3821ccebf9e8ce::t_77d7d3416e79ae 279-280
+  s_3821ccebf9e8ce::t_89677321d20253 657-695
+"scripts/account_check/doc/第三方检测Claude Code模型API文档.txt"
+  h_9c7af6b86e2ae9 1-126
+scripts/account_check/doc/第三方检测GPT模型API文档.txt
+  h_9c7af6b86e2ae9 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c835d53ecb475a68ae69674f710d3ad113520722",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_3821ccebf9e8ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edce6a2f-6975-4f6d-bf36-c0040b8f5674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
