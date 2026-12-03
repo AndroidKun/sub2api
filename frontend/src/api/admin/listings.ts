@@ -99,32 +99,32 @@ export interface StatsResponse {
 }
 
 export async function listSites(params?: ListSitesParams): Promise<ListSitesResponse> {
-  const { data } = await apiClient.get<ListSitesResponse>('/api/v1/admin/listings', { params })
+  const { data } = await apiClient.get<ListSitesResponse>('/admin/listings', { params })
   return data
 }
 
 export async function getSite(id: number): Promise<ListingSite> {
-  const { data } = await apiClient.get<ListingSite>(`/api/v1/admin/listings/${id}`)
+  const { data } = await apiClient.get<ListingSite>(`/admin/listings/${id}`)
   return data
 }
 
 export async function createSite(site: CreateSiteRequest): Promise<ListingSite> {
-  const { data } = await apiClient.post<ListingSite>('/api/v1/admin/listings', site)
+  const { data } = await apiClient.post<ListingSite>('/admin/listings', site)
   return data
 }
 
 export async function updateSite(id: number, site: UpdateSiteRequest): Promise<ListingSite> {
-  const { data } = await apiClient.put<ListingSite>(`/api/v1/admin/listings/${id}`, site)
+  const { data } = await apiClient.put<ListingSite>(`/admin/listings/${id}`, site)
   return data
 }
 
 export async function deleteSite(id: number): Promise<void> {
-  await apiClient.delete(`/api/v1/admin/listings/${id}`)
+  await apiClient.delete(`/admin/listings/${id}`)
 }
 
 export async function getSubmissions(siteId: number): Promise<ListingSubmission[]> {
   const { data } = await apiClient.get<{ submissions: ListingSubmission[] }>(
-    `/api/v1/admin/listings/${siteId}/submissions`
+    `/admin/listings/${siteId}/submissions`
   )
   return data.submissions ?? []
 }
@@ -134,7 +134,7 @@ export async function createSubmission(
   submission: { submit_time: string; submitter?: string; submission_method?: string; screenshot_url?: string; response_text?: string; result?: string }
 ): Promise<ListingSubmission> {
   const { data } = await apiClient.post<ListingSubmission>(
-    `/api/v1/admin/listings/${siteId}/submissions`,
+    `/admin/listings/${siteId}/submissions`,
     submission
   )
   return data
@@ -146,13 +146,13 @@ export async function getReferrals(
   pageSize = 50
 ): Promise<{ referrals: ListingReferral[]; total: number }> {
   const { data } = await apiClient.get<{ referrals: ListingReferral[]; total: number }>(
-    `/api/v1/admin/listings/${siteId}/referrals`,
+    `/admin/listings/${siteId}/referrals`,
     { params: { page, page_size: pageSize } }
   )
   return data
 }
 
 export async function getStats(): Promise<StatsResponse> {
-  const { data } = await apiClient.get<StatsResponse>('/api/v1/admin/listings/stats')
+  const { data } = await apiClient.get<StatsResponse>('/admin/listings/stats')
   return data
 }
