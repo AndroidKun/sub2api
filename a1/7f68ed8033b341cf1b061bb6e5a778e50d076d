@@ -1,0 +1,23 @@
+backend/internal/service/oauth_refresh_api_test.go
+  744ad3ef161c9865 12,685-695,697,699-703
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "a17f68ed8033b341cf1b061bb6e5a778e50d076d",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 18,
+      "overriden_lines": 0
+    }
+  }
+}

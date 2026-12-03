@@ -1,0 +1,35 @@
+backend/internal/service/gateway_upstream_transport_error.go
+  744ad3ef161c9865 15,65
+backend/internal/service/gemini_upstream_transport_error.go
+  744ad3ef161c9865 48
+backend/internal/service/openai_upstream_transport_error.go
+  744ad3ef161c9865 17-20,31-37,39-41,44,47-49,52,58,62,65,67-70,72,75,90-91,136-140,150,160,167
+backend/internal/service/openai_upstream_transport_error_test.go
+  744ad3ef161c9865 14-15,18-20,22-27,30-34,36,47,50-52,58,64,68,70,75-77
+backend/internal/service/openai_upstream_transport_error_handle_test.go
+  744ad3ef161c9865 13,15,54,109,115,126-150,157,169,235,322
+deploy/.env.example
+  744ad3ef161c9865 310
+deploy/config.example.yaml
+  744ad3ef161c9865 242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "5a4dc73b04e37fd9acad7a9758eac3a542a4ba9e",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 105,
+      "overriden_lines": 0
+    }
+  }
+}

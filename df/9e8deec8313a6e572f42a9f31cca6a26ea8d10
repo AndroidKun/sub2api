@@ -1,0 +1,107 @@
+backend/internal/pkg/typesafe/client.go
+  744ad3ef161c9865 28-37,140-152,169,173-177,186
+backend/internal/service/content_moderation_fastpath.go
+  744ad3ef161c9865 1-227
+backend/internal/handler/grok_audio.go
+  744ad3ef161c9865 282-284
+frontend/src/i18n/locales/en/admin/channels.ts
+  744ad3ef161c9865 211-212,549
+backend/internal/handler/content_moderation_helper.go
+  744ad3ef161c9865 41-42,46,48,58,61,69-73,75
+backend/internal/handler/openai_images.go
+  744ad3ef161c9865 298
+backend/internal/service/content_moderation.go
+  744ad3ef161c9865 521,523-524,613-614,624-625,1046,1072,1086,1169,1250-1260,1262-1271,1273-1304,1306-1376,1385-1386,1388,1390-1391,1395,1398,1406-1407,1409,1411-1416,1452-1453,1477,1483-1518,1623-1624,2030,2069,2089,2601-2606,2734-2735,3322-3323,3325
+backend/internal/service/content_moderation_accounts_test.go
+  744ad3ef161c9865 1-110,112,114-119,121-124,126-455
+backend/internal/server/routes/admin.go
+  744ad3ef161c9865 180
+backend/internal/service/openai_live.go
+  744ad3ef161c9865 179-184
+backend/internal/handler/gateway_handler_responses.go
+  744ad3ef161c9865 241-243
+backend/internal/handler/openai_images_safety.go
+  744ad3ef161c9865 1-53,55-62
+backend/internal/handler/security_audit_errors.go
+  744ad3ef161c9865 6,18-50,55-72,74,81-82,90-107,109,116-117,125-138,140,143-144,152-169,171,178-179,187-200,202,209-210,218-238,240,247,257,259-261
+backend/internal/handler/content_moderation_account_gate_test.go
+  744ad3ef161c9865 1-251
+backend/internal/handler/gateway_web_search.go
+  744ad3ef161c9865 178-181
+backend/internal/handler/openai_live.go
+  744ad3ef161c9865 116-122,124-128
+backend/internal/repository/content_moderation_accounts.go
+  744ad3ef161c9865 1-56,61-159
+backend/internal/handler/admin/content_moderation_accounts_handler_test.go
+  744ad3ef161c9865 1-141
+backend/internal/handler/openai_embeddings.go
+  744ad3ef161c9865 184-186
+backend/internal/securityaudit/coordinator_legacy.go
+  744ad3ef161c9865 18,22
+backend/internal/service/content_moderation_accounts.go
+  744ad3ef161c9865 1-26,33-66,72-83,85-86,88,98-110,112-116,118-312
+backend/internal/service/content_moderation_engines.go
+  744ad3ef161c9865 164,167-169
+backend/internal/handler/openai_chat_completions.go
+  744ad3ef161c9865 230-232
+backend/internal/service/content_moderation_image_safety.go
+  744ad3ef161c9865 1-18,30-31,34,39-40,43-44,81-85,87-122,127-188
+backend/internal/service/content_moderation_typesafe.go
+  744ad3ef161c9865 5,32-37,45-60,92-95
+backend/internal/handler/gateway_systemone.go
+  744ad3ef161c9865 164-166
+backend/internal/handler/openai_gateway_count_tokens.go
+  744ad3ef161c9865 126-128,303-305
+backend/internal/handler/security_audit_helper.go
+  744ad3ef161c9865 78-82,84-90,108-110,173,175
+backend/internal/handler/admin/content_moderation_handler.go
+  744ad3ef161c9865 40,110,253-289
+backend/internal/handler/grok_media.go
+  744ad3ef161c9865 360-362
+backend/internal/handler/gateway_handler_chat_completions.go
+  744ad3ef161c9865 241-243
+backend/internal/service/content_moderation_input.go
+  744ad3ef161c9865 147-148,308,315,501-513,519-521
+backend/internal/handler/openai_gateway_handler.go
+  744ad3ef161c9865 3404,3685-3690
+backend/internal/handler/batch_image_handler.go
+  744ad3ef161c9865 50-54,96-101
+backend/internal/handler/openai_alpha_search.go
+  744ad3ef161c9865 176-178
+backend/internal/securityaudit/coordinator.go
+  744ad3ef161c9865 90
+backend/internal/handler/gemini_cached_contents_handler.go
+  744ad3ef161c9865 197-199
+backend/internal/handler/gateway_handler.go
+  744ad3ef161c9865 657-659,931-935,1147-1154,1158,1161
+backend/internal/handler/content_moderation_account_gate.go
+  744ad3ef161c9865 1-225
+backend/internal/service/batch_image_public.go
+  744ad3ef161c9865 238-240
+backend/internal/handler/gemini_v1beta_handler.go
+  744ad3ef161c9865 640-642
+frontend/src/i18n/locales/zh/admin/channels.ts
+  744ad3ef161c9865 211-212,549
+backend/internal/securityaudit/prompt_types.go
+  744ad3ef161c9865 71-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "df9e8deec8313a6e572f42a9f31cca6a26ea8d10",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 2598,
+      "overriden_lines": 0
+    }
+  }
+}

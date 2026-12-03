@@ -1,0 +1,27 @@
+backend/internal/pkg/apicompat/anthropic_image_sources_test.go
+  744ad3ef161c9865 1-86
+backend/internal/pkg/apicompat/types.go
+  744ad3ef161c9865 209-213,221-223
+backend/internal/pkg/apicompat/anthropic_to_responses.go
+  744ad3ef161c9865 391-392,394-400
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "11824fc83ec9c3fd7c0721d5d5c3757279f52940",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 97,
+      "overriden_lines": 0
+    }
+  }
+}

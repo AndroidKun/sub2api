@@ -1,0 +1,23 @@
+backend/internal/service/openai_ws_v2_passthrough_ttft_mode_test.go
+  744ad3ef161c9865 5,24-72,110-117,122,131-132,138-142,167,210-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "edce7816cba5bd67cd4773f64219ee120d1eed2e",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 70,
+      "overriden_lines": 0
+    }
+  }
+}

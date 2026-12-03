@@ -1,0 +1,25 @@
+backend/internal/service/gemini_messages_compat_service.go
+  744ad3ef161c9865 3104,3107-3110,3113,3118,3125-3131,3135,3137-3140,3935-3936,4029-4030,4040
+backend/internal/service/gemini_messages_compat_service_test.go
+  744ad3ef161c9865 1196,1198-1213,1248,1258-1304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "8f86cdf3d784b9e152435ed7a4a28c5e22ba2c22",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 84,
+      "overriden_lines": 0
+    }
+  }
+}

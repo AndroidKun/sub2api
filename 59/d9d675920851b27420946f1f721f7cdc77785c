@@ -1,0 +1,37 @@
+backend/internal/domain/codex_models_manifest_config.go
+  744ad3ef161c9865 15-21
+backend/internal/service/openai_codex_models_keep_auto_modes_test.go
+  744ad3ef161c9865 1-91
+backend/internal/handler/dto/group_mapper_codex_manifest_test.go
+  744ad3ef161c9865 20,31,39
+backend/internal/service/group_codex_models_manifest.go
+  744ad3ef161c9865 28
+frontend/src/types/index.ts
+  744ad3ef161c9865 1442,2329,2345-2346
+frontend/src/i18n/locales/zh/admin/overview.ts
+  744ad3ef161c9865 1178-1180
+frontend/src/i18n/locales/en/admin/overview.ts
+  744ad3ef161c9865 1181-1183
+backend/internal/service/openai_codex_models_service.go
+  744ad3ef161c9865 458-459,472,807,1340-1362,1369-1371,1383,1575-1587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "59d9d675920851b27420946f1f721f7cdc77785c",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 138,
+      "overriden_lines": 0
+    }
+  }
+}

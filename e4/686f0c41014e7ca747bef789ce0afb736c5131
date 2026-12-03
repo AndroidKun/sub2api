@@ -1,0 +1,31 @@
+backend/internal/config/config.go
+  744ad3ef161c9865 1196-1197,2682
+backend/internal/service/antigravity_gateway_compat.go
+  744ad3ef161c9865 325-329
+backend/internal/service/antigravity_gateway_compat_test.go
+  744ad3ef161c9865 1419-1435
+backend/internal/config/config_test.go
+  744ad3ef161c9865 135-142
+deploy/config.example.yaml
+  744ad3ef161c9865 242,526-530
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "e4686f0c41014e7ca747bef789ce0afb736c5131",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 38,
+      "overriden_lines": 0
+    }
+  }
+}

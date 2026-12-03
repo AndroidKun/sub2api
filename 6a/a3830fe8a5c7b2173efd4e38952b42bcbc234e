@@ -1,0 +1,25 @@
+backend/internal/service/gateway_forward_as_chat_completions.go
+  744ad3ef161c9865 430,543-548,550-554,556-558,560-566,572
+backend/internal/service/gateway_forward_as_chat_completions_test.go
+  744ad3ef161c9865 20,291-375
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "6aa3830fe8a5c7b2173efd4e38952b42bcbc234e",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 10,
+      "overriden_lines": 0
+    }
+  }
+}

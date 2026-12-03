@@ -1,0 +1,31 @@
+backend/internal/service/antigravity_gateway_claude.go
+  744ad3ef161c9865 214-218,363-365
+backend/internal/service/antigravity_quota_exhausted_switch_test.go
+  744ad3ef161c9865 1-175
+backend/internal/service/antigravity_bare429_request_scope_test.go
+  744ad3ef161c9865 115-117,122-127
+backend/internal/service/antigravity_gateway_service.go
+  744ad3ef161c9865 17,111-112,580-582
+backend/internal/service/antigravity_gateway_retry.go
+  744ad3ef161c9865 287-293,682,936-944,946
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "8c26f06080a0e0189d4c0fce7649cb7b338f68ce",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 261,
+      "overriden_lines": 0
+    }
+  }
+}

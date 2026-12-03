@@ -1,0 +1,25 @@
+backend/internal/service/gemini_sse_comment_compat.go
+  744ad3ef161c9865 4,13,16-20,22-25,28-29,32-59
+backend/internal/service/gemini_sse_comment_compat_test.go
+  744ad3ef161c9865 23-30,54-58,111-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "ad4f490b3e99523b28437825f142a829631063ef",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 60,
+      "overriden_lines": 0
+    }
+  }
+}

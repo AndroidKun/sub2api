@@ -1,0 +1,49 @@
+backend/internal/handler/openai_images_balance_test.go
+  744ad3ef161c9865 29-32
+backend/internal/service/retry_after.go
+  744ad3ef161c9865 1-137
+backend/internal/handler/no_account_error.go
+  744ad3ef161c9865 35-38,75-78,142,162,169-179
+backend/internal/handler/gateway_handler_responses.go
+  744ad3ef161c9865 241-243,418
+backend/internal/service/gateway_model_availability.go
+  744ad3ef161c9865 6,28-32,52-54,111,119-123,125-126,129-153
+backend/internal/config/config.go
+  744ad3ef161c9865 1199-1200,2686
+deploy/config.example.yaml
+  744ad3ef161c9865 242,526-534,584-586
+backend/internal/handler/no_account_error_test.go
+  744ad3ef161c9865 325-382
+backend/internal/handler/openai_gateway_credential_failover_test.go
+  744ad3ef161c9865 280,294-295,298,311-312,443-476
+backend/internal/handler/openai_gateway_handler.go
+  744ad3ef161c9865 3404,3689-3695,3833-3838,3841
+backend/internal/service/openai_gateway_upstream_errors.go
+  744ad3ef161c9865 760,815-818,964,984
+backend/internal/service/openai_gateway_model_availability.go
+  744ad3ef161c9865 6,58,70-74,76-77
+backend/internal/service/retry_after_test.go
+  744ad3ef161c9865 1-178
+backend/internal/handler/gateway_handler_chat_completions.go
+  744ad3ef161c9865 241-243,433
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "3c4d5eb9c3960955b9c098141dc9fe44befb66f7",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 512,
+      "overriden_lines": 0
+    }
+  }
+}

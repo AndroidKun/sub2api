@@ -1,0 +1,37 @@
+backend/internal/service/openai_oauth_model_support_test.go
+  744ad3ef161c9865 30-32,34,58-61,79-82,89-90
+backend/internal/service/composite_platform_test.go
+  744ad3ef161c9865 215-218
+backend/internal/service/openai_gpt56_max_test.go
+  744ad3ef161c9865 73-76
+backend/internal/service/openai_gateway_request_body.go
+  744ad3ef161c9865 2871
+backend/internal/service/openai_codex_models_service_test.go
+  744ad3ef161c9865 841-842,910-986,1242,3995-4018
+backend/internal/service/openai_model_mapping.go
+  744ad3ef161c9865 62-72,86
+backend/internal/service/composite_platform.go
+  744ad3ef161c9865 190
+backend/internal/service/openai_codex_models_service.go
+  744ad3ef161c9865 456-457,470,805,1338-1360,1367-1369,1381,1559-1560
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "428b264a2197b9ad992653551925c4f491359a9d",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 71,
+      "overriden_lines": 0
+    }
+  }
+}

@@ -1,0 +1,23 @@
+backend/internal/service/antigravity_retry_reset_test.go
+  744ad3ef161c9865 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "50905c981d754aed9c3665fdd37958999e3d16de",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 50,
+      "overriden_lines": 0
+    }
+  }
+}

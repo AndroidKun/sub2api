@@ -1,0 +1,53 @@
+backend/internal/handler/usage_handler_daily_test.go
+  744ad3ef161c9865 67
+backend/internal/server/api_contract_test.go
+  744ad3ef161c9865 1503
+backend/cmd/server/wire_gen.go
+  744ad3ef161c9865 211
+backend/internal/handler/dto/types.go
+  744ad3ef161c9865 464-478,491-505,607-611
+backend/internal/handler/usage_handler.go
+  744ad3ef161c9865 53,62,69,73-95,97-98,103-105,107-110,296,440
+frontend/src/types/index.ts
+  744ad3ef161c9865 1440,2327,2343-2344
+backend/internal/handler/dto/mappers_usage_test.go
+  744ad3ef161c9865 335-400
+backend/internal/handler/dto/mappers.go
+  744ad3ef161c9865 565,611,767-786
+frontend/src/i18n/locales/zh/admin/channels.ts
+  744ad3ef161c9865 211-212
+frontend/src/i18n/locales/en/dashboard.ts
+  744ad3ef161c9865 375
+backend/internal/service/channel_expose_response_model_test.go
+  744ad3ef161c9865 1-38
+frontend/src/i18n/locales/zh/dashboard.ts
+  744ad3ef161c9865 380
+backend/internal/handler/usage_handler_request_type_test.go
+  744ad3ef161c9865 84
+backend/internal/service/channel_service.go
+  744ad3ef161c9865 510-531
+backend/internal/service/channel.go
+  744ad3ef161c9865 315-328
+frontend/src/i18n/locales/en/admin/channels.ts
+  744ad3ef161c9865 211-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "795fe74fdbac949829b55bca8dbdf415a9b4cb4f",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 214,
+      "overriden_lines": 0
+    }
+  }
+}

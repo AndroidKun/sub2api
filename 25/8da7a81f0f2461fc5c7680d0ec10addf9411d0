@@ -1,0 +1,35 @@
+frontend/src/i18n/locales/en/admin/channels.ts
+  744ad3ef161c9865 211-212,534
+backend/internal/service/content_moderation_image_safety.go
+  744ad3ef161c9865 1-18,22-23,27-29,31-32,34-35,37-77,80-141
+backend/internal/handler/openai_images_safety_test.go
+  744ad3ef161c9865 1-131
+backend/internal/service/content_moderation_image_safety_test.go
+  744ad3ef161c9865 1-167
+frontend/src/i18n/locales/zh/admin/channels.ts
+  744ad3ef161c9865 211-212,534
+backend/internal/handler/openai_images.go
+  744ad3ef161c9865 295
+backend/internal/handler/openai_images_safety.go
+  744ad3ef161c9865 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "258da7a81f0f2461fc5c7680d0ec10addf9411d0",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 492,
+      "overriden_lines": 0
+    }
+  }
+}

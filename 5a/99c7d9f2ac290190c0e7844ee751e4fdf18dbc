@@ -1,0 +1,27 @@
+.github/release-tools/release_matrix.py
+  744ad3ef161c9865 66-74,173
+.github/release-tools/test_release_matrix.py
+  744ad3ef161c9865 124-139,141
+.github/workflows/release.yml
+  744ad3ef161c9865 23-27,72,77-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "5a99c7d9f2ac290190c0e7844ee751e4fdf18dbc",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 36,
+      "overriden_lines": 0
+    }
+  }
+}

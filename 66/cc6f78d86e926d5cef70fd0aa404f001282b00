@@ -1,0 +1,23 @@
+backend/internal/service/gateway_thinking_filter_precheck_test.go
+  744ad3ef161c9865 5,7-9,12,83-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "66cc6f78d86e926d5cef70fd0aa404f001282b00",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 20,
+      "overriden_lines": 0
+    }
+  }
+}

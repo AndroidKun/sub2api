@@ -1,0 +1,41 @@
+backend/internal/pkg/usagestats/usage_log_types.go
+  744ad3ef161c9865 343-344,361-364
+frontend/src/i18n/locales/en/admin/accounts.ts
+  744ad3ef161c9865 1746-1747
+frontend/src/i18n/locales/zh/admin/accounts.ts
+  744ad3ef161c9865 1844-1845
+backend/internal/service/account_usage_upstream_errors_test.go
+  744ad3ef161c9865 1-153
+backend/internal/service/account_usage_service.go
+  744ad3ef161c9865 196-197,1759-1767,1771-1805
+backend/internal/service/wire.go
+  744ad3ef161c9865 241,257-259
+frontend/src/types/index.ts
+  744ad3ef161c9865 1437,2322,2338-2339
+backend/cmd/server/wire_gen.go
+  744ad3ef161c9865 211
+backend/internal/repository/usage_log_repo_integration_test.go
+  744ad3ef161c9865 950-986
+backend/internal/repository/usage_log_repo_stats.go
+  744ad3ef161c9865 390-464
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "6ef332843ac62b1d0f95c0cd8a2e3c76a835423f",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 381,
+      "overriden_lines": 0
+    }
+  }
+}

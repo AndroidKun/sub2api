@@ -1,0 +1,25 @@
+backend/internal/service/content_moderation_input.go
+  744ad3ef161c9865 127-128,245,248,395-396
+backend/internal/service/content_moderation_input_test.go
+  744ad3ef161c9865 195-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "99be85232b103284719cadd03b0dd364dbfe97d5",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 25,
+      "overriden_lines": 0
+    }
+  }
+}

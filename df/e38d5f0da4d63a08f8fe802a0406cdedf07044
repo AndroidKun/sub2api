@@ -1,0 +1,25 @@
+backend/internal/service/openai_gateway_failed_event_sanitize_test.go
+  744ad3ef161c9865 1-5,7-102
+backend/internal/service/openai_gateway_response_handling.go
+  744ad3ef161c9865 2081-2082
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "dfe38d5f0da4d63a08f8fe802a0406cdedf07044",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 28,
+      "overriden_lines": 0
+    }
+  }
+}

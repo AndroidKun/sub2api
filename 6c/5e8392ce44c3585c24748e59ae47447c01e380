@@ -1,0 +1,23 @@
+backend/internal/service/openai_responses_tools_failover_test.go
+  744ad3ef161c9865 1-21,27-29,31-57,60,62,64-70,113-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "6c5e8392ce44c3585c24748e59ae47447c01e380",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 42,
+      "overriden_lines": 0
+    }
+  }
+}

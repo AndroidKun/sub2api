@@ -1,0 +1,27 @@
+backend/internal/service/antigravity_quota_fetcher.go
+  744ad3ef161c9865 163
+backend/internal/service/account_usage_service.go
+  744ad3ef161c9865 183-184,1707
+backend/internal/service/antigravity_quota_fetcher_test.go
+  744ad3ef161c9865 102,107,351,370-394
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "8723fc6c8634301a1722c38a08880ba23df8bd52",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 31,
+      "overriden_lines": 0
+    }
+  }
+}

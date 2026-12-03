@@ -1,0 +1,27 @@
+backend/internal/handler/openai_responses_passthrough_keepalive_failover_test.go
+  744ad3ef161c9865 1-165
+backend/internal/service/openai_compact_sse_keepalive.go
+  744ad3ef161c9865 9,18-42,58-63,91-93,148,190-191,216,233-243
+backend/internal/service/openai_compact_sse_keepalive_test.go
+  744ad3ef161c9865 9,262-263,327-410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "af7ab1ad94d9cf865b74f89dfdc01836cdbf1c99",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 300,
+      "overriden_lines": 0
+    }
+  }
+}

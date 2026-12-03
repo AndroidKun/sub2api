@@ -1,0 +1,25 @@
+backend/resources/model-pricing/model_prices_and_context_window.json
+  744ad3ef161c9865 2-19
+backend/internal/service/pricing_service_test.go
+  744ad3ef161c9865 1406-1465
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "db772820d8e8cc55a65f65cfa269806f835bf7ee",
+  "prompts": {
+    "744ad3ef161c9865": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc6533e4effeK0Yx7VnmRJDZbj",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 49231,
+      "total_deletions": 1328,
+      "accepted_lines": 78,
+      "overriden_lines": 0
+    }
+  }
+}
