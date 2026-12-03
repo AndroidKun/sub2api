@@ -1,0 +1,126 @@
+检测接口
+消耗检测次数
+适用于 API 中转用户 —— 购买了第三方中转服务，想验证上游是否为官方 Claude 直连。按次调用，每次消耗 1 次检测额度。
+
+POST
+/api/v1/check
+消耗 1 次
+发起一次 API 检测，验证目标中转是否为官方 Claude。每次调用消耗 1 次检测额度。返回 taskId 后，轮询 GET /api/v1/check/:taskId 获取结果。
+
+请求参数
+
+字段	类型	说明
+url必填	string	目标中转 API 地址（自动补全 /v1/messages）
+apiKey必填	string	上游 API Key（用于调用目标 API）
+model必填	string	要检测的模型，如 claude-opus-4-8
+provider	string	检测线路：claude（默认，Anthropic /v1/messages）或 codex（OpenAI /v1/responses）
+checkTokenUsage	boolean	是否启用 token 用量审计（多消耗约 7 轮对话）
+attributionOnly	boolean	只跑数字指纹归因，检测模型是否被替换（3 轮请求，不做完整评分）
+concurrency	number	API 并发数 1-5（默认 1），对应首页 1x / 3x / 5x；attributionOnly 时忽略
+请求示例
+
+curl -X POST https://cctest.ai/api/v1/check \
+  -H "Authorization: Bearer cct-YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-relay.com",
+    "apiKey": "sk-your-upstream-key",
+    "model": "claude-opus-4-8"
+  }'
+复制
+响应示例
+
+{
+  "taskId": "a1b2c3d4-..."
+}
+复制
+响应字段
+
+字段	类型	说明
+taskId	string	异步任务 ID，用于轮询 GET /api/v1/check/:taskId 获取结果
+
+GET
+/api/v1/check/:taskId
+查询检测任务结果。轮询此接口直到 status 为 done 或 error。不消耗检测次数。建议间隔 2-3 秒轮询。
+
+请求示例
+
+curl https://cctest.ai/api/v1/check/TASK_ID \
+  -H "Authorization: Bearer cct-YOUR_KEY"
+复制
+响应示例
+
+{
+  "status": "done",
+  "step": 10,
+  "stepName": "evaluate",
+  "progress": 1,
+  "expectedModel": "claude-opus-4-8",
+  "responseModel": "claude-opus-4-8",
+  "scores": {
+    "tag_check": 10,
+    "stream_structure": 10,
+    "non_stream": 10,
+    "websearch": 10,
+    "signature_proto": 10,
+    "output_config": 10,
+    "server_tool": 10,
+    "knowledge": 10,
+    "model_attribution": 10,
+    "doc_recognition": 10,
+    "image_recognition": 10
+  },
+  "verdictKey": "official",
+  "total": 100,
+  "streamChannel": "anthropic",
+  "nonStreamChannel": null,
+  "tokenAudit": {
+    "rows": [ ... ],
+    "totalCost": 0.29,
+    "baselineTotalCost": 0.46,
+    "overallRatio": 0.63,
+    "cacheHitRate": 96,
+    "anomalies": []
+  }
+}
+复制
+响应字段
+
+字段	类型	说明
+status	string	任务状态：pending / running / done / error
+progress	number	进度 0~1（可用于进度条）
+step	number	当前步骤序号（0 起）
+stepName	string	当前步骤名：tag / structure / behavior / signature / multimodal / tokenAudit
+expectedModel	string	请求时指定的目标模型
+scores	object	各维度得分（满分见下方）
+scores.tag_check	number	标签检测 (0-10)
+scores.stream_structure	number	流结构校验 (0-10)
+scores.non_stream	number	非流结构校验 (0-10)
+scores.websearch	number	WebSearch (0-10)
+scores.signature_proto	number	签名校验 (0-10)
+scores.output_config	number	结构化输出 (0-10)
+scores.server_tool	number	工具调用 (0-10)
+scores.knowledge	number	知识库检测 (0-10)
+scores.model_attribution	number	数字指纹模型归因 (0-10)
+scores.doc_recognition	number	文档识别 (0-10)
+scores.image_recognition	number	图片识别 (0-10)
+verdictKey	string	最终判定：official / official_flawed / unofficial / reversed / not_claude
+total	number	总分 0-100
+error	string?	错误信息（仅 status=error 时存在）
+responseModel	string?	实际检测到的模型名称
+hasVertex	boolean	是否经过 Google Vertex AI 代理
+streamChannel	string?	流式请求检测到的渠道
+nonStreamChannel	string?	非流式请求检测到的渠道
+metrics	object?	性能指标
+metrics.latencyMs	number	响应总延迟（毫秒）
+metrics.ttfbMs	number	首字时间（毫秒）
+metrics.tokensPerSec	number	生成速度（token/s）
+metrics.inputTokens	number	输入 token 数
+metrics.outputTokens	number	输出 token 数
+tokenAudit	object?	Token 用量审计详情（仅 checkTokenUsage=true 时返回）
+tokenAudit.rows	array	每轮对话的 token 用量明细
+tokenAudit.totalCost	number	实际总费用（美元）
+tokenAudit.baselineTotalCost	number	官方基线费用（美元）
+tokenAudit.overallRatio	number	实际/基线费用比（<1 低于官方，>1 高于官方）
+tokenAudit.cacheHitRate	number	缓存命中率（百分比）
+tokenAudit.anomalies	array	异常标记列表

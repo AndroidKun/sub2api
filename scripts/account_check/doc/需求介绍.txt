@@ -1,0 +1,30 @@
+需求背景：
+现在为了定时（时间间隔可配置）检测系统中指定分组（可动态配置具体多个分组）下的优先级小于3且状态正常可调度的上游渠道账号是否有对指定模型版本（可动态配置具体多个模型版本，例如claude-opus-5-5，claude-fable-5-2，gpt-6-astra等）进行掺水等操作，
+因此使用第三方检测API对这些账号进行检测，但是为了更好管理Key和查看对应的检测使用记录，需要自动为每个需要检测的上游渠道账号建立对应的检验分组并创建相应的API Key，用于提供给第三方检测API检测使用。
+提供两种不同的第三方检测API分别用于检测Claude Code模型和GPT模型，API文档如下：
+/Users/kennor/Desktop/code/sub2api/scripts/account_check/doc/第三方检测GPT模型API文档.txt
+/Users/kennor/Desktop/code/sub2api/scripts/account_check/doc/第三方检测Claude Code模型API文档.txt
+
+同时为了隔离自动创建的分组和key，以及对应的使用记录，部署了两套sub2api系统，分别对应正式生产系统和隔离检测系统。
+正式生产系统和隔离检测系统都用同一个PostgresSQL实例，但是正式生产系统对应的数据库名称为sub2api_latest，隔离检测系统对应的数据库名称为sub2api。两个数据库库表结构一致。
+正式生产系统中的账号信息会定时手动同步到隔离检测系统数据库。
+
+定时任务流程：
+1. 从数据库sub2api_latest中查询指定分组下优先级小于3且状态正常可调度的上游渠道账号。
+2. 根据上游渠道账号名称查询数据库sub2api是否有对应的账号，如果没有相同的账号名称则跳过，并且通知到Lark，如果能匹配到名称相同的账号，则进一步判断是否已经自动创建过对应的检验分组和相应的API Key的记录，如果没有，则创建分组，分组名称为上游渠道账号名称+“模型检测分组”，例如上游渠道名称为CC-P，则分组名称为CC-P模型检测分组。创建API Key的名称类似，API Key关联用户ID可配置，默认为1，为上游渠道账号名称+“模型检测Key”，例如CC-P模型检测Key。创建分组后自动把对应的上游渠道加入分组中。并把分组和API Key的信息保存到sub2api中。
+ API Key自动生成逻辑（api_key_service.go:387-401）：
+  key = prefix + hex.EncodeToString(32字节随机数)
+      = "sk-" + 64位十六进制字符串
+      = 总长度 67 字符（远小于 MaxLen 128）
+  prefix 从配置读取，配置为空时默认 "sk-"。
+用和系统一致的格式：
+  import os, secrets
+  key = "sk-" + secrets.token_hex(32)  # 结果：sk- + 64位hex，共67字符
+
+3. 最后把base_url、API Key和指定模型版本交由对应的第三方检测API进行检测。
+4. 检测结果通过Lark进行通知，Lark通知地址：https://open.larksuite.com/open-apis/bot/v2/hook/9e5658f1-4eb4-4bc9-8737-2fd8044a8974
+
+
+编程语言：
+用Python脚本实现。
+脚本实现后存放在此位置：/Users/kennor/Desktop/code/sub2api/scripts/account_check/scripts

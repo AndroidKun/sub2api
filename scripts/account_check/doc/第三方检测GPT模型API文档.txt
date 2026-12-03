@@ -1,0 +1,117 @@
+降智检测
+一个接口，四种模式：糖果检测、鹈鹕骑行、自由创作、HTML 分类。
+
+POST
+/api/v1/tests
+异步检测
+公开免费接入
+无需注册或本站访问令牌。四种模式均需填写上游 Base URL 和 API Key。糖果、鹈鹕骑行与自由创作调用上游，由对应服务商计费；HTML 分类仅在本地执行，不调用上游、不消耗 Token。
+
+以下接口适合从服务端调用，目前未开放跨域浏览器访问。示例中的 Base URL 为本站地址，请与请求参数中的上游 base_url 区分。
+
+用 benchmark 直接选择检测模式。糖果检测使用 candy；鹈鹕骑行使用 pelican；自由创作使用 creative；已有源码分类使用 html，并提交非空 html 字段。其余三种模式不接受 HTML 源码。
+
+生成请求统一使用 Responses。不再提供 protocol 或 random_scene 参数，传入会返回 400；自由创作直接选择 benchmark: "creative"。
+
+直接提交 JSON 即可，任务 id 由服务端生成。需要重试去重时，可选传入 Idempotency-Key 请求头（1–128 位英文字母、数字、下划线或连字符）；任务保留期间，仅同一客户端 IP、相同幂等键和请求体会复用任务，更换 IP 不去重。
+
+糖果检测
+鹈鹕骑行
+自由创作
+HTML 分类
+
+curl --fail-with-body -X POST 'https://manxue.ai/api/v1/tests' \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "benchmark": "candy",
+    "base_url": "https://api.example.com/v1",
+    "api_key": "YOUR_UPSTREAM_KEY"
+  }'
+糖果检测省略模型与推理程度时，使用 gpt-6-astra 和 low。可按需添加 reasoning_effort 与 service_tier。
+
+请求参数
+参数	类型 / 必填	说明
+benchmark	string · 必填	四种模式：candy（糖果检测）、pelican（鹈鹕骑行）、creative（自由创作）、html（HTML 分类）。
+base_url	string · 必填	四种模式均必填。上游公网 HTTPS API 基础地址，例如 https://api.example.com/v1；保留自定义路径并追加 /responses。HTML 分类只校验地址格式，不访问上游。
+api_key	string · 必填	四种模式均必填。上游 API Key，不要放入 URL。HTML 分类不使用此 Key，也不验证其是否可用。
+model	string · 按模式	糖果检测可选，默认 gpt-6-astra，独立于定时监控配置。鹈鹕骑行与自由创作必须显式填写上游支持的模型；分类器基于 gpt-6-astra 训练，其他模型结果仅供参考。HTML 分类仍须填写 gpt-6-astra，此字段不表示本地分类器名称，也不能证明源码由该模型生成。
+reasoning_effort	string · 可选	默认 low。糖果支持 low、medium、high、xhigh、max、ultra；其余模式支持 low、medium、high。是否支持所选推理程度取决于上游模型；HTML 分类不使用此参数。
+service_tier	string · 可选	四种模式均可填写 priority（Fast）或 ultrafast（UltraFast）；默认不向上游添加此字段。是否支持取决于上游服务；HTML 分类不使用此参数。
+html	string · HTML 分类必填	仅 benchmark 为 html 时提交非空 HTML 文本，最大 2 MiB，由服务端本地分类器评估，不调用上游、不消耗 Token。其余三种模式不接受此字段。
+任务状态与结果
+创建成功返回 202 Accepted。保存 id，定期查询直到状态变为 succeeded、failed 或 cancelled。任务最长执行 10 分钟，保留 1 小时，在 expires_at 后失效，请及时保存结果。
+
+这些任务不会自动发布到访客检测。查询和取消只需返回的随机任务 id。请妥善保存该 id，任何持有者均可读取结果或取消任务。
+
+202 · 响应示例
+
+{
+  "id": "TEST_ID",
+  "benchmark": "candy",
+  "status": "running",
+  "phase": "generating",
+  "expires_at": "2026-09-19T01:00:00Z"
+}
+GET
+/api/v1/tests/{id}
+查询进度与结果
+DELETE
+/api/v1/tests/{id}
+取消任务
+查询 / 取消
+
+# 保存 POST 响应中的 id；建议每 2–5 秒查询
+curl --fail-with-body 'https://manxue.ai/api/v1/tests/TEST_ID'
+
+# 取消尚未完成的检测
+curl --fail-with-body -X DELETE 'https://manxue.ai/api/v1/tests/TEST_ID'
+字段	含义
+benchmark	原样返回所选模式：candy、pelican、creative 或 html。
+status / phase	任务状态及执行阶段：generating、classifying 或 complete。
+candy	糖果结果，包含 passed（通过）、incorrect（答案不符）、error（检测异常）状态、耗时及可用的 token 统计。
+result / assessment	鹈鹕骑行、自由创作和 HTML 分类的源码及分类结果。assessment.quality 为 normal（正常）、degraded（疑似降智）或 unknown（未能判定），并附原因与评估来源。鹈鹕骑行或自由创作使用其他模型时，assessment.label 为“参考”，reason 说明训练范围；quality 保留原始分类，不应视为可靠的通过或降智结论。HTML 分类使用本地分类器，不产生上游 Token 用量。
+error	失败原因。任务完成不等于检测通过，应继续检查 candy 或 assessment。
+鹈鹕结果节选
+
+{
+  "benchmark": "pelican",
+  "status": "succeeded",
+  "phase": "complete",
+  "assessment": {
+    "quality": "normal",
+    "label": "正常",
+    "reason": "分类结果为正常；单次作品不能证明模型身份或整体能力",
+    "source": "source_classifier:MODEL_ID"
+  }
+}
+限流与错误处理
+建议每 2–5 秒查询任务。提交速率、同时运行数量和任务保留数量受部署配置限制；收到 429 或 503 时，按 Retry-After 退避后重试。任务与幂等记录保存在进程内，重启后失效；重启后请先核实结果，避免重复提交产生上游费用。
+
+状态码	含义	处理建议
+400	参数无效	检查检测类别、字段组合、分页参数及幂等键。
+404	任务不存在或已过期	确认任务 id 及 expires_at；服务重启也会使内存中的任务失效。
+409	幂等键冲突	同一客户端 IP 下，一个幂等键只对应同一请求；新检测使用新键。
+413	请求过大	缩小 HTML 或请求体后重试。
+415	请求格式不支持	使用 Content-Type: application/json 提交检测请求。
+429 / 503	请求受限或服务繁忙	遵循 Retry-After，使用指数退避并加入随机抖动。
+02
+糖果监控状态
+读取糖果定时检测的运行状态、最近记录和答案。
+
+GET
+/api/public/monitors
+读取 candy
+读取响应中的 candy 对象。无需参数或 API Key，读取不会触发检测。无记录时 history 为空数组；configured 表示是否配置监控。
+
+糖果监控状态
+
+curl --fail-with-body 'https://manxue.ai/api/public/monitors' | jq '.candy'
+字段	说明
+configured / model / reasoning_effort / service_tier	是否配置监控、模型名称、推理程度及服务档位（priority 为 Fast）；不会返回 API Key。
+running / interval_seconds	当前是否正在检测、定时检测间隔（秒）。
+last_checked_at / next_run_at	最近完成与下次计划检测时间；尚无记录或正在检测时，相应时间可能省略。
+history	最近最多 60 条记录，按旧到新排列。每条包含 id、status、started_at、finished_at、duration_ms 及可用的 token 统计。
+history[].status	passed（通过）、incorrect（未通过）、error（检测失败或无法判定）。计算通过率时排除 error。
+history[].answer	糖果检测的回答正文；检测异常时查看该条记录的 error。
+建议每 30 秒读取一次，在客户端共享缓存。本接口返回当前状态，不使用分页、增量游标或 ETag 条件请求。
+

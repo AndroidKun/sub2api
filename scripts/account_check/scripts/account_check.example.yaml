@@ -1,0 +1,69 @@
+# account_check 配置样例
+# 用法：
+#   pip install "httpx[http2]" "psycopg[binary]" pyyaml
+#   python3 account_check.py --config account_check.yaml --dry-run
+#   python3 account_check.py --config account_check.yaml --once
+
+# 生产系统（只读）：查询待检测的上游渠道账号
+source_db:
+  dsn: "postgres://user:pass@127.0.0.1:5432/sub2api_latest?sslmode=disable"
+
+# 隔离检测系统（读写）：自动建检测分组/Key，并作为第三方检测的 base_url 来源
+target_db:
+  dsn: "postgres://user:pass@127.0.0.1:5432/sub2api?sslmode=disable"
+
+scheduler:
+  # 标准 5 段 cron 表达式（分 时 日 月 周），非空时优先于 interval_minutes，
+  # 例："0 * * * *" 每小时整点；"0 10,16,22 * * *" 每天 10/16/22 点；
+  #     "*/30 * * * *" 每 30 分钟；"0 9 * * 1-5" 工作日 09:00
+  cron: "0 10,16,22 * * *"
+  # 定时间隔（分钟）；仅在 cron 为空且不传 --once 的守护模式下生效
+  interval_minutes: 60
+  # 从哪些分组下挑选待检测账号（分组名称，按需增删）
+  source_groups:
+    - "CC-P"
+  # 账号优先级门槛：priority < priority_lt 才会被选中
+  priority_lt: 3
+  # 要检测的模型版本列表；claude* 走 cctest.ai，其余走 manxue.ai
+  models:
+    - "claude-opus-5-5"
+    - "claude-fable-5-2"
+    - "gpt-6-astra"
+
+target:
+  # 自动创建的 API Key 关联的用户 ID
+  user_id: 1
+  # 自动创建 Key 的前缀，与系统默认一致
+  api_key_prefix: "sk-"
+  # 隔离检测系统对外暴露的网关地址，传给第三方检测 API 的 base_url/url
+  base_url: "https://api.openllm.shop"
+
+checkers:
+  # 检测 Claude Code 模型：cctest.ai
+  claude:
+    base_url: "https://cctest.ai"
+    # cct-xxx，待申请后填入；可用 ${CCTEST_API_KEY} 从环境变量注入
+    api_key: "${CCTEST_API_KEY}"
+    provider: "claude"          # claude | codex
+    check_token_usage: false
+    attribution_only: false
+    concurrency: 1
+    poll_interval_seconds: 3
+    poll_timeout_seconds: 600
+
+  # 检测 GPT 模型：manxue.ai
+  gpt:
+    base_url: "https://manxue.ai"
+    benchmark: "candy"          # candy | pelican | creative | html
+    reasoning_effort: "low"
+    poll_interval_seconds: 3
+    poll_timeout_seconds: 600
+
+limits:
+  # 同时进行中的 (账号, 模型) 检测任务数
+  concurrency: 2
+
+alert:
+  lark_webhook_url: "https://open.larksuite.com/open-apis/bot/v2/hook/9e5658f1-4eb4-4bc9-8737-2fd8044a8974"
+  # 本轮无候选账号/无检测结果时是否也发一条简短通知
+  notify_when_empty: true
