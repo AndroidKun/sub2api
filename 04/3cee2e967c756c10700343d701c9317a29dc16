@@ -1,0 +1,23 @@
+frontend/src/views/admin/ListingsView.vue
+  45b8ab74ec152335 129,158-168,405,419-434
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.0.0",
+  "base_commit_sha": "043cee2e967c756c10700343d701c9317a29dc16",
+  "prompts": {
+    "45b8ab74ec152335": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dc105bb2dffeh1oPzJTdV5L8hN",
+        "model": "unknown"
+      },
+      "human_author": "Litien Zhao",
+      "messages": [],
+      "total_additions": 29,
+      "total_deletions": 5,
+      "accepted_lines": 29,
+      "overriden_lines": 0
+    }
+  }
+}
