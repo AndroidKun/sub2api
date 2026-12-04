@@ -126,7 +126,7 @@
               <th class="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400">站点名称</th>
               <th class="hidden px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 md:table-cell">分类</th>
               <th class="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400">状态</th>
-              <th class="hidden px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 lg:table-cell">追踪码</th>
+              <th class="hidden px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 lg:table-cell">追踪链</th>
               <th class="hidden px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400 sm:table-cell">优先级</th>
               <th class="px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400">操作</th>
             </tr>
@@ -155,10 +155,17 @@
                 </span>
               </td>
               <td class="hidden px-4 py-3 lg:table-cell">
-                <code
-                  v-if="site.ref_code"
-                  class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-dark-700 dark:text-gray-300"
-                >{{ site.ref_code }}</code>
+                <div v-if="site.ref_code" class="flex items-center gap-2">
+                  <code
+                    :title="trackLink(site)"
+                    class="max-w-[320px] truncate rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-dark-700 dark:text-gray-300"
+                  >{{ trackLink(site) }}</code>
+                  <button
+                    type="button"
+                    class="shrink-0 rounded border border-gray-200 px-2 py-0.5 text-xs text-gray-600 hover:bg-gray-50 dark:border-dark-600 dark:text-gray-300 dark:hover:bg-dark-700"
+                    @click="copyTrackLink(site)"
+                  >复制</button>
+                </div>
                 <span v-else class="text-xs text-gray-400">—</span>
               </td>
               <td class="hidden px-4 py-3 text-right tabular-nums text-gray-500 dark:text-gray-400 sm:table-cell">
@@ -395,6 +402,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import { useClipboard } from '@/composables/useClipboard'
 import {
   listSites,
   createSite,
@@ -407,6 +415,22 @@ import {
   type ListingSubmission,
   type StatsResponse,
 } from '@/api/admin/listings'
+
+// --- Track link ---
+const { copyToClipboard } = useClipboard()
+
+function trackLink(site: ListingSite): string {
+  const params = new URLSearchParams({
+    ref: site.ref_code,
+    utm_source: site.ref_code,
+    utm_medium: site.category || 'free',
+  })
+  return `${window.location.origin}/login?${params.toString()}`
+}
+
+function copyTrackLink(site: ListingSite) {
+  copyToClipboard(trackLink(site), '追踪链已复制')
+}
 
 // --- Stats ---
 const stats = ref<StatsResponse | null>(null)
