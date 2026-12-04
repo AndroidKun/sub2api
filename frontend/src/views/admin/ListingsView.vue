@@ -105,10 +105,8 @@
             <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">分类</label>
             <select v-model="filters.category" class="input" @change="reload">
               <option value="">全部</option>
-              <option value="ai-tools">AI 工具</option>
-              <option value="ai-news">AI 资讯</option>
-              <option value="general">综合导航</option>
-              <option value="unknown">未分类</option>
+              <option value="free">免费</option>
+              <option value="paid">付费</option>
             </select>
           </div>
           <button type="button" class="btn btn-secondary" @click="resetFilters">重置</button>
@@ -243,10 +241,8 @@
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">分类</label>
                 <select v-model="form.category" class="input w-full">
-                  <option value="unknown">未分类</option>
-                  <option value="ai-tools">AI 工具</option>
-                  <option value="ai-news">AI 资讯</option>
-                  <option value="general">综合导航</option>
+                  <option value="free">免费</option>
+                  <option value="paid">付费</option>
                 </select>
               </div>
               <div>
@@ -475,7 +471,7 @@ const emptyForm = () => ({
   name: '',
   url: '',
   submit_url: '',
-  category: 'unknown',
+  category: 'free',
   status: 'pending',
   ref_code: '',
   priority: 0,
@@ -618,7 +614,7 @@ function statusClass(s: string) {
 }
 
 function categoryLabel(c: string) {
-  return { 'ai-tools': 'AI 工具', 'ai-news': 'AI 资讯', general: '综合导航', unknown: '未分类' }[c] ?? c
+  return { free: '免费', paid: '付费' }[c] ?? c
 }
 
 function subResultLabel(r: string) {
