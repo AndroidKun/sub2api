@@ -386,6 +386,7 @@ import {
   validatePromoCode,
   validateInvitationCode
 } from '@/api/auth'
+import { trackVisit, saveAttribution, loadAttribution, clearAttribution } from '@/api/attribution'
 import { buildAuthErrorMessage } from '@/utils/authError'
 import { extractApiErrorCode, extractI18nErrorMessage } from '@/utils/apiError'
 import {
@@ -503,7 +504,10 @@ const formData = reactive({
   password: '',
   promo_code: '',
   invitation_code: '',
-  aff_code: ''
+  aff_code: '',
+  ref: '',
+  utm_source: '',
+  utm_medium: ''
 })
 
 const errors = reactive({
@@ -600,6 +604,26 @@ onMounted(async () => {
       }
     }
     syncAffiliateReferralCode()
+
+    // Attribution: read ref/utm params from URL, track visit, persist for registration
+    const refParam = (route.query.ref as string) || ''
+    const utmSource = (route.query.utm_source as string) || ''
+    const utmMedium = (route.query.utm_medium as string) || ''
+    if (refParam) {
+      formData.ref = refParam
+      formData.utm_source = utmSource
+      formData.utm_medium = utmMedium
+      saveAttribution(refParam, utmSource, utmMedium)
+      trackVisit({ ref_code: refParam, utm_source: utmSource, utm_medium: utmMedium })
+    } else {
+      // No URL params — try restoring from a previous page visit (e.g. user browsed away then came back)
+      const stored = loadAttribution()
+      if (stored) {
+        formData.ref = stored.ref
+        formData.utm_source = stored.utm_source
+        formData.utm_medium = stored.utm_medium
+      }
+    }
   } catch (error) {
     console.error('Failed to load public settings:', error)
     loginAgreementEnabled.value = false
@@ -1066,7 +1090,8 @@ async function handleRegister(): Promise<void> {
           tencent_captcha_randstr: tencentCaptchaEnabled.value ? tencentCaptchaRandstr.value : undefined,
           promo_code: formData.promo_code || undefined,
           invitation_code: formData.invitation_code || undefined,
-          ...(affCode ? { aff_code: affCode } : {})
+          ...(affCode ? { aff_code: affCode } : {}),
+          ...(formData.ref ? { ref: formData.ref, utm_source: formData.utm_source, utm_medium: formData.utm_medium } : {})
         })
       )
 
@@ -1085,9 +1110,11 @@ async function handleRegister(): Promise<void> {
       tencent_captcha_randstr: tencentCaptchaEnabled.value ? tencentCaptchaRandstr.value : undefined,
       promo_code: formData.promo_code || undefined,
       invitation_code: formData.invitation_code || undefined,
-      ...(affCode ? { aff_code: affCode } : {})
+      ...(affCode ? { aff_code: affCode } : {}),
+      ...(formData.ref ? { ref: formData.ref, utm_source: formData.utm_source, utm_medium: formData.utm_medium } : {})
     })
     clearAffiliateReferralCode()
+    clearAttribution()
 
     // Show success toast
     appStore.showSuccess(t('auth.accountCreatedSuccess', { siteName: siteName.value }))

@@ -194,6 +194,7 @@ import {
   sendVerifyCode,
 } from '@/api/auth'
 import { apiClient } from '@/api/client'
+import { clearAttribution } from '@/api/attribution'
 import { buildAuthErrorMessage } from '@/utils/authError'
 import { extractApiErrorCode } from '@/utils/apiError'
 import {
@@ -250,6 +251,9 @@ const initialTencentCaptchaRandstr = ref<string>('')
 const promoCode = ref<string>('')
 const invitationCode = ref<string>('')
 const affCode = ref<string>('')
+const refCode = ref<string>('')
+const utmSource = ref<string>('')
+const utmMedium = ref<string>('')
 const pendingAuthToken = ref<string>('')
 const pendingAuthTokenField = ref<PendingAuthTokenField>('pending_auth_token')
 const pendingProvider = ref<string>('')
@@ -339,6 +343,9 @@ onMounted(async () => {
       promoCode.value = registerData.promo_code || ''
       invitationCode.value = registerData.invitation_code || ''
       affCode.value = registerData.aff_code || loadAffiliateReferralCode()
+      refCode.value = registerData.ref || ''
+      utmSource.value = registerData.utm_source || ''
+      utmMedium.value = registerData.utm_medium || ''
       pendingAuthToken.value = registerData.pending_auth_token || activePendingSession?.token || ''
       pendingAuthTokenField.value = registerData.pending_auth_token_field || activePendingSession?.token_field || 'pending_auth_token'
       pendingProvider.value = registerData.pending_provider || activePendingSession?.provider || ''
@@ -731,13 +738,15 @@ async function handleVerify(): Promise<void> {
         tencent_captcha_randstr: tencentCaptchaEnabled.value ? initialTencentCaptchaRandstr.value || undefined : undefined,
         promo_code: promoCode.value || undefined,
         invitation_code: invitationCode.value || undefined,
-        ...(affCode.value ? { aff_code: affCode.value } : {})
+        ...(affCode.value ? { aff_code: affCode.value } : {}),
+        ...(refCode.value ? { ref: refCode.value, utm_source: utmSource.value, utm_medium: utmMedium.value } : {})
       })
     }
 
     // Clear session data
     sessionStorage.removeItem('register_data')
     clearAllAffiliateReferralCodes()
+    clearAttribution()
 
     // Show success toast
     appStore.showSuccess(t('auth.accountCreatedSuccess', { siteName: siteName.value }))

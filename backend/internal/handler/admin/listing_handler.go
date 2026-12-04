@@ -330,6 +330,8 @@ func (h *ListingHandler) ListReferrals(c *gin.Context) {
 // TrackVisitRequest 追踪访问请求
 type TrackVisitRequest struct {
 	RefCode    string `json:"ref_code" binding:"required"`
+	UtmSource  string `json:"utm_source"`
+	UtmMedium  string `json:"utm_medium"`
 	LandingURL string `json:"landing_url"`
 	UserAgent  string `json:"user_agent"`
 	Referer    string `json:"referer"`
@@ -360,6 +362,8 @@ func (h *ListingHandler) TrackVisit(c *gin.Context) {
 	referral := &model.ListingReferral{
 		SiteID:     siteID,
 		RefCode:    req.RefCode,
+		UtmSource:  req.UtmSource,
+		UtmMedium:  req.UtmMedium,
 		VisitorIP:  ipHash,
 		LandingURL: req.LandingURL,
 		UserAgent:  req.UserAgent,

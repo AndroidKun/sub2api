@@ -59,16 +59,21 @@ func (r *ListingRepository) EnsureTables(ctx context.Context) error {
 			id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 			site_id BIGINT REFERENCES listing_sites(id) ON DELETE SET NULL,
 			ref_code VARCHAR(50) NOT NULL DEFAULT '',
+			utm_source VARCHAR(100) NOT NULL DEFAULT '',
+			utm_medium VARCHAR(100) NOT NULL DEFAULT '',
 			visitor_ip VARCHAR(64) NOT NULL DEFAULT '',
 			landing_url VARCHAR(1000) NOT NULL DEFAULT '',
 			user_agent VARCHAR(500) NOT NULL DEFAULT '',
 			referer VARCHAR(1000) NOT NULL DEFAULT '',
-			visit_time TIMESTAMPTZ NOT NULL
+			visit_time TIMESTAMPTZ NOT NULL,
+			registered_user_id BIGINT,
+			registered_at TIMESTAMPTZ
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_site ON listing_referrals (site_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_ref_code ON listing_referrals (ref_code)`,
 		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_visit_time ON listing_referrals (visit_time)`,
 		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_dedup ON listing_referrals (visitor_ip, ref_code, visit_time)`,
+		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_registered_user ON listing_referrals (registered_user_id)`,
 	}
 	for _, s := range stmts {
 		if _, err := r.db.ExecContext(ctx, s); err != nil {
@@ -223,10 +228,43 @@ func (r *ListingRepository) ListSubmissionsBySiteID(ctx context.Context, siteID 
 // CreateReferral 创建访问记录
 func (r *ListingRepository) CreateReferral(ctx context.Context, ref *model.ListingReferral) error {
 	return r.db.QueryRowContext(ctx,
-		`INSERT INTO listing_referrals (site_id, ref_code, visitor_ip, landing_url, user_agent, referer, visit_time)
-		 VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
-		ref.SiteID, ref.RefCode, ref.VisitorIP, ref.LandingURL, ref.UserAgent, ref.Referer, ref.VisitTime,
+		`INSERT INTO listing_referrals (site_id, ref_code, utm_source, utm_medium, visitor_ip, landing_url, user_agent, referer, visit_time)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
+		ref.SiteID, ref.RefCode, ref.UtmSource, ref.UtmMedium,
+		ref.VisitorIP, ref.LandingURL, ref.UserAgent, ref.Referer, ref.VisitTime,
 	).Scan(&ref.ID)
+}
+
+// ConvertReferral 注册成功后回填转化信息：按 IP哈希 + ref_code 找最近24小时内的访问记录
+func (r *ListingRepository) ConvertReferral(ctx context.Context, ipHash, refCode string, userID int64) {
+	now := time.Now()
+	_, _ = r.db.ExecContext(ctx,
+		`UPDATE listing_referrals
+		 SET registered_user_id=$1, registered_at=$2
+		 WHERE id = (
+		   SELECT id FROM listing_referrals
+		   WHERE visitor_ip=$3 AND ref_code=$4
+		     AND visit_time > NOW() - INTERVAL '24 hours'
+		     AND registered_user_id IS NULL
+		   ORDER BY visit_time DESC
+		   LIMIT 1
+		 )`,
+		userID, now, ipHash, refCode,
+	)
+}
+
+// MigrateReferralsColumns 为已存在的 listing_referrals 表补齐新列（幂等）
+func (r *ListingRepository) MigrateReferralsColumns(ctx context.Context) {
+	migrations := []string{
+		`ALTER TABLE listing_referrals ADD COLUMN IF NOT EXISTS utm_source VARCHAR(100) NOT NULL DEFAULT ''`,
+		`ALTER TABLE listing_referrals ADD COLUMN IF NOT EXISTS utm_medium VARCHAR(100) NOT NULL DEFAULT ''`,
+		`ALTER TABLE listing_referrals ADD COLUMN IF NOT EXISTS registered_user_id BIGINT`,
+		`ALTER TABLE listing_referrals ADD COLUMN IF NOT EXISTS registered_at TIMESTAMPTZ`,
+		`CREATE INDEX IF NOT EXISTS idx_listing_referrals_registered_user ON listing_referrals (registered_user_id)`,
+	}
+	for _, m := range migrations {
+		_, _ = r.db.ExecContext(ctx, m)
+	}
 }
 
 // HasRecentVisit 检查是否存在最近的访问记录（去重用）

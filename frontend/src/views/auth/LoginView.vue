@@ -223,7 +223,7 @@
 
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { AuthLayout } from '@/components/layout'
 import LinuxDoOAuthSection from '@/components/auth/LinuxDoOAuthSection.vue'
@@ -244,6 +244,7 @@ import {
   startOAuthLogin,
   type OAuthLoginStart
 } from '@/api/auth'
+import { trackVisit, saveAttribution } from '@/api/attribution'
 import type {
   ActionCaptchaRequestProof,
   LoginAgreementDocument,
@@ -258,6 +259,7 @@ const LOGIN_AGREEMENT_STORAGE_KEY = 'sub2api_login_agreement_consent'
 // ==================== Router & Stores ====================
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 const appStore = useAppStore()
 
@@ -404,6 +406,15 @@ onMounted(async () => {
     passwordResetEnabled.value = settings.password_reset_enabled
     passkeyEnabled.value = settings.passkey_enabled === true
     applyLoginAgreementSettings(settings)
+
+    // Attribution: read ref/utm params from URL, track visit, persist for registration
+    const refParam = (route.query.ref as string) || ''
+    const utmSource = (route.query.utm_source as string) || ''
+    const utmMedium = (route.query.utm_medium as string) || ''
+    if (refParam) {
+      saveAttribution(refParam, utmSource, utmMedium)
+      trackVisit({ ref_code: refParam, utm_source: utmSource, utm_medium: utmMedium })
+    }
   } catch (error) {
     console.error('Failed to load public settings:', error)
     loginAgreementEnabled.value = false
