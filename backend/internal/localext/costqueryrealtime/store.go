@@ -15,7 +15,7 @@ import (
 const (
 	jobTTL        = 24 * time.Hour
 	maxConcurrent = 2
-	maxJobRows    = 2_000_000 // soft safety cap
+	maxJobRows    = 10_000_000 // soft safety cap
 )
 
 type JobStatus string
