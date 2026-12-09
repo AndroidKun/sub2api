@@ -1,0 +1,117 @@
+deploy/new_server/pg-whitelist.conf.example
+  s_efbd5279251361::t_8b0d348958f7b5 1-2
+scripts/account_check/scripts/account_check.example.yaml
+  s_3821ccebf9e8ce::t_c5fdf3d7c551c5 25-28,33
+deploy/new_server/pg-whitelist.service
+  s_efbd5279251361::t_c72ed4e29f9354 1-13
+deploy/new_server/README.md
+  s_4e7b4482f6554c::t_f08371cb78d99a 216-220,222
+  s_4e7b4482f6554c::t_ae796a0210b3db 221
+  s_4e7b4482f6554c::t_cf8db80cc73ac9 1-189,195-215,223-241
+  s_4e7b4482f6554c::t_e8ae024597c935 190-194
+scripts/account_check/doc/account_check.DEPLOY.md
+  s_3821ccebf9e8ce::t_587390a276ea04 411,420-424
+  s_23332529f1252f::t_fc8092c8952837 440-443
+  s_23332529f1252f::t_7cfe51796bd9eb 450-452
+  s_3821ccebf9e8ce::t_5b6ba3fbf822c3 463-464
+  s_23332529f1252f::t_9021c1a4e75ac7 444-449,453
+  s_3821ccebf9e8ce::t_ff3ca20519f89e 105-108
+  s_3821ccebf9e8ce::t_1bd041d3d71ed2 425
+deploy/new_server/db-remote-access.md
+  s_efbd5279251361::t_2ba753c2a3a0f1 1-151,179-248
+  s_efbd5279251361::t_53e3a01f0bb048 152-178
+deploy/new_server/postgres-compose.yml
+  s_efbd5279251361::t_e9c40dcdece62a 30
+  s_efbd5279251361::t_ada7466c6a4c62 1-13,16-29,31-44
+  s_efbd5279251361::t_f6faa3ccc30a30 14-15
+scripts/account_check/scripts/account_check.py
+  s_3821ccebf9e8ce::t_3c27ac83289728 522-525,527-528,532-545,547,550-556,558-574,579-583
+  s_3821ccebf9e8ce::t_02553a45d080e7 378-395
+  s_3821ccebf9e8ce::t_481b47289c45b6 407-408,415-417
+  s_23332529f1252f::t_cd9ccc8a048174 777-782,784-785,787,790
+  s_23332529f1252f::t_7a916b95d0037c 786
+  s_23332529f1252f::t_0f516ec97e1fe7 1046-1052,1055,1057-1058
+  s_3821ccebf9e8ce::t_18f93e744b9eae 803-842
+  s_23332529f1252f::t_6678da500118fb 272-330
+  s_3821ccebf9e8ce::t_03d88e726d6dbc 138-146
+  s_3821ccebf9e8ce::t_c6ee2686921864 752,762-776,791
+  s_3821ccebf9e8ce::t_4d454e1ee750a2 856,860
+  s_23332529f1252f::t_d9621662d33f02 916,961
+  s_23332529f1252f::t_a87af566016df4 1013-1021
+  s_3821ccebf9e8ce::t_5ec0f337e10cf1 1138-1142,1151-1159
+  s_3821ccebf9e8ce::t_13eff80dce6c8b 420-421
+  s_3821ccebf9e8ce::t_5fd4add69c6c61 1028,1032,1034
+  s_3821ccebf9e8ce::t_070ee151e5cb28 928-960,962-966
+  s_3821ccebf9e8ce::t_bfed2b468537ea 1222
+  s_3821ccebf9e8ce::t_f09f6866fb5000 514-520,576,584-594
+  s_23332529f1252f::t_ac64cc39259079 331-377
+  s_3821ccebf9e8ce::t_7842201bdf8157 851,861,864,875-878,892
+  s_3821ccebf9e8ce::t_8aa15d61a3f471 1023-1027,1031,1038,1062-1074
+  s_3821ccebf9e8ce::t_302f1d76c1087c 546,548-549,557
+  s_3821ccebf9e8ce::t_90ed235ea47688 925
+  s_3821ccebf9e8ce::t_c0ebd5935eea6c 910
+  s_23332529f1252f::t_71912f09daa5bc 793-801
+  s_3821ccebf9e8ce::t_fb65c00e22494e 1262-1267
+  s_3821ccebf9e8ce::t_31f45ab6b857b3 1188-1193,1204-1205
+  s_23332529f1252f::t_4aa71b0a8a190e 1185
+  s_3821ccebf9e8ce::t_693646cdf53527 87-90
+  s_3821ccebf9e8ce::t_fb2a7e247c4468 1234-1235,1237,1241
+  s_23332529f1252f::t_602157f9cb2070 783,788-789
+  s_3821ccebf9e8ce::t_325e9531783d99 489-496
+  s_3821ccebf9e8ce::t_f9e2dcd0fd4e2d 1202-1203
+  s_3821ccebf9e8ce::t_c5b5cca7608c7f 1255,1257-1258,1261
+  s_3821ccebf9e8ce::t_0a94e6f2f06035 1143
+  s_3821ccebf9e8ce::t_5e7cfb0688d2b1 418
+  s_3821ccebf9e8ce::t_73ee6de11325d6 926-927
+  s_3821ccebf9e8ce::t_6200bfbd7678dc 1075-1076
+  s_23332529f1252f::t_7bce6d38e2445c 792,802
+deploy/new_server/pg-whitelist.sh
+  s_efbd5279251361::t_6dbe2b4b99447d 1-31
+deploy/new_server/install-base.sh
+  s_efbd5279251361::t_693ed83251b2ab 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8cc82c97f50c2f6a083a818128d97de0ca4b17dd",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_23332529f1252f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4064de1c-66e4-43d7-9259-b6a5ebb1c7ac",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    },
+    "s_3821ccebf9e8ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edce6a2f-6975-4f6d-bf36-c0040b8f5674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    },
+    "s_4e7b4482f6554c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb2e68b4-a862-4833-ab14-cfe61c7092a5",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    },
+    "s_efbd5279251361": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fefded2-3d42-471c-95b2-1f5faf2c62cb",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
