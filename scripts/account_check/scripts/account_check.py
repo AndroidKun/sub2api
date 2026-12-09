@@ -84,7 +84,10 @@ DEFAULTS: dict[str, Any] = {
         # 例如 "0 * * * *"（每小时整点）、"0 2 * * *"（每天 02:00）、"*/30 * * * *"（每 30 分钟）
         "cron": "",
         "source_groups": [],
-        "priority_lt": 3,
+        # 仅选取最近 N 小时内使用过的账号进行检测；0 表示不限制
+        "last_used_within_hours": 12,
+        # 检测失败（error/failed/cancelled/timeout）后延迟多少分钟补偿检测一次；0 表示不补偿
+        "retry_delay_minutes": 10,
         "models": [],
     },
     "target": {
@@ -132,6 +135,15 @@ def load_config(path: Path) -> dict[str, Any]:
         raise ValueError("config.scheduler.source_groups must not be empty")
     if not cfg["scheduler"]["models"]:
         raise ValueError("config.scheduler.models must not be empty")
+    try:
+        last_used_hours = int(cfg["scheduler"].get("last_used_within_hours") or 0)
+        retry_delay = int(cfg["scheduler"].get("retry_delay_minutes") or 0)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("config.scheduler.last_used_within_hours/retry_delay_minutes must be integers") from exc
+    if last_used_hours < 0:
+        raise ValueError("config.scheduler.last_used_within_hours must be >= 0")
+    if retry_delay < 0:
+        raise ValueError("config.scheduler.retry_delay_minutes must be >= 0")
     cron_expr = str(cfg["scheduler"].get("cron") or "").strip()
     if cron_expr:
         try:
@@ -257,6 +269,130 @@ def is_abnormal_verdict(checker: str, verdict: str | None) -> bool:
     return verdict in ("incorrect", "error", "degraded")
 
 
+CLAUDE_SCORE_LABELS = {
+    "tag_check": "标签校验",
+    "stream_structure": "流结构",
+    "non_stream": "非流结构",
+    "websearch": "WebSearch",
+    "signature_proto": "签名校验",
+    "output_config": "结构化输出",
+    "server_tool": "工具调用",
+    "knowledge": "知识库",
+    "model_attribution": "模型归因",
+    "doc_recognition": "文档识别",
+    "image_recognition": "图片识别",
+}
+
+
+def extract_score(checker: str, detail: dict[str, Any]) -> tuple[int | float | None, int | None]:
+    """提取检测分数；返回值第二位为满分，未知时返回 None。"""
+    if checker == CHECKER_CLAUDE:
+        total = detail.get("total")
+        if isinstance(total, (int, float)) and not isinstance(total, bool):
+            return total, 100
+        return None, None
+    for container_key in ("candy", "assessment"):
+        container = detail.get(container_key)
+        if not isinstance(container, dict):
+            continue
+        for score_key in ("score", "total"):
+            value = container.get(score_key)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                return value, None
+    return None, None
+
+
+def extract_verdict_reason(checker: str, detail: dict[str, Any]) -> str | None:
+    """把 cctest.ai 的扣分明细拼成可读原因（仅 Claude 检测提供）。"""
+    if checker != CHECKER_CLAUDE:
+        return None
+    parts: list[str] = []
+    scores = detail.get("scores")
+    if isinstance(scores, dict):
+        lost = [
+            f"{CLAUDE_SCORE_LABELS.get(key, key)} {value}/10"
+            for key, value in scores.items()
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and value < 10
+        ]
+        if lost:
+            parts.append("扣分项：" + "、".join(lost))
+    attribution = detail.get("attribution")
+    if isinstance(attribution, dict):
+        prediction = attribution.get("prediction")
+        probability = attribution.get("probability")
+        if prediction:
+            suffix = f"（{probability}%）" if probability is not None else ""
+            parts.append(f"指纹归因：{prediction}{suffix}")
+        if attribution.get("swapSuspected"):
+            parts.append("疑似模型替换")
+    return "；".join(parts) or None
+
+
+GPT_CANDY_STATUS_LABELS = {
+    "incorrect": "糖果答案不符",
+    "error": "糖果检测异常",
+    "passed": "糖果检测通过",
+}
+
+GPT_QUALITY_LABELS = {
+    "degraded": "疑似降智",
+    "unknown": "无法判定",
+    "normal": "正常",
+}
+
+
+def _text_snippet(value: Any, limit: int = 80) -> str | None:
+    if not isinstance(value, str):
+        return None
+    text = " ".join(value.replace("**", "").split())
+    if not text:
+        return None
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def extract_gpt_detail_reason(checker: str, detail: dict[str, Any]) -> str | None:
+    """manxue 不返回失败原因，用糖果状态 + 回答节选 + 耗时/推理量拼出可读原因。"""
+    if checker != CHECKER_GPT:
+        return None
+    candy = detail.get("candy")
+    if isinstance(candy, dict) and candy.get("status"):
+        status = str(candy["status"])
+        parts = [GPT_CANDY_STATUS_LABELS.get(status, f"糖果检测 {status}")]
+        duration = candy.get("duration_ms")
+        if isinstance(duration, (int, float)) and not isinstance(duration, bool):
+            parts.append(f"耗时 {duration / 1000:.1f}s")
+        reasoning = candy.get("reasoning_tokens")
+        if isinstance(reasoning, (int, float)) and not isinstance(reasoning, bool):
+            parts.append(f"推理 {int(reasoning)} tokens")
+        snippet = _text_snippet(candy.get("answer"))
+        if snippet:
+            parts.append(f"回答节选：{snippet}")
+        return "，".join(parts)
+    assessment = detail.get("assessment")
+    if isinstance(assessment, dict) and assessment.get("quality"):
+        quality = str(assessment["quality"])
+        return f"模型评估：{GPT_QUALITY_LABELS.get(quality, quality)}"
+    return None
+
+
+def extract_failure_reason(checker: str, detail: dict[str, Any]) -> str | None:
+    """从第三方检测返回中提取失败原因，便于通知中直接定位问题。"""
+    error = detail.get("error")
+    if error:
+        return str(error)[:400]
+    if checker == CHECKER_GPT:
+        candy = detail.get("candy")
+        if isinstance(candy, dict) and candy.get("error"):
+            return str(candy["error"])[:400]
+        assessment = detail.get("assessment")
+        if isinstance(assessment, dict) and assessment.get("reason"):
+            return str(assessment["reason"])[:400]
+    return None
+
+
+FAILED_STATUSES = ("error", "failed", "cancelled", "timeout")
+
+
 # ---------------------------------------------------------------------------
 # SQL
 # ---------------------------------------------------------------------------
@@ -268,15 +404,21 @@ SOURCE_ACCOUNTS_SQL = """
                                JOIN groups g ON g.id = ag.group_id
                       WHERE g.name = ANY(%(group_names)s)
                         AND g.deleted_at IS NULL
-                        AND a.priority < %(priority_lt)s
+                        AND (%(last_used_within_hours)s <= 0
+                             OR a.last_used_at > now() - make_interval(hours => %(last_used_within_hours)s))
                         AND a.status = 'active'
                         AND a.schedulable = true
                         AND a.deleted_at IS NULL
                       ORDER BY a.id \
                       """
 
+SOURCE_ACCOUNT_FULL_SQL = """
+                         SELECT * FROM accounts WHERE name = %(name)s AND deleted_at IS NULL LIMIT 1 \
+                         """
+
 FIND_ACCOUNT_BY_NAME_SQL = """
-                           SELECT id, name, platform, credentials -> 'model_mapping' AS model_mapping
+                           SELECT id, name, platform, status, schedulable,
+                                  credentials -> 'model_mapping' AS model_mapping
                            FROM accounts WHERE name = %(name)s AND deleted_at IS NULL LIMIT 1 \
                            """
 
@@ -344,6 +486,14 @@ class Database:
             row = cur.fetchone()
             return int(row["id"])
 
+    def columns(self, table: str) -> set[str]:
+        rows = self.query(
+            "SELECT column_name FROM information_schema.columns "
+            "WHERE table_schema = 'public' AND table_name = %(table)s",
+            {"table": table},
+        )
+        return {str(r["column_name"]) for r in rows}
+
     def close(self) -> None:
         self._conn.close()
 
@@ -361,19 +511,87 @@ class ProvisionResult:
     model_mapping: dict[str, Any] = field(default_factory=dict)
 
 
-class Provisioner:
-    """在隔离检测库（target_db）中按需创建检测分组 / Key，并挂账号。"""
+@dataclass
+class UnavailableAccount:
+    """隔离库中存在同名账号，但状态不可用或不可调度。"""
+    account_name: str
+    reason: str
 
-    def __init__(self, target_db: Database, cfg: dict[str, Any], log: Any):
+
+class Provisioner:
+    """在隔离检测库（target_db）中按需创建检测分组 / Key，并挂账号。
+
+    隔离库缺少同名账号时，从生产库（source_db）同步插入一行后再继续。
+    """
+
+    def __init__(self, target_db: Database, cfg: dict[str, Any], log: Any,
+                 source_db: Database | None = None):
         self.db = target_db
         self.cfg = cfg
         self.log = log
+        self.source_db = source_db
 
-    def ensure(self, account_name: str, platform: str) -> ProvisionResult | None:
+    def sync_account(self, account_name: str) -> bool:
+        """从生产库复制账号行到隔离库（列取交集，跨库外键置空）。"""
+        if self.source_db is None:
+            return False
+        rows = self.source_db.query(SOURCE_ACCOUNT_FULL_SQL, {"name": account_name})
+        if not rows:
+            return False
+        source_row = rows[0]
+        target_columns = self.db.columns("accounts")
+        if not target_columns:
+            return False
+
+        # 主键由隔离库自增生成，不能携带生产库的 id；
+        # 跨库外键在本库可能不存在，统一置空避免外键约束失败。
+        exclude = {"id"}
+        null_out = {"proxy_id", "proxy_fallback_origin_id", "parent_account_id"}
+        data: dict[str, Any] = {}
+        json_values: dict[str, Any] = {}
+        try:
+            from psycopg.types.json import Jsonb
+        except ImportError:  # pragma: no cover
+            Jsonb = None  # type: ignore[assignment]
+        for key, value in source_row.items():
+            if key not in target_columns or key in exclude:
+                continue
+            if key in null_out:
+                data[key] = None
+            elif isinstance(value, (dict, list)) and Jsonb is not None:
+                json_values[key] = Jsonb(value)
+            else:
+                data[key] = value
+        data.update(json_values)
+        if not data:
+            return False
+
+        columns = list(data.keys())
+        placeholders = ", ".join(f"%({c})s" for c in columns)
+        sql = f'INSERT INTO accounts ({", ".join(columns)}) VALUES ({placeholders}) RETURNING id'
+        new_id = self.db.insert_returning_id(sql, data)
+        self.log(f"[sync] 已从生产库同步账号 '{account_name}' 到隔离库 (id={new_id})")
+        return True
+
+    def ensure(self, account_name: str, platform: str) -> ProvisionResult | UnavailableAccount | None:
         account_row = self.db.query(FIND_ACCOUNT_BY_NAME_SQL, {"name": account_name})
         if not account_row:
-            return None
-        target_account_id = int(account_row[0]["id"])
+            # 隔离库缺失时自动从生产库同步，避免反复出现"未找到同名账号"
+            if self.sync_account(account_name):
+                account_row = self.db.query(FIND_ACCOUNT_BY_NAME_SQL, {"name": account_name})
+            if not account_row:
+                return None
+        row = account_row[0]
+        target_account_id = int(row["id"])
+
+        # 隔离库账号必须处于可调度状态才能用于检测，否则请求会在网关调度阶段被拒（503），
+        # 白白消耗第三方检测额度且结果会被误判为检测失败。
+        status = str(row.get("status") or "")
+        if status != "active":
+            return UnavailableAccount(account_name, f"账号状态不可用（status={status or 'unknown'}）")
+        schedulable = row.get("schedulable")
+        if schedulable is not True:
+            return UnavailableAccount(account_name, f"账号不可调度（schedulable={schedulable}）")
 
         group_name = detection_group_name(account_name)
         group_row = self.db.query(FIND_GROUP_BY_NAME_SQL, {"name": group_name})
@@ -531,7 +749,7 @@ class CheckOutcome:
         return self.error is not None or is_abnormal_verdict(self.checker, self.verdict)
 
     def as_report(self) -> dict[str, Any]:
-        return {
+        report: dict[str, Any] = {
             "account_id": self.account_id,
             "account_name": self.account_name,
             "model": self.model,
@@ -541,6 +759,87 @@ class CheckOutcome:
             "abnormal": self.abnormal(),
             "error": self.error,
         }
+        # cctest.ai 的诊断字段：实际响应模型、数字指纹归因、总分，便于事后追溯
+        detail = self.detail or {}
+        if self.checker == CHECKER_CLAUDE:
+            if detail.get("responseModel"):
+                report["response_model"] = detail["responseModel"]
+            attribution = detail.get("attribution")
+            if isinstance(attribution, dict):
+                if attribution.get("prediction"):
+                    report["attribution_prediction"] = attribution["prediction"]
+                if attribution.get("probability") is not None:
+                    report["attribution_probability"] = attribution["probability"]
+                if attribution.get("swapSuspected") is not None:
+                    report["swap_suspected"] = attribution["swapSuspected"]
+            if detail.get("total") is not None:
+                report["total_score"] = detail["total"]
+        score, score_max = extract_score(self.checker, detail)
+        if score is not None:
+            report["score"] = score
+            if score_max is not None:
+                report["score_max"] = score_max
+        if self.abnormal():
+            fallback = "检测服务未返回扣分明细" if self.checker == CHECKER_CLAUDE else "检测服务未返回判定明细"
+            report["reason"] = (
+                self.error
+                or extract_failure_reason(self.checker, detail)
+                or extract_verdict_reason(self.checker, detail)
+                or extract_gpt_detail_reason(self.checker, detail)
+                or fallback
+            )
+        return report
+
+    def as_log_record(self) -> dict[str, Any]:
+        """日志/JSONL 记录：在报告基础上附加第三方原始返回，供事后复盘。"""
+        record = self.as_report()
+        # manxue 任务仅保留 1 小时，必须落盘才能事后追踪（含 candy.answer/耗时/token 统计）。
+        # 该字段只进日志，不进 Lark 通知。
+        if self.checker == CHECKER_GPT and self.detail:
+            record["manxue_raw"] = self.detail
+        return record
+
+
+async def check_account_model(
+        cfg: dict[str, Any], target: ProvisionResult, model: str
+) -> CheckOutcome:
+    """对单个（账号, 模型）执行一次检测；失败返回 status=error 的结果而不是抛异常。"""
+    checker = resolve_checker(model)
+    try:
+        if checker == CHECKER_CLAUDE:
+            detail = await run_claude_checker(
+                cfg, cfg["target"]["base_url"], target.api_key, model
+            )
+        else:
+            detail = await run_gpt_checker(
+                cfg, cfg["target"]["base_url"], target.api_key, model
+            )
+        status = str(detail.get("status") or "unknown")
+        # 失败状态统一填 error：既能在通知中展示第三方返回的失败原因，
+        # 也让 CheckOutcome.abnormal() 将其计入异常（避免 status=error 却漏报）。
+        failure_reason = extract_failure_reason(checker, detail)
+        if failure_reason is None and status in FAILED_STATUSES:
+            failure_reason = f"检测未成功完成（status={status}）"
+        return CheckOutcome(
+            account_id=target.account_id,
+            account_name=target.account_name,
+            model=model,
+            checker=checker,
+            status=status,
+            verdict=extract_verdict(checker, detail),
+            detail=detail,
+            error=failure_reason,
+        )
+    except Exception as exc:  # noqa: BLE001 - 单个检测失败不影响其他账号/模型
+        return CheckOutcome(
+            account_id=target.account_id,
+            account_name=target.account_name,
+            model=model,
+            checker=checker,
+            status="error",
+            verdict=None,
+            error=f"{type(exc).__name__}: {exc}"[:400],
+        )
 
 
 async def run_once(
@@ -549,19 +848,20 @@ async def run_once(
         provisioner: Provisioner,
         log: Any,
         dry_run: bool = False,
-) -> tuple[list[CheckOutcome], list[str]]:
+) -> tuple[list[CheckOutcome], list[str], list[UnavailableAccount]]:
     rows = source_db.query(
         SOURCE_ACCOUNTS_SQL,
         {
             "group_names": list(cfg["scheduler"]["source_groups"]),
-            "priority_lt": int(cfg["scheduler"]["priority_lt"]),
+            "last_used_within_hours": int(cfg["scheduler"].get("last_used_within_hours") or 0),
         },
     )
     if not rows:
-        log("[warn] 未查到满足条件的待检测账号（分组/优先级/可调度状态）")
-        return [], []
+        log("[warn] 未查到满足条件的待检测账号（分组/最近使用时间/可调度状态）")
+        return [], [], []
 
     missing_accounts: list[str] = []
+    unavailable_accounts: list[UnavailableAccount] = []
     provisioned: list[ProvisionResult] = []
     for row in rows:
         if dry_run:
@@ -571,6 +871,10 @@ async def run_once(
         if result is None:
             missing_accounts.append(str(row["name"]))
             log(f"[skip] 隔离库 sub2api 中未找到同名账号 '{row['name']}'，跳过并通知")
+            continue
+        if isinstance(result, UnavailableAccount):
+            unavailable_accounts.append(result)
+            log(f"[skip] 隔离库账号 '{result.account_name}' {result.reason}，跳过并通知")
             continue
         provisioned.append(result)
 
@@ -585,7 +889,7 @@ async def run_once(
                 indent=2,
             )
         )
-        return [], []
+        return [], [], []
 
     all_models = list(cfg["scheduler"]["models"])
     concurrency = int(cfg["limits"]["concurrency"])
@@ -603,41 +907,13 @@ async def run_once(
             log(f"[skip] {target.account_name} 不支持模型 {model}（model_mapping 未匹配），跳过")
             return
         async with semaphore:
-            try:
-                if checker == CHECKER_CLAUDE:
-                    detail = await run_claude_checker(
-                        cfg, cfg["target"]["base_url"], target.api_key, model
-                    )
-                else:
-                    detail = await run_gpt_checker(
-                        cfg, cfg["target"]["base_url"], target.api_key, model
-                    )
-                status = str(detail.get("status") or "unknown")
-                outcome = CheckOutcome(
-                    account_id=target.account_id,
-                    account_name=target.account_name,
-                    model=model,
-                    checker=checker,
-                    status=status,
-                    verdict=extract_verdict(checker, detail),
-                    detail=detail,
-                )
-            except Exception as exc:  # noqa: BLE001 - 单个检测失败不影响其他账号/模型
-                outcome = CheckOutcome(
-                    account_id=target.account_id,
-                    account_name=target.account_name,
-                    model=model,
-                    checker=checker,
-                    status="error",
-                    verdict=None,
-                    error=f"{type(exc).__name__}: {exc}"[:400],
-                )
+            outcome = await check_account_model(cfg, target, model)
         outcomes.append(outcome)
         log(
             json.dumps(
                 {
                     "ts": datetime.now(dt_timezone.utc).isoformat(timespec="seconds"),
-                    **outcome.as_report(),
+                    **outcome.as_log_record(),
                 },
                 ensure_ascii=False,
             )
@@ -646,7 +922,48 @@ async def run_once(
     await asyncio.gather(
         *(run_one(target, model) for target in provisioned for model in all_models)
     )
-    return outcomes, missing_accounts
+    return outcomes, missing_accounts, unavailable_accounts
+
+
+async def retry_failed_checks(
+        cfg: dict[str, Any],
+        provisioner: Provisioner,
+        failed: list[CheckOutcome],
+        log: Any,
+        stop_event: asyncio.Event,
+) -> list[CheckOutcome]:
+    """对检测失败的（账号, 模型）组合延迟后补偿检测一次。"""
+    delay_minutes = int(cfg["scheduler"].get("retry_delay_minutes") or 0)
+    if delay_minutes <= 0 or not failed:
+        return []
+    log(f"[retry] 本轮 {len(failed)} 条检测失败，{delay_minutes} 分钟后执行补偿检测")
+    try:
+        await asyncio.wait_for(stop_event.wait(), timeout=delay_minutes * 60)
+        return []  # 补偿等待期间收到停止信号，放弃补偿
+    except asyncio.TimeoutError:
+        pass
+
+    retried: list[CheckOutcome] = []
+    for previous in failed:
+        if stop_event.is_set():
+            break
+        target = provisioner.ensure(previous.account_name, "")
+        if not isinstance(target, ProvisionResult):
+            log(f"[retry] 账号 '{previous.account_name}' 当前不可用，跳过补偿")
+            continue
+        outcome = await check_account_model(cfg, target, previous.model)
+        retried.append(outcome)
+        log(
+            json.dumps(
+                {
+                    "ts": datetime.now(dt_timezone.utc).isoformat(timespec="seconds"),
+                    "retry": True,
+                    **outcome.as_log_record(),
+                },
+                ensure_ascii=False,
+            )
+        )
+    return retried
 
 
 # ---------------------------------------------------------------------------
@@ -693,18 +1010,32 @@ def _label(mapping: dict[str, str], value: Any, default: str = "—") -> str:
     return mapping.get(str(value), str(value))
 
 
+def _format_score(report: dict[str, Any]) -> str | None:
+    score = report.get("score")
+    if score is None:
+        return None
+    text = f"{score:g}"
+    max_score = report.get("score_max")
+    return f"{text}/{max_score}" if max_score is not None else text
+
+
 def build_lark_card(
-        outcomes: list[dict[str, Any]], missing_accounts: list[str], *, now_iso: str
+        outcomes: list[dict[str, Any]],
+        missing_accounts: list[str],
+        unavailable_accounts: list[dict[str, str]],
+        *,
+        now_iso: str,
+        title_prefix: str = "",
 ) -> dict[str, Any]:
     abnormal = [o for o in outcomes if o.get("abnormal")]
-    if abnormal or missing_accounts:
-        template, title = "red", "上游渠道模型检测：发现异常"
+    if abnormal or missing_accounts or unavailable_accounts:
+        template, title = "red", f"上游渠道模型检测{title_prefix}：发现异常"
     else:
-        template, title = "green", "上游渠道模型检测：全部正常"
+        template, title = "green", f"上游渠道模型检测{title_prefix}：全部正常"
 
     summary = (
         f"共 **{len(outcomes)}** 条检测结果 · 异常 **{len(abnormal)}** · "
-        f"未匹配到账号 **{len(missing_accounts)}**"
+        f"未匹配到账号 **{len(missing_accounts)}** · 不可用账号 **{len(unavailable_accounts)}**"
     )
     elements: list[dict[str, Any]] = [
         {"tag": "div", "text": {"tag": "lark_md", "content": summary}},
@@ -712,13 +1043,35 @@ def build_lark_card(
     ]
 
     for o in sorted(outcomes, key=lambda x: (not x.get("abnormal"), x.get("account_name") or "")):
+        status_line = (
+            f"状态：{_label(STATUS_LABELS, o.get('status'))}"
+            f" · 判定：{_label(VERDICT_LABELS, o.get('verdict'))}"
+        )
+        score_text = _format_score(o)
+        if score_text:
+            status_line += f" · 分数：{score_text}"
         lines = [
             f"**{o.get('account_name')}** · {o.get('model')} · {_label(CHECKER_LABELS, o.get('checker'))}",
-            f"状态：{_label(STATUS_LABELS, o.get('status'))} · 判定：{_label(VERDICT_LABELS, o.get('verdict'))}",
+            status_line,
         ]
-        if o.get("error"):
-            lines.append(f"error: {o['error']}")
+        if o.get("reason"):
+            lines.append(f"原因：{o['reason']}")
         elements.append({"tag": "div", "text": {"tag": "lark_md", "content": "\n".join(lines)}})
+        elements.append({"tag": "hr"})
+
+    if unavailable_accounts:
+        elements.append(
+            {
+                "tag": "div",
+                "text": {
+                    "tag": "lark_md",
+                    "content": "隔离库中存在同名账号，但不可用/不可调度，已跳过：\n"
+                               + "\n".join(
+                                   f"- {u['account_name']}：{u['reason']}" for u in unavailable_accounts
+                               ),
+                },
+            }
+        )
         elements.append({"tag": "hr"})
 
     if missing_accounts:
@@ -782,7 +1135,12 @@ async def post_lark(webhook_url: str, payload: dict[str, Any], log: Any) -> bool
 
 
 async def notify(
-        cfg: dict[str, Any], outcomes: list[CheckOutcome], missing_accounts: list[str], log: Any
+        cfg: dict[str, Any],
+        outcomes: list[CheckOutcome],
+        missing_accounts: list[str],
+        unavailable_accounts: list[UnavailableAccount],
+        log: Any,
+        title_prefix: str = "",
 ) -> None:
     alert = cfg.get("alert", {}) or {}
     webhook_url = str(alert.get("lark_webhook_url") or "")
@@ -790,8 +1148,15 @@ async def notify(
         return
     now_iso = datetime.now(dt_timezone.utc).astimezone().isoformat(timespec="seconds")
     reports = [o.as_report() for o in outcomes]
-    if reports or missing_accounts:
-        await post_lark(webhook_url, build_lark_card(reports, missing_accounts, now_iso=now_iso), log)
+    unavailable_payload = [
+        {"account_name": u.account_name, "reason": u.reason} for u in unavailable_accounts
+    ]
+    if reports or missing_accounts or unavailable_payload:
+        await post_lark(
+            webhook_url,
+            build_lark_card(reports, missing_accounts, unavailable_payload, now_iso=now_iso),
+            log,
+        )
     elif alert.get("notify_when_empty", True):
         await post_lark(webhook_url, build_lark_text(f"上游渠道模型检测：本轮无候选账号 · {now_iso}"), log)
 
@@ -817,11 +1182,15 @@ def write_jsonl(path: str | None, outcomes: list[CheckOutcome]) -> None:
         return
     with Path(path).open("a", encoding="utf-8") as fh:
         for outcome in outcomes:
-            fh.write(json.dumps(outcome.as_report(), ensure_ascii=False) + "\n")
+            fh.write(json.dumps(outcome.as_log_record(), ensure_ascii=False) + "\n")
 
 
-def print_summary(outcomes: list[CheckOutcome], missing_accounts: list[str]) -> None:
-    if not outcomes and not missing_accounts:
+def print_summary(
+        outcomes: list[CheckOutcome],
+        missing_accounts: list[str],
+        unavailable_accounts: list[UnavailableAccount],
+) -> None:
+    if not outcomes and not missing_accounts and not unavailable_accounts:
         print("no results")
         return
     for o in outcomes:
@@ -830,6 +1199,10 @@ def print_summary(outcomes: list[CheckOutcome], missing_accounts: list[str]) -> 
             f"[{flag}] {o.account_name} {o.model} {_label(CHECKER_LABELS, o.checker)}"
             f" · 状态：{_label(STATUS_LABELS, o.status)} · 判定：{_label(VERDICT_LABELS, o.verdict)}"
         )
+        if o.error:
+            print(f"    原因：{o.error}")
+    for u in unavailable_accounts:
+        print(f"[不可用] {u.account_name}: {u.reason}，已跳过")
     for name in missing_accounts:
         print(f"[缺失] {name}: 隔离库 sub2api 中未找到同名账号")
 
@@ -846,7 +1219,7 @@ async def main_async(args: argparse.Namespace) -> int:
 
     source_db = Database(cfg["source_db"]["dsn"])
     target_db = Database(cfg["target_db"]["dsn"]) if not args.dry_run else None
-    provisioner = Provisioner(target_db, cfg, log) if target_db else None
+    provisioner = Provisioner(target_db, cfg, log, source_db) if target_db else None
 
     stop_event = asyncio.Event()
     loop = asyncio.get_running_loop()
@@ -858,12 +1231,14 @@ async def main_async(args: argparse.Namespace) -> int:
 
     interval_minutes = args.interval_minutes or int(cfg["scheduler"]["interval_minutes"])
     cron_expr = str(cfg["scheduler"].get("cron") or "").strip()
+    # --once / --dry-run 为手动即时执行，忽略 cron 调度等待
+    cron_scheduled = bool(cron_expr) and not (args.once or args.dry_run)
     last_run_minute = ""
-    if cron_expr:
+    if cron_scheduled:
         log(f"[scheduler] 使用 cron 表达式调度：{cron_expr}")
     try:
         while not stop_event.is_set():
-            if cron_expr:
+            if cron_scheduled:
                 now = datetime.now().astimezone()
                 minute_key = now.strftime("%Y%m%d%H%M")
                 if minute_key == last_run_minute or not cron_matches(cron_expr, now):
@@ -877,13 +1252,19 @@ async def main_async(args: argparse.Namespace) -> int:
                 last_run_minute = minute_key
 
             if args.dry_run:
-                outcomes, missing = await run_once(cfg, source_db, None, log, dry_run=True)  # type: ignore[arg-type]
+                outcomes, missing, unavailable = await run_once(cfg, source_db, None, log, dry_run=True)  # type: ignore[arg-type]
             else:
-                outcomes, missing = await run_once(cfg, source_db, provisioner, log)  # type: ignore[arg-type]
-            print_summary(outcomes, missing)
+                outcomes, missing, unavailable = await run_once(cfg, source_db, provisioner, log)  # type: ignore[arg-type]
+            print_summary(outcomes, missing, unavailable)
             write_jsonl(args.jsonl or None, outcomes)
             if not args.dry_run:
-                await notify(cfg, outcomes, missing, log)
+                await notify(cfg, outcomes, missing, unavailable, log)
+                failed = [o for o in outcomes if o.status in FAILED_STATUSES]
+                if failed:
+                    retried = await retry_failed_checks(cfg, provisioner, failed, log, stop_event)  # type: ignore[arg-type]
+                    if retried:
+                        print_summary(retried, [], [])
+                        await notify(cfg, retried, [], [], log, title_prefix="（补偿检测）")
 
             if args.once or args.dry_run:
                 break

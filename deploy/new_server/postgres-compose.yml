@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: sub2api-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sub2api
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 中设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: sub2api
+      POSTGRES_INITDB_ARGS: --data-checksums
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: UTC
+    ports:
+      # 外网访问受 DOCKER-USER 白名单限制，见 db-remote-access.md
+      - "0.0.0.0:15432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    shm_size: 1g
+    command: >
+      postgres
+      -c max_connections=500
+      -c shared_buffers=8GB
+      -c effective_cache_size=24GB
+      -c maintenance_work_mem=1GB
+      -c work_mem=16MB
+      -c wal_compression=on
+      -c checkpoint_completion_target=0.9
+      -c max_wal_size=4GB
+      -c min_wal_size=1GB
+      -c lc_monetary=C
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+      -c log_min_duration_statement=1000
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sub2api -d sub2api"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sub2api-net
+
+networks:
+  sub2api-net:
+    name: sub2api-net

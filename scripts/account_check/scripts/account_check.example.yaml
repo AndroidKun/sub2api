@@ -22,13 +22,15 @@ scheduler:
   # 从哪些分组下挑选待检测账号（分组名称，按需增删）
   source_groups:
     - "CC-P"
-  # 账号优先级门槛：priority < priority_lt 才会被选中
-  priority_lt: 3
+  # 仅选取最近 N 小时内使用过的账号（last_used_at）；0 表示不限制
+  last_used_within_hours: 12
+  # 检测失败（error/failed/cancelled/timeout）后延迟多少分钟补偿检测一次；0 表示不补偿
+  retry_delay_minutes: 10
   # 要检测的模型版本列表；claude* 走 cctest.ai，其余走 manxue.ai
   models:
     - "claude-opus-5-5"
     - "claude-fable-5-2"
-    - "gpt-6-astra"
+    - "gpt-6.2-astra"
 
 target:
   # 自动创建的 API Key 关联的用户 ID

@@ -1,0 +1,2 @@
+# 复制到 /etc/pg-whitelist.conf 并修改
+ALLOW_IP=183.36.179.219

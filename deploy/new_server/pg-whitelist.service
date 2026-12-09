@@ -1,0 +1,13 @@
+[Unit]
+Description=Restrict published Postgres port to allow-listed IP
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/pg-whitelist apply
+ExecStop=/usr/local/sbin/pg-whitelist clear
+
+[Install]
+WantedBy=multi-user.target

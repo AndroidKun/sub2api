@@ -102,7 +102,10 @@ scheduler:
   source_groups:
     - "GPT Pool"
     - "Claude Pool"
-  priority_lt: 3
+  # 仅选取最近 N 小时内使用过的账号（last_used_at）；0 表示不限制
+  last_used_within_hours: 12
+  # 检测失败后延迟多少分钟补偿检测一次；0 表示不补偿
+  retry_delay_minutes: 10
   models:
     - "claude-opus-5-5"
     - "claude-fable-5-2"
@@ -405,7 +408,7 @@ curl -s -X POST http://127.0.0.1:8080/v1/responses \
 
 每轮对候选账号做三层过滤，全部通过才发起检测：
 
-1. **来源过滤**（SQL）：`source_groups` 指定分组、`priority < priority_lt`、`status='active'`、`schedulable=true`
+1. **来源过滤**（SQL）：`source_groups` 指定分组、`last_used_at` 在最近 `last_used_within_hours` 小时内、`status='active'`、`schedulable=true`
 2. **platform 过滤**：`anthropic` 账号只测 `claude*` 模型；其他（openai 等）只测非 claude 模型
 3. **model_mapping 过滤**：读取账号 `credentials.model_mapping`
    - 映射为空 → 视为支持全部模型
@@ -413,6 +416,12 @@ curl -s -X POST http://127.0.0.1:8080/v1/responses \
    - 未命中 → 打日志 `[skip] 账号 不支持模型 xxx（model_mapping 未匹配），跳过`
 
 所有（账号 × 模型）组合按 `limits.concurrency` 并发执行。
+
+**账号自动同步**：隔离库中找不到同名账号时，自动从生产库 `accounts` 表复制一行插入隔离库
+（列取两库交集、`proxy_id`/`parent_account_id` 等跨库外键置空），随后正常创建检测分组和 Key。
+
+**失败补偿**：一轮检测结束后，`status` 为 `error/failed/cancelled/timeout` 的组合会等待
+`retry_delay_minutes`（默认 10 分钟）后逐个补偿检测一次，结果以「（补偿检测）」标题单独推送 Lark。
 
 ---
 
@@ -428,6 +437,20 @@ curl -s -X POST http://127.0.0.1:8080/v1/responses \
 - 状态：`检测完成` / `检测失败` / `检测超时` / `进行中` / `已取消`
 - 判定：`官方直连` / `官方直连（有瑕疵）` / `非官方渠道` / `疑似反向渠道` / `非 Claude 模型` / `通过` / `未通过` / `检测异常` / `正常` / `疑似降智` / `无法判定`
 
+运行日志 / `--jsonl` 中的 GPT 检测结果额外包含 `manxue_raw` 字段：manxue 的完整原始返回
+（`candy.answer` 回答正文、`duration_ms`、token 统计等）。manxue 任务仅保留 1 小时，
+该字段用于事后复盘，**不会进入 Lark 通知**。
+
+卡片展示规则：
+
+- 每条结果在状态/判定后追加 `分数：<得分>`：Claude 检测显示 `82/100`，GPT 检测若返回 `score` 则显示原始分数
+- 判定为异常（Claude 非 `official`、GPT 为 `incorrect/error/degraded`，或检测失败）时，额外展示 `原因：`：
+  - Claude：扣分维度（`scores` 中低于 10 分的项）+ 数字指纹归因（模型与置信度）+ 疑似模型替换标记
+  - GPT / 检测失败：优先使用第三方返回的 `error` / `candy.error` / `assessment.reason`
+  - GPT 糖果结果无上述字段时，用糖果状态 + 回答节选（80 字截断）+ 耗时 + reasoning tokens
+    拼出原因，例如「糖果答案不符，耗时 11.1s，推理 20 tokens，回答节选：最少取出 27 颗…」
+  - 第三方未返回任何明细时，Claude 显示「检测服务未返回扣分明细」，GPT 显示「检测服务未返回判定明细」
+
 ---
 
 ## 配置说明
@@ -437,7 +460,8 @@ curl -s -X POST http://127.0.0.1:8080/v1/responses \
 | `scheduler.cron` | `""` | 标准 5 段 cron（分 时 日 月 周），非空时优先于 `interval_minutes`；支持 `*`、`a-b`、`*/n`、`a-b/n`、逗号列表 |
 | `scheduler.interval_minutes` | 60 | cron 为空时的回退间隔（分钟） |
 | `scheduler.source_groups` | — | 从哪些分组筛选待检测账号 |
-| `scheduler.priority_lt` | 3 | 优先级门槛（小于该值才检测） |
+| `scheduler.last_used_within_hours` | 12 | 仅选取最近 N 小时内使用过的账号（`last_used_at`）；0 表示不限制 |
+| `scheduler.retry_delay_minutes` | 10 | 失败检测的补偿延迟（分钟）；0 表示不补偿 |
 | `scheduler.models` | — | 要检测的模型列表；必须为上游实际支持的模型名 |
 | `target.user_id` | 1 | 自动创建 API Key 时关联的用户 ID |
 | `target.base_url` | — | 隔离系统公网地址（第三方检测 API 的 base_url） |
