@@ -1,0 +1,33 @@
+deploy/new_server/pg-whitelist.sh
+  s_efbd5279251361::t_4977098361dad6 2,4-7,26-38,40-42,46-47,52
+  s_efbd5279251361::t_67abdf252a577d 14-19,23
+  s_efbd5279251361::t_1378905c5b5ff1 24-25
+deploy/new_server/db-remote-access.md
+  s_efbd5279251361::t_67ade764ddbe00 142,144-145,148,151-154
+  s_efbd5279251361::t_15e2dc222709a8 202-270
+deploy/new_server/pg-whitelist.conf
+  s_efbd5279251361::t_bcce4a42f717da 1-4
+deploy/new_server/pg-whitelist.conf.example
+  s_efbd5279251361::t_085cf3ad7f3864 2-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e2665a2927aa029445052ad0a5d47f487702f239",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_efbd5279251361": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fefded2-3d42-471c-95b2-1f5faf2c62cb",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
