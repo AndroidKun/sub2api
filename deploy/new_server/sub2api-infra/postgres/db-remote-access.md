@@ -139,15 +139,19 @@ iptables -S DOCKER-USER
 
 `restart` = ExecStop 清掉旧规则 + ExecStart 按新配置写入，不会残留旧 IP 的规则。
 
-### 4.2 临时允许更多 IP
+### 4.2 多个白名单来源（含 DTS）
 
-`/etc/pg-whitelist.conf` 只支持一个 IP。需要多个来源时，把脚本里的 DROP 规则改成按集合匹配，或临时追加规则：
+`pg-whitelist` 已支持多个 IP/CIDR（2026-12-15 更新），在 `/etc/pg-whitelist.conf` 用
+`ALLOW_IPS` 空格分隔即可：
 
 ```bash
-iptables -I DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdstport 15432 -s <额外IP> -j RETURN
+ALLOW_IPS="100.64.0.0/10 183.36.179.219"
 ```
 
-（RETURN 规则必须插在 DROP 规则之前；重启后失效，是临时手段。）
+脚本会为每个来源插入一条 `RETURN`，最后追加一条兜底 `DROP`；仍是幂等的，重复 `apply` 不会堆积规则。
+旧的 `ALLOW_IP=<单 IP>` 写法继续兼容。
+
+完整的 DTS 放行流程见 [4.5](#45-临时放行-dts全量同步窗口)。
 
 ### 4.3 临时完全开放（应急）
 
@@ -194,6 +198,75 @@ iptables -L DOCKER-USER -n -v --line-numbers
 ```
 
 `-v` 输出里的 `pkts` 列是命中数，可确认 DROP 是否在生效。
+
+### 4.5 临时放行 DTS（全量同步窗口）
+
+切流重同步时，DTS 需要从公网连到 `38.150.116.213:15432`。当前端口发布在 `127.0.0.1`（见 4.4），
+需要临时改为 `0.0.0.0` 并用白名单限制来源。
+
+**步骤 1：获取 DTS 来源 IP**
+
+阿里云 DTS 控制台 → 配置任务（配置目标库信息）页面会列出「需要加入白名单的 IP」；或任务详情中的
+「DTS 服务器 IP」。通常是一组网段，全部加入。
+
+**步骤 2：临时改为公网发布**
+
+```bash
+cd /opt/sub2api-infra
+cp docker-compose.yml docker-compose.yml.bak-$(date +%Y%m%d-%H%M)
+sed -i 's|127.0.0.1:15432:5432|0.0.0.0:15432:5432|' docker-compose.yml
+docker compose up -d postgres
+ss -lntp | grep 15432      # 应显示 0.0.0.0:15432
+```
+
+容器重建只影响发布方式，数据卷不受影响；同步期间业务应用保持停止，不会有写入。
+
+**步骤 3：配置白名单并应用**
+
+```bash
+# 脚本升级为多 IP 版本（仓库：deploy/new_server/pg-whitelist.sh）
+install -m 755 /path/to/pg-whitelist.sh /usr/local/sbin/pg-whitelist
+
+cat > /etc/pg-whitelist.conf <<'EOF'
+# DTS 来源网段 + 管理员出口 IP
+ALLOW_IPS="<DTS-IP-1> <DTS-IP-2> <管理员公网IP>"
+EOF
+
+systemctl restart pg-whitelist
+iptables -S DOCKER-USER
+```
+
+期望看到：每个白名单来源一条 `-s <ip> ... -j RETURN`，最后一条无 `-s` 的 `-j DROP`。
+
+**步骤 4：验证连通**
+
+```bash
+# 旧服务器或任意白名单客户端
+nc -z -w 3 38.150.116.213 15432 && echo OK
+psql "postgresql://sub2api:<密码>@38.150.116.213:15432/sub2api" -c '\dt'
+```
+
+再在 DTS 控制台点「测试连接」，通过后启动全量同步。
+
+**步骤 5：同步完成后立即收紧**
+
+```bash
+systemctl stop pg-whitelist
+/usr/local/sbin/pg-whitelist clear
+iptables -S DOCKER-USER                 # 15432 相关规则应为空
+
+cd /opt/sub2api-infra
+sed -i 's|0.0.0.0:15432:5432|127.0.0.1:15432:5432|' docker-compose.yml
+docker compose up -d postgres
+ss -lntp | grep 15432                   # 应回到 127.0.0.1
+```
+
+**注意**
+
+- 目标库必须是已存在的空库（DTS 只建表，不建库）；
+- 同步完成后先执行 `reset-sequences.sql`，再启动应用；
+- 窗口期间密码和 SQL 走公网明文，建议窗口结束后轮换 `sub2api` 密码；
+- 不要长期保持 `0.0.0.0` 发布：即使有白名单，多一层暴露面。
 
 ---
 
