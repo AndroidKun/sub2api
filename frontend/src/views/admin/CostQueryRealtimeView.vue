@@ -5,7 +5,7 @@
         <div>
           <h1 class="text-xl font-bold text-gray-900 dark:text-white">费用查询导出</h1>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            按用户邮箱 + 日期区间异步拉取全量 usage，在线分页查看，流式导出 CSV（中文表头）
+            按用户邮箱、日期区间和渠道分组查询费用明细，在线分页查看，流式导出 CSV（中文表头）
           </p>
         </div>
         <div v-if="jobId" class="flex flex-wrap items-center gap-2">
@@ -58,10 +58,25 @@
               v-model:end-date="endDate"
             />
           </div>
+          <div class="w-full sm:w-48">
+            <label for="cqr-query-group" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">渠道分组</label>
+            <select id="cqr-query-group" v-model="queryGroup" class="input w-full" :disabled="busy">
+              <option value="">全部渠道分组</option>
+              <option value="ungrouped">未分组</option>
+              <option v-for="group in groups" :key="group.id" :value="String(group.id)">
+                {{ group.name }}
+              </option>
+            </select>
+          </div>
           <button type="button" class="btn btn-primary" :disabled="busy || !canQuery" @click="onQuery">
             {{ busy ? '查询中…' : '查询' }}
           </button>
         </div>
+        <p v-if="groupsLoading" class="mt-2 text-sm text-gray-500">正在加载渠道分组…</p>
+        <p v-else-if="groupsLoadFailed" class="mt-2 text-sm text-red-500">
+          渠道分组加载失败。
+          <button type="button" class="underline" @click="loadGroups">重试</button>
+        </p>
         <p v-if="formError" class="mt-2 text-sm text-red-500">{{ formError }}</p>
       </div>
 
@@ -135,17 +150,6 @@
                 placeholder="搜索模型 / 密钥 / 账户 / 请求ID / IP…"
                 @keyup.enter="applyFilters"
               />
-              <select
-                v-model="filterGroup"
-                class="input w-40"
-                aria-label="渠道分组"
-                @change="applyFilters"
-              >
-                <option value="">全部渠道分组</option>
-                <option v-for="group in stats.groups" :key="group.id" :value="group.id">
-                  {{ group.id === 'ungrouped' ? '未分组' : group.name || `分组 #${group.id}` }}
-                </option>
-              </select>
               <select v-model.number="pageSize" class="input w-24" @change="page = 1; reloadRows()">
                 <option :value="50">50</option>
                 <option :value="100">100</option>
@@ -197,7 +201,7 @@
             </div>
             <div class="border-t border-gray-200 px-3 py-2 text-xs text-gray-500 dark:border-dark-700">
               {{ stats.email }} · {{ stats.start_date }} ~ {{ stats.end_date }} · 费用优先「用户扣费 actual_cost」
-              <span v-if="filterGroup"> · 上方汇总为全部分组</span>
+              · {{ resultGroupLabel }}
             </div>
           </section>
         </div>
@@ -207,10 +211,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import DateRangePicker from '@/components/common/DateRangePicker.vue'
 import { searchUsers } from '@/api/admin/usage'
+import { getAllIncludingInactive } from '@/api/admin/groups'
 import {
   createJob,
   getJob,
@@ -228,6 +233,11 @@ const appStore = useAppStore()
 const email = ref('')
 const startDate = ref('')
 const endDate = ref('')
+const queryGroup = ref('')
+const groups = ref<{ id: number; name: string }[]>([])
+const groupsLoading = ref(false)
+const groupsLoadFailed = ref(false)
+const resultGroupLabel = ref('')
 const emailSuggestions = ref<{ id: number; email: string }[]>([])
 let emailTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -248,7 +258,6 @@ const rowsTotal = ref(0)
 const rowsLoading = ref(false)
 let rowsRequest = 0
 const filterModel = ref('')
-const filterGroup = ref('')
 const searchQ = ref('')
 const appliedSearchQ = ref('')
 const page = ref(1)
@@ -296,7 +305,6 @@ const pageInfo = computed(() => {
 const hasNext = computed(() => page.value * pageSize.value < rowsTotal.value)
 const detailFilters = computed(() => ({
   model: filterModel.value || undefined,
-  group_id: filterGroup.value || undefined,
   q: appliedSearchQ.value || undefined
 }))
 
@@ -368,17 +376,30 @@ function stopPoll() {
   }
 }
 
+async function loadGroups() {
+  groupsLoading.value = true
+  groupsLoadFailed.value = false
+  try {
+    groups.value = await getAllIncludingInactive()
+  } catch {
+    groupsLoadFailed.value = true
+  } finally {
+    groupsLoading.value = false
+  }
+}
+
 async function onQuery() {
   formError.value = ''
   jobError.value = ''
   shareUrl.value = ''
+  jobId.value = ''
+  jobStatus.value = ''
   stats.value = null
   rows.value = []
   rowsTotal.value = 0
   rowsRequest++
   rowsLoading.value = false
   filterModel.value = ''
-  filterGroup.value = ''
   searchQ.value = ''
   appliedSearchQ.value = ''
   page.value = 1
@@ -390,11 +411,16 @@ async function onQuery() {
   stopPoll()
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai'
+    const groupID = queryGroup.value
+    resultGroupLabel.value = groupID === '' ? '全部渠道分组' : groupID === 'ungrouped'
+      ? '未分组'
+      : groups.value.find(group => String(group.id) === groupID)?.name || `分组 #${groupID}`
     const res = await createJob({
       email: email.value.trim(),
       start: startDate.value,
       end: endDate.value,
-      timezone: tz
+      timezone: tz,
+      group_id: groupID || undefined
     })
     jobId.value = res.job_id
     jobStatus.value = 'pending'
@@ -420,8 +446,8 @@ async function pollJob() {
     jobError.value = j.error || ''
     if (j.status === 'done') {
       stopPoll()
-      busy.value = false
       await loadStatsAndRows()
+      busy.value = false
     } else if (j.status === 'failed') {
       stopPoll()
       busy.value = false
@@ -523,6 +549,8 @@ async function onExport() {
     exporting.value = false
   }
 }
+
+onMounted(loadGroups)
 
 onBeforeUnmount(() => {
   stopPoll()

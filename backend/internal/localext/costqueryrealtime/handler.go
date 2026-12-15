@@ -26,6 +26,7 @@ type createJobReq struct {
 	StartDate string `json:"start"`
 	EndDate   string `json:"end"`
 	Timezone  string `json:"timezone"`
+	GroupID   string `json:"group_id"`
 }
 
 func (h *Handler) CreateJob(c *gin.Context) {
@@ -43,6 +44,11 @@ func (h *Handler) CreateJob(c *gin.Context) {
 	}
 	if email == "" || startDate == "" || endDate == "" {
 		response.BadRequest(c, "email, start, end are required")
+		return
+	}
+	groupID := strings.TrimSpace(req.GroupID)
+	if !validGroupID(groupID) {
+		response.BadRequest(c, "invalid group_id")
 		return
 	}
 
@@ -92,6 +98,7 @@ func (h *Handler) CreateJob(c *gin.Context) {
 		Status:     StatusPending,
 		Email:      gotEmail,
 		UserID:     userID,
+		GroupID:    groupID,
 		StartDate:  startDate,
 		EndDate:    endDate,
 		Timezone:   tz,
@@ -194,16 +201,22 @@ func (h *Handler) GetStats(c *gin.Context) {
 	response.Success(c, result)
 }
 
+func validGroupID(groupID string) bool {
+	if groupID == "" || groupID == "ungrouped" {
+		return true
+	}
+	id, err := strconv.ParseInt(groupID, 10, 64)
+	return err == nil && id > 0
+}
+
 func queryGroupID(c *gin.Context) (string, bool) {
 	if isShareRequest(c) {
 		return "", true
 	}
 	groupID := strings.TrimSpace(c.Query("group_id"))
-	if groupID != "" && groupID != "ungrouped" {
-		if id, err := strconv.ParseInt(groupID, 10, 64); err != nil || id <= 0 {
-			response.BadRequest(c, "invalid group_id")
-			return "", false
-		}
+	if !validGroupID(groupID) {
+		response.BadRequest(c, "invalid group_id")
+		return "", false
 	}
 	return groupID, true
 }

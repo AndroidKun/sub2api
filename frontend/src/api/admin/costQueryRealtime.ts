@@ -62,6 +62,7 @@ export async function createJob(payload: {
   start: string
   end: string
   timezone?: string
+  group_id?: string
 }): Promise<{ job_id: string }> {
   const { data } = await apiClient.post<{ job_id: string }>(
     '/admin/cost-query-realtime/jobs',

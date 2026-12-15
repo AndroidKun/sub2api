@@ -86,9 +86,21 @@ LEFT JOIN users u ON u.id = ul.user_id
 LEFT JOIN api_keys ak ON ak.id = ul.api_key_id
 LEFT JOIN accounts a ON a.id = ul.account_id
 LEFT JOIN groups g ON g.id = ul.group_id
-WHERE ul.user_id = $1 AND ul.created_at >= $2 AND ul.created_at < $3
-ORDER BY ul.id ASC
 `
+
+func usageLogsFilter(job *Job) (string, []any) {
+	where := ` WHERE ul.user_id = $1 AND ul.created_at >= $2 AND ul.created_at < $3`
+	args := []any{job.UserID, job.StartTime, job.EndTime}
+	switch job.GroupID {
+	case "":
+	case "ungrouped":
+		where += ` AND ul.group_id IS NULL`
+	default:
+		where += ` AND ul.group_id = $4`
+		args = append(args, job.GroupID)
+	}
+	return where, args
+}
 
 func findUserIDByEmail(ctx context.Context, db *sql.DB, email string) (int64, string, error) {
 	email = strings.TrimSpace(strings.ToLower(email))
@@ -124,11 +136,9 @@ func (r *Registry) runJob(job *Job) {
 		return
 	}
 
+	where, args := usageLogsFilter(job)
 	var total int64
-	err = pg.QueryRowContext(ctx,
-		`SELECT COUNT(*) FROM usage_logs WHERE user_id = $1 AND created_at >= $2 AND created_at < $3`,
-		job.UserID, job.StartTime, job.EndTime,
-	).Scan(&total)
+	err = pg.QueryRowContext(ctx, `SELECT COUNT(*) FROM usage_logs ul`+where, args...).Scan(&total)
 	if err != nil {
 		job.setProgress(0, nil, StatusFailed, "统计行数失败: "+err.Error())
 		return
@@ -153,7 +163,7 @@ func (r *Registry) runJob(job *Job) {
 		return
 	}
 
-	rows, err := pg.QueryContext(ctx, pgSelectSQL, job.UserID, job.StartTime, job.EndTime)
+	rows, err := pg.QueryContext(ctx, pgSelectSQL+where+` ORDER BY ul.id ASC`, args...)
 	if err != nil {
 		job.setProgress(0, &total, StatusFailed, "查询 usage_logs 失败: "+err.Error())
 		return

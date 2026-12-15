@@ -32,6 +32,7 @@ type Job struct {
 	Status     JobStatus `json:"status"`
 	Email      string    `json:"email"`
 	UserID     int64     `json:"user_id"`
+	GroupID    string    `json:"-"`
 	StartDate  string    `json:"start_date"`
 	EndDate    string    `json:"end_date"`
 	Timezone   string    `json:"timezone"`
