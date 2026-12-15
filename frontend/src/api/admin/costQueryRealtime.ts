@@ -42,6 +42,7 @@ export interface CostQueryStats {
   total_output_tokens: number
   model_count: number
   models: CostQueryModelStat[]
+  groups?: { id: string; name: string }[]
   email: string
   start_date: string
   end_date: string
@@ -83,9 +84,15 @@ export async function getStats(jobId: string): Promise<CostQueryStats> {
   return data
 }
 
+interface CostQueryFilters {
+  model?: string
+  q?: string
+  group_id?: string
+}
+
 export async function getRows(
   jobId: string,
-  params: { offset?: number; limit?: number; model?: string; q?: string; sort?: string; order?: string }
+  params: CostQueryFilters & { offset?: number; limit?: number; sort?: string; order?: string }
 ): Promise<CostQueryRowsResponse> {
   const { data } = await apiClient.get<CostQueryRowsResponse>(
     `/admin/cost-query-realtime/jobs/${jobId}/rows`,
@@ -97,7 +104,7 @@ export async function getRows(
 /** Create one-time ticket then trigger native browser download (streaming, no full buffer). */
 export async function downloadExportStreaming(
   jobId: string,
-  params: { model?: string; q?: string } = {}
+  params: CostQueryFilters = {}
 ): Promise<void> {
   const { data } = await apiClient.post<{ ticket: string; url: string }>(
     `/admin/cost-query-realtime/jobs/${jobId}/export-ticket`,

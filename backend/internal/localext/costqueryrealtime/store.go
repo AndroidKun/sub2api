@@ -113,6 +113,7 @@ type exportTicket struct {
 	JobID     string
 	Model     string
 	Q         string
+	GroupID   string
 	ExpiresAt time.Time
 	CreatedBy int64
 }
@@ -253,7 +254,7 @@ func (r *Registry) get(id string) *Job {
 	return r.jobs[id]
 }
 
-func (r *Registry) createTicket(jobID, model, q string, createdBy int64) string {
+func (r *Registry) createTicket(jobID, model, q, groupID string, createdBy int64) string {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	id := fmt.Sprintf("%d_%s", time.Now().UnixNano(), jobID[:8])
@@ -261,6 +262,7 @@ func (r *Registry) createTicket(jobID, model, q string, createdBy int64) string 
 		JobID:     jobID,
 		Model:     model,
 		Q:         q,
+		GroupID:   groupID,
 		ExpiresAt: time.Now().Add(2 * time.Minute),
 		CreatedBy: createdBy,
 	}

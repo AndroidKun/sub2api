@@ -156,7 +156,7 @@ func (h *Handler) GetStats(c *gin.Context) {
 			"input_tokens": si, "output_tokens": so,
 		})
 	}
-	response.Success(c, gin.H{
+	result := gin.H{
 		"total_calls":         cnt,
 		"total_actual_cost":   sumActual,
 		"total_cost":          sumTotal,
@@ -167,7 +167,45 @@ func (h *Handler) GetStats(c *gin.Context) {
 		"email":               job.Email,
 		"start_date":          job.StartDate,
 		"end_date":            job.EndDate,
-	})
+	}
+	if !isShareRequest(c) {
+		groups, err := db.Query(`SELECT COALESCE(CAST(group_id AS TEXT), 'ungrouped'), COALESCE(MAX(group_name), '')
+			FROM usage GROUP BY group_id ORDER BY group_id IS NULL, MAX(group_name), group_id`)
+		if err != nil {
+			response.Error(c, http.StatusInternalServerError, err.Error())
+			return
+		}
+		defer groups.Close()
+		options := make([]gin.H, 0)
+		for groups.Next() {
+			var id, name string
+			if err := groups.Scan(&id, &name); err != nil {
+				response.Error(c, http.StatusInternalServerError, err.Error())
+				return
+			}
+			options = append(options, gin.H{"id": id, "name": name})
+		}
+		if err := groups.Err(); err != nil {
+			response.Error(c, http.StatusInternalServerError, err.Error())
+			return
+		}
+		result["groups"] = options
+	}
+	response.Success(c, result)
+}
+
+func queryGroupID(c *gin.Context) (string, bool) {
+	if isShareRequest(c) {
+		return "", true
+	}
+	groupID := strings.TrimSpace(c.Query("group_id"))
+	if groupID != "" && groupID != "ungrouped" {
+		if id, err := strconv.ParseInt(groupID, 10, 64); err != nil || id <= 0 {
+			response.BadRequest(c, "invalid group_id")
+			return "", false
+		}
+	}
+	return groupID, true
 }
 
 func (h *Handler) GetRows(c *gin.Context) {
@@ -188,6 +226,10 @@ func (h *Handler) GetRows(c *gin.Context) {
 	}
 	model := c.Query("model")
 	q := c.Query("q")
+	groupID, ok := queryGroupID(c)
+	if !ok {
+		return
+	}
 	sort := c.DefaultQuery("sort", "created_at")
 	order := strings.ToLower(c.DefaultQuery("order", "desc"))
 	if order != "asc" && order != "desc" {
@@ -222,7 +264,7 @@ func (h *Handler) GetRows(c *gin.Context) {
 	}
 	defer db.Close()
 
-	wheresql, args := buildWhereWithSearch(model, q, search)
+	wheresql, args := buildWhereWithSearch(model, q, groupID, search)
 	var total int64
 	if err := db.QueryRow(`SELECT COUNT(*) FROM usage`+wheresql, args...).Scan(&total); err != nil {
 		response.Error(c, http.StatusInternalServerError, err.Error())
@@ -289,7 +331,11 @@ func (h *Handler) CreateExportTicket(c *gin.Context) {
 	}
 	model := c.Query("model")
 	q := c.Query("q")
-	ticket := h.reg.createTicket(job.ID, model, q, uid)
+	groupID, ok := queryGroupID(c)
+	if !ok {
+		return
+	}
+	ticket := h.reg.createTicket(job.ID, model, q, groupID, uid)
 	response.Success(c, gin.H{
 		"ticket": ticket,
 		"url":    fmt.Sprintf("/api/v1/admin/cost-query-realtime/export-download?ticket=%s", ticket),
@@ -320,7 +366,7 @@ func (h *Handler) ExportDownload(c *gin.Context) {
 		response.Error(c, http.StatusConflict, "job not ready")
 		return
 	}
-	streamExportCSV(c, path, tk.Model, tk.Q)
+	streamExportCSV(c, path, tk.Model, tk.Q, tk.GroupID, false)
 }
 
 func (h *Handler) ExportXLSX(c *gin.Context) {
@@ -330,7 +376,11 @@ func (h *Handler) ExportXLSX(c *gin.Context) {
 	if job == nil {
 		return
 	}
-	streamExportCSV(c, job.SQLitePath, c.Query("model"), c.Query("q"))
+	groupID, ok := queryGroupID(c)
+	if !ok {
+		return
+	}
+	streamExportCSV(c, job.SQLitePath, c.Query("model"), c.Query("q"), groupID, false)
 }
 
 func (h *Handler) requireDoneJob(c *gin.Context) *Job {

@@ -17,12 +17,8 @@ var boolCols = map[string]bool{
 	"native_compaction_v2": true, "long_context_billing_applied": true, "cache_ttl_overridden": true,
 }
 
-func buildWhere(model, q string) (string, []any) {
-	return buildWhereWithSearch(model, q, searchCols)
-}
-
-func buildWhereWithSearch(model, q string, cols []string) (string, []any) {
-	where := make([]string, 0, 2)
+func buildWhereWithSearch(model, q, groupID string, cols []string) (string, []any) {
+	where := make([]string, 0, 3)
 	args := make([]any, 0, 8)
 	model = strings.TrimSpace(model)
 	q = strings.TrimSpace(q)
@@ -33,6 +29,12 @@ func buildWhereWithSearch(model, q string, cols []string) (string, []any) {
 			where = append(where, `requested_model = ?`)
 			args = append(args, model)
 		}
+	}
+	if groupID == "ungrouped" {
+		where = append(where, `group_id IS NULL`)
+	} else if groupID != "" {
+		where = append(where, `group_id = ?`)
+		args = append(args, groupID)
 	}
 	if q != "" {
 		like := "%" + q + "%"
@@ -51,11 +53,7 @@ func buildWhereWithSearch(model, q string, cols []string) (string, []any) {
 	return " WHERE " + strings.Join(where, " AND "), args
 }
 
-func streamExportCSV(c *gin.Context, sqlitePath, model, q string) {
-	streamExportCSVFiltered(c, sqlitePath, model, q, false)
-}
-
-func streamExportCSVFiltered(c *gin.Context, sqlitePath, model, q string, forShare bool) {
+func streamExportCSV(c *gin.Context, sqlitePath, model, q, groupID string, forShare bool) {
 	db, err := openJobSQLite(sqlitePath, true)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"code": 500, "message": "打开结果库失败: " + err.Error()})
@@ -69,7 +67,7 @@ func streamExportCSVFiltered(c *gin.Context, sqlitePath, model, q string, forSha
 		search = shareSearchColumns()
 		exportCols = shareExportColumns()
 	}
-	wheresql, args := buildWhereWithSearch(model, q, search)
+	wheresql, args := buildWhereWithSearch(model, q, groupID, search)
 	fname := fmt.Sprintf("cost_query_%s.csv", time.Now().Format("20060102_150405"))
 
 	c.Status(http.StatusOK)

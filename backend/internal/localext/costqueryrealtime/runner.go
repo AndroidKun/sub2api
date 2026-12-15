@@ -234,6 +234,7 @@ func (r *Registry) runJob(job *Job) {
 
 	// indexes + rollups
 	_, _ = sdb.Exec(`CREATE INDEX IF NOT EXISTS idx_usage_model ON usage(requested_model)`)
+	_, _ = sdb.Exec(`CREATE INDEX IF NOT EXISTS idx_usage_group ON usage(group_id)`)
 	_, _ = sdb.Exec(`CREATE INDEX IF NOT EXISTS idx_usage_created ON usage(created_at)`)
 	_, _ = sdb.Exec(`CREATE INDEX IF NOT EXISTS idx_usage_actual ON usage(actual_cost)`)
 	_, _ = sdb.Exec(`DROP TABLE IF EXISTS model_stats`)

@@ -21,7 +21,7 @@
           <button
             type="button"
             class="btn btn-primary"
-            :disabled="jobStatus !== 'done' || exporting"
+            :disabled="jobStatus !== 'done' || rowsLoading || exporting"
             @click="onExport"
           >
             {{ exporting ? '准备下载…' : '导出 Excel/CSV（流式）' }}
@@ -133,8 +133,19 @@
                 type="search"
                 class="input min-w-[200px] flex-1"
                 placeholder="搜索模型 / 密钥 / 账户 / 请求ID / IP…"
-                @keyup.enter="reloadRows"
+                @keyup.enter="applyFilters"
               />
+              <select
+                v-model="filterGroup"
+                class="input w-40"
+                aria-label="渠道分组"
+                @change="applyFilters"
+              >
+                <option value="">全部渠道分组</option>
+                <option v-for="group in stats.groups" :key="group.id" :value="group.id">
+                  {{ group.id === 'ungrouped' ? '未分组' : group.name || `分组 #${group.id}` }}
+                </option>
+              </select>
               <select v-model.number="pageSize" class="input w-24" @change="page = 1; reloadRows()">
                 <option :value="50">50</option>
                 <option :value="100">100</option>
@@ -149,7 +160,7 @@
                 class="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"
               >
                 模型: {{ filterModel }}
-                <button type="button" class="opacity-70 hover:opacity-100" @click="filterModel = ''; reloadRows()">×</button>
+                <button type="button" class="opacity-70 hover:opacity-100" @click="toggleModel(filterModel)">×</button>
               </span>
             </div>
             <div class="min-h-0 flex-1 overflow-auto">
@@ -186,6 +197,7 @@
             </div>
             <div class="border-t border-gray-200 px-3 py-2 text-xs text-gray-500 dark:border-dark-700">
               {{ stats.email }} · {{ stats.start_date }} ~ {{ stats.end_date }} · 费用优先「用户扣费 actual_cost」
+              <span v-if="filterGroup"> · 上方汇总为全部分组</span>
             </div>
           </section>
         </div>
@@ -195,7 +207,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import DateRangePicker from '@/components/common/DateRangePicker.vue'
 import { searchUsers } from '@/api/admin/usage'
@@ -234,8 +246,11 @@ const rows = ref<Record<string, unknown>[]>([])
 const labels = ref<Record<string, string>>({})
 const rowsTotal = ref(0)
 const rowsLoading = ref(false)
+let rowsRequest = 0
 const filterModel = ref('')
+const filterGroup = ref('')
 const searchQ = ref('')
+const appliedSearchQ = ref('')
 const page = ref(1)
 const pageSize = ref(100)
 const sort = ref('created_at')
@@ -279,6 +294,11 @@ const pageInfo = computed(() => {
   return `${from}-${to} / ${total.toLocaleString()}`
 })
 const hasNext = computed(() => page.value * pageSize.value < rowsTotal.value)
+const detailFilters = computed(() => ({
+  model: filterModel.value || undefined,
+  group_id: filterGroup.value || undefined,
+  q: appliedSearchQ.value || undefined
+}))
 
 const statCards = computed(() => {
   const s = stats.value
@@ -354,8 +374,13 @@ async function onQuery() {
   shareUrl.value = ''
   stats.value = null
   rows.value = []
+  rowsTotal.value = 0
+  rowsRequest++
+  rowsLoading.value = false
   filterModel.value = ''
+  filterGroup.value = ''
   searchQ.value = ''
+  appliedSearchQ.value = ''
   page.value = 1
   if (!canQuery.value) {
     formError.value = '请填写邮箱和日期'
@@ -417,31 +442,41 @@ async function loadStatsAndRows() {
 
 async function reloadRows() {
   if (!jobId.value || jobStatus.value !== 'done') return
+  const request = ++rowsRequest
   rowsLoading.value = true
   try {
     const res = await getRows(jobId.value, {
       offset: (page.value - 1) * pageSize.value,
       limit: pageSize.value,
-      model: filterModel.value || undefined,
-      q: searchQ.value.trim() || undefined,
+      ...detailFilters.value,
       sort: sort.value,
       order: order.value
     })
+    if (request !== rowsRequest) return
     rows.value = res.rows
     rowsTotal.value = res.total
     labels.value = res.labels || {}
     if (res.columns?.length) apiColumns.value = res.columns
   } catch (e: any) {
-    appStore.showError(e?.message || '加载明细失败')
+    if (request === rowsRequest) {
+      rows.value = []
+      rowsTotal.value = 0
+      appStore.showError(e?.message || '加载明细失败')
+    }
   } finally {
-    rowsLoading.value = false
+    if (request === rowsRequest) rowsLoading.value = false
   }
+}
+
+function applyFilters() {
+  appliedSearchQ.value = searchQ.value.trim()
+  page.value = 1
+  reloadRows()
 }
 
 function toggleModel(model: string) {
   filterModel.value = filterModel.value === model ? '' : model
-  page.value = 1
-  reloadRows()
+  applyFilters()
 }
 
 function toggleSort(col: string) {
@@ -481,10 +516,7 @@ async function onExport() {
   if (!jobId.value) return
   exporting.value = true
   try {
-    await downloadExportStreaming(jobId.value, {
-      model: filterModel.value || undefined,
-      q: searchQ.value.trim() || undefined
-    })
+    await downloadExportStreaming(jobId.value, detailFilters.value)
   } catch (e: any) {
     appStore.showError(e?.message || '导出失败')
   } finally {
@@ -492,12 +524,9 @@ async function onExport() {
   }
 }
 
-watch(searchQ, () => {
-  // debounce search via enter / model click; optional soft debounce
-})
-
 onBeforeUnmount(() => {
   stopPoll()
+  rowsRequest++
   if (emailTimer) clearTimeout(emailTimer)
 })
 

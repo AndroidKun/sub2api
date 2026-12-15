@@ -117,5 +117,5 @@ func (h *Handler) ShareExport(c *gin.Context) {
 		h.abortShare(c, "job_missing")
 		return
 	}
-	streamExportCSVFiltered(c, path, c.Query("model"), c.Query("q"), true)
+	streamExportCSV(c, path, c.Query("model"), c.Query("q"), "", true)
 }

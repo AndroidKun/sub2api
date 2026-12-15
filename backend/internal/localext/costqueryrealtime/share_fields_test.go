@@ -58,11 +58,11 @@ func TestShareColumnsAndLabelsOmitSecrets(t *testing.T) {
 }
 
 func TestBuildWhereShareDoesNotSearchAccountName(t *testing.T) {
-	sqlShare, _ := buildWhereWithSearch("", "needle", shareSearchColumns())
+	sqlShare, _ := buildWhereWithSearch("", "needle", "", shareSearchColumns())
 	if strings.Contains(sqlShare, "account_name") {
 		t.Fatalf("share search SQL includes account_name: %s", sqlShare)
 	}
-	sqlAdmin, _ := buildWhere("", "needle")
+	sqlAdmin, _ := buildWhereWithSearch("", "needle", "", searchCols)
 	if !strings.Contains(sqlAdmin, "account_name") {
 		t.Fatalf("admin search SQL should still include account_name: %s", sqlAdmin)
 	}
