@@ -1,0 +1,193 @@
+deploy/new_server/sub2api-18090/config.yaml
+  h_9c7af6b86e2ae9 1-27
+deploy/new_server/monitoring/lark-relay/relay.py
+  s_efbd5279251361::t_b64d485a6ae559 1-127
+deploy/new_server/postgres-sequence-reset.md
+  s_efbd5279251361::t_82af1ddedf7866 1-6,10-141
+  s_efbd5279251361::t_08cd9c4813cf87 7-9
+deploy/new_server/monitoring/docker-compose.yml
+  s_efbd5279251361::t_fb86be09e7f65b 65,67-91
+  s_efbd5279251361::t_68f1aed008d0a7 62
+  s_efbd5279251361::t_0450ffcbb1b8d1 1-61,63-64,66,92-109
+deploy/new_server/monitoring/nginx-monitor.conf
+  s_efbd5279251361::t_2224db95194d4f 1-2,7-17,20-21,23-24,51-62
+  s_efbd5279251361::t_eed2dd8b5c989e 3-6,18-19,25-45,48
+  s_efbd5279251361::t_ef1ca8e3ae8527 22,46-47,49-50
+deploy/new_server/nginx/nginx-production-deploy.md
+  s_efbd5279251361::t_3839e27407a7e8 1-46,50,57-237
+  s_efbd5279251361::t_cfd12acde95ea7 47-49,51-56
+deploy/new_server/monitoring/访问Grafana介绍.md
+  s_efbd5279251361::t_4e223606b37729 65-66,68,70-71,73,76,78,81,89,91,93-108,110,112-118,120,126,129,132-134,137-155,157,192,195-200,216-217
+  s_efbd5279251361::t_8e7ca1fad8362d 170-191,202-210
+  s_efbd5279251361::t_90d029feb5620a 12
+  s_efbd5279251361::t_2946872ea16218 29
+  s_efbd5279251361::t_b5f044558d0577 80,82-87
+  s_efbd5279251361::t_4d688d420ac0ed 1-4,7-11,14,26-28,30-64,67,69,72,74-75,77,79,88,90,92,109,111,119,121,125,127-128,130-131,135-136,156,158-169,193-194,201,211-215,218-270
+  s_efbd5279251361::t_32024a410a247c 5-6,13,15-25
+  s_efbd5279251361::t_064ff1fb9f7283 122-124
+deploy/new_server/monitoring/prometheus/rules/infra-alerts.yml
+  s_efbd5279251361::t_3890bf10ec6409 1-194,199-207,209-217
+  s_efbd5279251361::t_2fcf3f776b0459 195-198,208
+deploy/new_server/redis-migration.md
+  s_efbd5279251361::t_59f3184ddce732 1-6,10-158
+  s_efbd5279251361::t_c12dc870978e5b 7-9
+deploy/new_server/monitoring/prometheus/prometheus.yml
+  s_efbd5279251361::t_495070584711f8 1-4,13-31
+  s_efbd5279251361::t_99bf2dada1408b 5-12
+deploy/new_server/nginx/nginx-test-domain.config
+  s_efbd5279251361::t_3de29fa20edfd4 9-10
+  s_efbd5279251361::t_3b9d58beae0ed7 136-143
+  s_efbd5279251361::t_205c06d776a4c7 5,7,13-15
+  s_efbd5279251361::t_2d9450548da7ff 95-100
+  h_9c7af6b86e2ae9 188
+  s_efbd5279251361::t_c0ad1fcbcb8b82 452-453,463-495,498-503,505-509
+  s_efbd5279251361::t_c839ebbb3f7655 207-211
+  s_efbd5279251361::t_7f47e0611a714e 154,163-166,183,187,189-201,203-204
+  s_efbd5279251361::t_d0fb46348cbbd7 246-296
+  s_efbd5279251361::t_e706d00e050a7e 381-383
+  s_efbd5279251361::t_2facb73942c4a8 153,155-162,167-182,184-186,202
+  s_efbd5279251361::t_f5282e3fe91135 1-4,6,8,11-12,16-40,51-94,101-135,144-152,358-380,384-451,454-462,496-497,504,510-554
+  s_efbd5279251361::t_be3e61286c8560 205,216,223
+  s_efbd5279251361::t_3a0fd85b92622e 41-50
+  s_efbd5279251361::t_cf9aaf7dc46b79 222
+  s_efbd5279251361::t_d6ad59dac8936a 206,212-215,217-221,224-245,297-357
+sub2api.iml
+  h_9c7af6b86e2ae9 1-8
+deploy/new_server/nginx/prod-proxy-common.conf
+  s_efbd5279251361::t_8f85b6c9f8dd67 1-12
+deploy/new_server/systemd/nginx-openllm.service
+  s_efbd5279251361::t_a103d320bbb923 7-8,16-17
+  s_efbd5279251361::t_44baa54aea7a3c 1-6,9-15,18-20
+deploy/new_server/sub2api-pay-8080/docker-compose.yml
+  h_9c7af6b86e2ae9 1-11
+deploy/new_server/systemd/sub2api-8080.service
+  s_efbd5279251361::t_a73b53e179a9d3 1-2
+  s_efbd5279251361::t_86a87ee7c52638 3-30
+deploy/new_server/nginx/nginx-production.config
+  s_efbd5279251361::t_79a14eda1cec3f 154-165
+  s_efbd5279251361::t_5bbc789ae52ed1 604-607
+  s_efbd5279251361::t_0421b20644b84d 1-153,166-603,608
+deploy/new_server/ARCHITECTURE.md
+  s_efbd5279251361::t_1499c7e21ea7d5 23-25
+  s_efbd5279251361::t_40eb65fcd0008d 72,75-77
+  s_efbd5279251361::t_9ccac11b05a515 1-22,28-70,79-94,101-115,124-132,134
+  s_efbd5279251361::t_f255513e5383a0 95-97
+  s_efbd5279251361::t_65b5d08575692c 71,73-74,78
+  s_efbd5279251361::t_dbba391d0e3fbc 116-121
+  s_efbd5279251361::t_2f23f225c27194 26-27
+  s_efbd5279251361::t_08ab73b4c80dd7 122-123
+  s_efbd5279251361::t_bcb1d352c1b020 133
+  s_efbd5279251361::t_fc669186884ca8 98-100
+deploy/new_server/reset-sequences.sql
+  s_efbd5279251361::t_0e0d408c2101d5 1-31
+deploy/new_server/monitoring/README.md
+  s_efbd5279251361::t_ebb17ebf91b933 187-291
+  s_efbd5279251361::t_ed495077ac8b21 1-87,91-186
+  s_efbd5279251361::t_3a2408b4d740c4 88-90
+  s_efbd5279251361::t_02a910780ad31c 292-380
+deploy/new_server/sub2api-pay-8080/sub2apipay.DEPLOY.md
+  s_efbd5279251361::t_0257e8668a9162 1-294
+deploy/new_server/monitoring/alertmanager/alertmanager.yml
+  s_efbd5279251361::t_0d23943c2bc248 1-16
+deploy/new_server/nginx/test-proxy-common.conf
+  s_efbd5279251361::t_b9d05cc58fe4fb 1-12
+deploy/new_server/nginx/nginx-test-hosts-extra.conf
+  s_efbd5279251361::t_1e4983f2bb5db4 1-321
+deploy/new_server/sub2api-pay-8080/sub2api-8080-docker.md
+  s_efbd5279251361::t_7eefc99b466bb6 1,3-7,11,13-58,60-68,72-81,83,94-109,114,117,119-128,130,134-136,139,142-146,148-149,151-154,156-159,161-167,169-170,172-175,177-181,183,186-187,189,193,195-199,201,204-232,234-235,237,239-248,252,254-255,257,259,264-265,268-279,281-284
+  s_efbd5279251361::t_7442f70b01457b 2,8-10,12,59,69-71,82,84-93,110-113,115-116,118,129,131-133,137-138,140-141,147,150,155,160,168,171,176,182,184-185,190-192,194,200,202-203,233,236,238,249-251,253,256,258,260-263,266-267,280
+  s_efbd5279251361::t_4b403fae0e07ba 188
+deploy/new_server/sub2api-pay-8080/sub2api-8080-and-pay.DEPLOY.md
+  s_efbd5279251361::t_f0a42d3ff844bf 469
+  s_efbd5279251361::t_16aab5ed96b9e7 313-314
+  s_efbd5279251361::t_9675fffed29a0d 311-312
+  s_efbd5279251361::t_d6d4927723f003 151-154
+  s_efbd5279251361::t_cc53e498656281 1-9,18-150,155-310,315-321,334-338,356-396,399-453,460-468,470-479,481,487-489,570-577
+  s_efbd5279251361::t_5e65eeb9cf90d6 10-17
+  s_efbd5279251361::t_4ce2b23f956f06 322-333
+  s_efbd5279251361::t_4e5ad2b8b32ed7 397-398
+  s_efbd5279251361::t_bc52eabf9055d8 454-459
+  s_efbd5279251361::t_6a520f22410464 480,482-486
+  s_efbd5279251361::t_be193c16ea45b0 490-569
+  s_efbd5279251361::t_7e61b434670a48 339-355
+deploy/new_server/monitoring/.env.example
+  s_efbd5279251361::t_50b90173df4b06 2
+  s_efbd5279251361::t_e8bc0738c77aad 1
+deploy/new_server/README.md
+  s_efbd5279251361::t_956da2fccb91de 3,5-34
+  s_efbd5279251361::t_3569c05ab2449e 267-275
+deploy/new_server/sub2api-18081/config.yaml
+  h_9c7af6b86e2ae9 1-27
+deploy/new_server/monitoring/grafana/provisioning/datasources/prometheus.yml
+  s_efbd5279251361::t_339b5efac10800 1-9
+deploy/new_server/sub2api-18081/sub2api-18081.DEPLOY.md
+  s_efbd5279251361::t_fc705edb0e86a1 6-15
+  s_efbd5279251361::t_f369cc5bbf3352 1-5,16-317
+deploy/new_server/nginx/nginx-ops.md
+  s_efbd5279251361::t_903f421df3f24d 306,308-360
+  s_efbd5279251361::t_6d82043b9ca6c4 1-53,55-158,160-172,174-175,177,179-305,307,361-369
+  s_efbd5279251361::t_0b135ced0a036a 54
+  s_efbd5279251361::t_6d95dfe3e869f1 173,176,178
+  s_efbd5279251361::t_3b6e515b07e07c 159
+deploy/new_server/CUTOVER.md
+  s_efbd5279251361::t_3269208dd8dcfc 70,72-74,86-87,96,109
+  s_efbd5279251361::t_93900b06220073 210-251,253-274,278-353
+  s_efbd5279251361::t_5bc840b546d2b7 120-147
+  s_efbd5279251361::t_c4c3bd7e8c7c73 375-397
+  s_efbd5279251361::t_16c85b54c6faa9 464-465,467
+  s_efbd5279251361::t_56798eff65b22c 111
+  s_efbd5279251361::t_fc928c00fe1402 275-277
+  s_efbd5279251361::t_ae84800a8e1b81 6-13
+  s_efbd5279251361::t_70bf76a3f1bfe7 371-374
+  s_efbd5279251361::t_8dc0e4c9fd654c 413-414,416,418-420
+  s_efbd5279251361::t_af64e42eb9cbf8 154-155
+  s_efbd5279251361::t_37188a97abf32a 1-5,54-58,60-69,71,75-83,85,88-95,97-108,110,112-119,148-152,156-196,198-199,201-209,354-368,398-412,415,417,421-446,450,458-463,466
+  s_efbd5279251361::t_bc62b6a65ab2d6 153
+  s_efbd5279251361::t_7e1d25f65ce720 369-370
+  s_efbd5279251361::t_3de9e03fda2628 447-449,451-457
+  s_efbd5279251361::t_8be7d84ff9f3e5 252
+  s_efbd5279251361::t_9e94381ff49d0e 14-15,19-53
+  s_efbd5279251361::t_98b1e79af49c22 59
+  s_efbd5279251361::t_c9113fcaff7dbc 197,200
+  s_efbd5279251361::t_839db3eae1c2ed 84
+  s_efbd5279251361::t_6e17d14489ba50 16-18
+deploy/new_server/sub2api-infra/postgres/postgres-compose.yml
+  s_5d75b36e4dc431::t_43825f069abf4c 1-2,19,46
+deploy/new_server/sub2api-infra/redis/redis-compose.yml
+  s_5d75b36e4dc431::t_59612f104d0253 1-47
+frontend/package-lock.json
+  s_5d75b36e4dc431::t_09f45d0b07a0f1 1-7481
+deploy/new_server/check-pay-prod.sh
+  h_9c7af6b86e2ae9 1-355
+deploy/new_server/sub2api-18090/sub2api-main-compose.yml
+  h_9c7af6b86e2ae9 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8791018e2956b43268a8d978b853672e62beccb7",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_5d75b36e4dc431": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "78fe3105-3e88-488f-8cfe-02fec30e0882",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    },
+    "s_efbd5279251361": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fefded2-3d42-471c-95b2-1f5faf2c62cb",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
