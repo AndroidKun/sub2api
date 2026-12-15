@@ -1,0 +1,27 @@
+server:
+  host: 0.0.0.0
+  port: 18090
+  mode: release
+database:
+  host: pgm-0iw3wm52d17li9bc.pgsql.japan.rds.aliyuncs.com
+  port: 5432
+  user: root_pg
+  password: ***
+  dbname: sub2api_latest
+  sslmode: disable
+redis:
+  host: 172.25.38.93
+  port: 6380
+  username: ""
+  password: ***
+  db: 0
+  enable_tls: false
+jwt:
+  secret: c663d97837c631fe1354c919bf6ffa2847d3a3ce2e1ba8c0493c3432f8b6290a
+  expire_hour: 24
+default:
+  user_concurrency: 5
+  user_balance: 0
+  api_key_prefix: sk-
+  rate_multiplier: 1
+timezone: Asia/Shanghai

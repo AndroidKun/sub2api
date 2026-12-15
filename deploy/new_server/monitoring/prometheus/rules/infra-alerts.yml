@@ -1,0 +1,217 @@
+groups:
+  # ==========================================================================
+  # 主机基础（node_exporter）
+  # ==========================================================================
+  - name: host
+    interval: 30s
+    rules:
+      - alert: HostDown
+        expr: 'up{job="node"} == 0'
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '服务器 {{ $labels.instance }} 失联'
+          description: 'node_exporter 连续 1 分钟抓取失败，服务器可能宕机或网络中断。'
+
+      - alert: HostCpuHigh
+        expr: '100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 85'
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'CPU 使用率过高（{{ $labels.instance }}）'
+          description: '5 分钟平均 CPU 使用率 {{ printf "%.1f" $value }}%，已持续 10 分钟。'
+
+      - alert: HostMemoryHigh
+        expr: '100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90'
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '内存不足（{{ $labels.instance }}）'
+          description: '可用内存低于 10%（已用 {{ printf "%.1f" $value }}%），持续 10 分钟。'
+
+      - alert: HostDiskLow
+        expr: >-
+          100 * (
+            node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs",device!~"loop.*"}
+            /
+            node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs",device!~"loop.*"}
+          ) < 15
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '磁盘可用空间不足 {{ $labels.mountpoint }}（{{ $labels.instance }}）'
+          description: '仅剩 {{ printf "%.1f" $value }}% 可用，磁盘 {{ $labels.device }}，持续 10 分钟。'
+
+      - alert: HostInodeLow
+        expr: >-
+          100 * (
+            node_filesystem_files_free{fstype!~"tmpfs|overlay|squashfs|ramfs",device!~"loop.*"}
+            /
+            node_filesystem_files{fstype!~"tmpfs|overlay|squashfs|ramfs",device!~"loop.*"}
+          ) < 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'inode 即将耗尽 {{ $labels.mountpoint }}'
+          description: 'inode 可用 {{ printf "%.1f" $value }}%，持续 10 分钟。'
+
+      - alert: HostDiskIOSaturated
+        expr: 'rate(node_disk_io_time_seconds_total{device!~"loop.*|ram.*"}[5m]) > 0.9'
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '磁盘 IO 饱和 {{ $labels.device }}'
+          description: '磁盘利用率 {{ printf "%.1f" $value }}，持续 10 分钟。'
+
+      - alert: HostLoadHigh
+        expr: >-
+          node_load1
+          /
+          count by (instance) (node_cpu_seconds_total{mode="idle"})
+          > 1.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '系统负载过高（{{ $labels.instance }}）'
+          description: '1 分钟负载为核数的 {{ printf "%.2f" $value }} 倍，持续 10 分钟。'
+
+      - alert: HostFileDescriptorsHigh
+        expr: '100 * node_filefd_allocated / node_filefd_maximum > 85'
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '文件句柄使用率过高（{{ $labels.instance }}）'
+          description: '已使用 {{ printf "%.1f" $value }}%，持续 10 分钟。'
+
+  # ==========================================================================
+  # 网络（node_exporter）
+  # ==========================================================================
+  - name: network
+    interval: 30s
+    rules:
+      - alert: NetReceiveDrops
+        expr: >-
+          sum by (instance, device) (
+            rate(node_network_receive_drop_total{device!~"lo|veth.*|docker.*|br-.*"}[5m])
+          ) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '网卡丢包 {{ $labels.device }}（{{ $labels.instance }}）'
+          description: '接收丢包 {{ printf "%.2f" $value }} 个/秒，持续 5 分钟。'
+
+      - alert: NetErrors
+        expr: >-
+          sum by (instance, device) (
+            rate(node_network_receive_errs_total{device!~"lo|veth.*|docker.*|br-.*"}[5m])
+            +
+            rate(node_network_transmit_errs_total{device!~"lo|veth.*|docker.*|br-.*"}[5m])
+          ) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '网卡错误包 {{ $labels.device }}（{{ $labels.instance }}）'
+          description: '收发错误 {{ printf "%.2f" $value }} 个/秒，持续 5 分钟。'
+
+      - alert: NetBandwidthHigh
+        expr: >-
+          (
+            100 * rate(node_network_transmit_bytes_total{device=~"eth0|ens.*"}[5m])
+            / (node_network_speed_bytes{device=~"eth0|ens.*"} > 0)
+          ) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '出带宽接近网卡上限 {{ $labels.device }}'
+          description: '发送带宽占用 {{ printf "%.1f" $value }}%，持续 5 分钟。'
+
+  # ==========================================================================
+  # Nginx（nginx-exporter）
+  # ==========================================================================
+  - name: nginx
+    interval: 30s
+    rules:
+      - alert: NginxDown
+        expr: 'nginx_up == 0'
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Nginx 状态抓取失败'
+          description: 'nginx_exporter 无法读取 stub_status，Nginx 可能已停止。'
+
+      - alert: NginxConnectionsHigh
+        expr: 'nginx_connections_active > 1000'
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Nginx 活跃连接数过高'
+          description: '当前 {{ $value }} 个活跃连接，持续 5 分钟。'
+
+  # ==========================================================================
+  # 容器（cAdvisor）
+  # ==========================================================================
+  - name: containers
+    interval: 30s
+    rules:
+      - alert: ContainerRecentlyStarted
+        expr: >-
+          time() - container_start_time_seconds{name=~"sub2api.*|sub2apipay.*|openllm-shop-c"}
+          < 600
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '容器最近启动/重启：{{ $labels.name }}'
+          description: '容器在 10 分钟内启动过，请确认是否为预期重启。'
+
+      - alert: ContainerMissing
+        expr: >-
+          time() - max by (name) (
+            container_last_seen{name=~"sub2api|sub2api-8080|sub2api-1808[0-9]|sub2api-postgres|sub2api-redis|sub2apipay-app-1|openllm-shop-c"}
+          ) > 120
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: '容器消失：{{ $labels.name }}'
+          description: 'cAdvisor 超过 2 分钟未看到该容器，可能已退出。'
+
+      - alert: ContainerMemoryHigh
+        expr: >-
+          (
+            100
+            * sum by (name) (container_memory_working_set_bytes{name=~".+"})
+            / sum by (name) (container_spec_memory_limit_bytes{name=~".+"})
+            > 90
+          )
+          and on (name) (
+            sum by (name) (container_spec_memory_limit_bytes{name=~".+"}) > 0
+          )
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '容器内存接近上限：{{ $labels.name }}'
+          description: '工作集已用 {{ printf "%.1f" $value }}% 的内存限额，持续 10 分钟。'
+
+      - alert: ContainerCpuHigh
+        expr: '100 * sum by (name) (rate(container_cpu_usage_seconds_total{name=~".+"}[5m])) > 80'
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '容器 CPU 使用过高：{{ $labels.name }}'
+          description: 'CPU 使用 {{ printf "%.1f" $value }}%（单核为 100），持续 10 分钟。'

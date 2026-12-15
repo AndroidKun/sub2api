@@ -1,0 +1,35 @@
+name: sub2api-18090
+
+services:
+  sub2api:
+    image: sub2api:0.2.28
+    container_name: sub2api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "18090"
+      DATA_DIR: /app/data
+      AUTO_SETUP: "true"
+      TZ: Asia/Shanghai
+      DATABASE_HOST: sub2api-postgres
+      DATABASE_PORT: "5432"
+      DATABASE_SSLMODE: disable
+      REDIS_HOST: sub2api-redis
+      REDIS_PORT: "6379"
+    ports:
+      - "127.0.0.1:18090:18090"
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    networks:
+      - sub2api-net
+
+networks:
+  sub2api-net:
+    external: true

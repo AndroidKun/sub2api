@@ -1,8 +1,37 @@
 # 新服务器信息与安全加固记录
 
-> 记录日期：2026-12-09
+> 记录日期：2026-12-09（部署状态更新：2026-12-11）
 > 用途：sub2api 部署宿主机
-> 状态：系统已开通，安全基线加固完成，待部署应用
+> 状态：核心组件已部署并在测试域验证，待生产切流
+
+---
+
+## 0. 当前部署状态与文档索引
+
+组件与关系见 [ARCHITECTURE.md](ARCHITECTURE.md)（简要版）；切流步骤见 [CUTOVER.md](CUTOVER.md)。
+
+| 层级 | 组件 | 状态 |
+|---|---|---|
+| 基础设施 | PostgreSQL 18、Redis 8（`sub2api-net`） | 运行中 |
+| 主应用 | `sub2api`（18090）、`sub2api-18081/82/83`（0.2.28） | healthy |
+| legacy | `sub2api-8080`（Docker，`0.1.104`） | healthy |
+| 支付 | `sub2apipay-app-1`（3001） | 运行中 |
+| 前端 | `openllm-shop-c`（5173） | 运行中（**测试构建**） |
+| 入口 | Nginx（`nginx-openllm.service` → 测试域配置） | 运行中 |
+| 证书 | `test-api` Let's Encrypt | 2027-03-11 到期 |
+
+文档索引：
+
+| 文档 | 内容 |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 已部署组件及关系（简要） |
+| [CUTOVER.md](CUTOVER.md) | 生产切流手册、重启演练、DNS 切换 |
+| [nginx/nginx-ops.md](nginx/nginx-ops.md) | Nginx 运维手册 |
+| [sub2api-18081/sub2api-18081.DEPLOY.md](sub2api-18081/sub2api-18081.DEPLOY.md) | 18081-83 多副本部署 |
+| [sub2api-pay-8080/sub2api-8080-docker.md](sub2api-pay-8080/sub2api-8080-docker.md) | 8080 Docker 部署与运维 |
+| [sub2api-pay-8080/sub2api-8080-and-pay.DEPLOY.md](sub2api-pay-8080/sub2api-8080-and-pay.DEPLOY.md) | pay 与 8080（source 方式/回退） |
+| [postgres-sequence-reset.md](postgres-sequence-reset.md) | DTS 后序列修复 |
+| [redis-migration.md](redis-migration.md) | Redis 迁移记录 |
 
 ---
 
@@ -235,7 +264,12 @@ sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'
 
 ## 6. 待办
 
-- [ ] 部署 sub2api（方式待定：Docker Compose / 二进制 + Nginx/Caddy）
-- [ ] 部署后开放所需端口（80/443 等）并配置反代与 TLS
-- [ ] 建立备份策略
-- [ ] 配置监控（磁盘健康、温度、服务存活）
+- [x] 部署 sub2api 主应用与 18081-83 多副本（Docker）
+- [x] 部署 8080 legacy（Docker）与 sub2apipay
+- [x] Nginx 反向代理、测试域与 TLS（test-api 用 Let's Encrypt）
+- [ ] 重启演练（见 CUTOVER.md 0.5）
+- [ ] 核对 RDS 与 `sub2api` / `sub2api_latest` 数据一致性、确认 DTS 覆盖三个库
+- [ ] 生产 Nginx 配置、`api.openllm.shop` 证书、5173 `BUILD_ENV=prod` 重建
+- [ ] 双库/Redis 最终重同步 → DNS 切换（CUTOVER.md）
+- [ ] 备份策略与监控（磁盘健康、温度、服务存活）
+- [ ] 密钥轮换（迁移期间暴露的值）

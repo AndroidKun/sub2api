@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        DOCKER_IMAGE_PREFIX: ${DOCKER_IMAGE_PREFIX:-}
+    ports:
+      - '${APP_PORT:-3001}:3000'
+    env_file: .env
+    # Use DATABASE_URL from .env (Aliyun RDS). Do not override with local db service.
+    restart: unless-stopped

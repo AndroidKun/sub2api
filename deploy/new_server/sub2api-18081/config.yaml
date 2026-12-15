@@ -1,0 +1,27 @@
+server:
+  host: 0.0.0.0
+  port: 18081
+  mode: release
+database:
+  host: sub2api-postgres
+  port: 5432
+  user: sub2api
+  password: ***
+  dbname: sub2api_latest
+  sslmode: disable
+redis:
+  host: sub2api-redis
+  port: 6379
+  username: ""
+  password: ***
+  db: 0
+  enable_tls: false
+jwt:
+  secret: c663d97837c631fe1354c919bf6ffa2847d3a3ce2e1ba8c0493c3432f8b6290a
+  expire_hour: 24
+default:
+  user_concurrency: 5
+  user_balance: 0
+  api_key_prefix: sk-
+  rate_multiplier: 1
+timezone: Asia/Shanghai

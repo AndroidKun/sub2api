@@ -1,0 +1,30 @@
+# 已废弃（2026-12-11）：8080 已改为 Docker 部署，由 compose 的
+# restart: unless-stopped 接管，本单元不再安装。保留仅供参考/回退研究。
+[Unit]
+Description=sub2api legacy 8080 (source build)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 必须与 source-main.sh 一致：定价文件按相对路径读取 backend/data/model_pricing.json
+WorkingDirectory=/opt/sub2api-pay-8080-source/sub2api/backend
+EnvironmentFile=/opt/sub2api-pay-8080-source/sub2api/deploy/.env
+Environment=DATA_DIR=/opt/sub2api-pay-8080-source/sub2api/deploy/data
+Environment=AUTO_SETUP=true
+Environment=SERVER_HOST=0.0.0.0
+Environment=SERVER_PORT=8080
+Environment=SERVER_MODE=release
+Environment=GIN_MODE=release
+Environment=RUN_MODE=standard
+Environment=TZ=Asia/Shanghai
+Environment=LOG_OUTPUT_TO_STDOUT=true
+Environment=LOG_OUTPUT_TO_FILE=true
+Environment=LOG_OUTPUT_FILE_PATH=/opt/sub2api-pay-8080-source/sub2api/tmp/source-main/sub2api.log
+ExecStart=/opt/sub2api-pay-8080-source/sub2api/backend/bin/server
+Restart=always
+RestartSec=3
+LimitNOFILE=100000
+
+[Install]
+WantedBy=multi-user.target

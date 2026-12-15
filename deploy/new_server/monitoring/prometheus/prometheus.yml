@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['127.0.0.1:9093']
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['127.0.0.1:9090']
+
+  # 宿主网卡收发字节/包、丢包、TCP 连接、CPU/内存/磁盘
+  - job_name: node
+    static_configs:
+      - targets: ['127.0.0.1:9100']
+
+  # Nginx stub_status：active/reading/writing/waiting/accepts/handled/requests
+  - job_name: nginx
+    static_configs:
+      - targets: ['127.0.0.1:9113']
+
+  # 每个容器的独立网络/CPU/内存
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['127.0.0.1:8081']

@@ -1,0 +1,20 @@
+[Unit]
+Description=Nginx (OpenLLM custom config via /etc/nginx/nginx-active.conf)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/run/nginx.pid
+# /etc/nginx/nginx-active.conf 是指向当前生效配置的软链：
+#   测试期 -> /etc/nginx/nginx-test-domain.config
+#   切流后 -> /etc/nginx/nginx-production.config
+ExecStartPre=/usr/sbin/nginx -t -c /etc/nginx/nginx-active.conf
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx-active.conf
+ExecReload=/usr/sbin/nginx -s reload -c /etc/nginx/nginx-active.conf
+ExecStop=/usr/sbin/nginx -s quit -c /etc/nginx/nginx-active.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

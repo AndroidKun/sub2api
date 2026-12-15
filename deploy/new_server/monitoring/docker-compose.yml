@@ -1,0 +1,109 @@
+name: monitoring
+
+# 全部使用 host 网络并显式绑定 127.0.0.1，不暴露到公网；
+# 对外的 Web 入口只有 Nginx（monitor.openllm.shop，basic auth）。
+
+services:
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    network_mode: host
+    pid: host
+    restart: unless-stopped
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/host/root
+      - --collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($|/)
+      - --web.listen-address=127.0.0.1:9100
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/host/root:ro,rslave
+
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:latest
+    container_name: nginx-exporter
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --nginx.scrape-uri=http://127.0.0.1:8090/nginx_status
+      - --web.listen-address=127.0.0.1:9113
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    network_mode: host
+    privileged: true
+    restart: unless-stopped
+    command:
+      - --listen_ip=127.0.0.1
+      - --port=8081
+      - --housekeeping_interval=30s
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    devices:
+      - /dev/kmsg:/dev/kmsg
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.listen-address=127.0.0.1:9090
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - /opt/sub2api-infra/data/monitoring/prometheus:/prometheus
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: alertmanager
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.listen-address=127.0.0.1:9093
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - /opt/sub2api-infra/data/monitoring/alertmanager:/alertmanager
+
+  lark-relay:
+    image: python:3.12-alpine
+    container_name: lark-relay
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - LARK_WEBHOOK_URL=${LARK_WEBHOOK_URL:?set LARK_WEBHOOK_URL in .env}
+      - LARK_RELAY_LISTEN=127.0.0.1:8095
+    volumes:
+      - ./lark-relay/relay.py:/app/relay.py:ro
+    command: ["python", "/app/relay.py"]
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - GF_SERVER_HTTP_ADDR=127.0.0.1
+      - GF_SERVER_HTTP_PORT=3000
+      - GF_SERVER_ROOT_URL=https://monitor.openllm.shop/
+      - GF_SERVER_DOMAIN=monitor.openllm.shop
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - /opt/sub2api-infra/data/monitoring/grafana:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
