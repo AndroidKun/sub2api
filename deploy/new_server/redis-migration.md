@@ -6,6 +6,10 @@
 
 > **当前状态（2026-12-11）**：上一轮 RDB 导入已完成。切流停写后需要按本文档重新导出/导入，
 > 以包含最后一段写入，见 [CUTOVER.md](CUTOVER.md) 第 3 节。
+>
+> **完整演练（2026-12-15）**：切流前按本文档从头演练通过——导出基准 68771 keys → 新机加载
+> 57760（过期 11079）→ `config set appendonly yes` → 重启后 `dbsize 57004`，AOF 正常接管。
+> 窗口内正式导入复用同一流程，只需替换 RDB 文件。演练时顺带设置 `vm.overcommit_memory=1`。
 
 ---
 
@@ -26,7 +30,7 @@ key 数下降属正常：缓存/限流/会话类 key 的 TTL 较短，导出到�
 
 采用**文件级 RDB 导出/导入**，不向公网暴露 Redis。
 
-备选方案（未采用）：临时 `0.0.0.0:6380` + `DOCKER-USER` 来源白名单，供 redis-shake 之类工具实时同步。注意 Docker 发布端口绕过 UFW，白名单必须写在 `DOCKER-USER` 链（做法同 [db-remote-access.md](db-remote-access.md)）。
+备选方案（未采用）：临时 `0.0.0.0:6380` + `DOCKER-USER` 来源白名单，供 redis-shake 之类工具实时同步。注意 Docker 发布端口绕过 UFW，白名单必须写在 `DOCKER-USER` 链（做法同 [sub2api-infra/postgres/db-remote-access.md](sub2api-infra/postgres/db-remote-access.md)）。
 
 ---
 
@@ -156,3 +160,135 @@ docker exec sub2api-redis redis-cli --scan | cut -d: -f1 | sort | uniq -c | sort
 |---|---|
 | `redis-compose.yml` | 目标 Redis 的 compose（仓库记录） |
 | `db-remote-access.md` | DOCKER-USER 白名单 / 临时开放公网的通用做法 |
+
+---
+
+## 10. 实时主从复制（2026-12-16 已验证可用）
+
+切流窗口内免去 RDB 导入，旧机 Redis 作为主库实时同步到新机从库，切流时提升。
+
+```
+旧机 Redis (127.0.0.1:6380, master)
+   ▲ ssh -R 16380（旧机→新机，key /root/.ssh/id_new_server）
+新机 sshd (127.0.0.1:16380)
+   ▲ socat (172.18.0.1:16381 → 127.0.0.1:16380)
+新机 Redis 容器 (172.18.0.1:16381, replica)
+```
+
+### 10.1 建立复制
+
+隧道（旧机）和 socat（新机）均用 **systemd 服务**常驻（2026-12-17 起；此前用 nohup 启的进程
+会随 SSH 会话断开丢失，见 10.5）：
+
+```bash
+# ① 旧机：隧道服务（短脚本包一层，避免 unit 里长行被 heredoc 粘贴断行）
+cat > /usr/local/sbin/redis-repl-tunnel.sh <<'EOF'
+#!/bin/sh
+exec /usr/bin/ssh -N \
+  -R 16380:127.0.0.1:6380 \
+  -o ServerAliveInterval=15 \
+  -o ServerAliveCountMax=3 \
+  -o ExitOnForwardFailure=yes \
+  -i /root/.ssh/id_new_server \
+  ops@38.150.116.213
+EOF
+chmod +x /usr/local/sbin/redis-repl-tunnel.sh
+
+cat > /etc/systemd/system/redis-repl-tunnel.service <<'EOF'
+[Unit]
+Description=Redis replication SSH tunnel to sm99x13-02
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/redis-repl-tunnel.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now redis-repl-tunnel
+
+# ② 新机：socat 服务
+cat > /etc/systemd/system/redis-repl-socat.service <<'EOF'
+[Unit]
+Description=socat bridge for Redis replication tunnel
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP-LISTEN:16381,bind=172.18.0.1,reuseaddr,fork TCP:127.0.0.1:16380
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now redis-repl-socat
+
+# ③ 新机：ufw 放行容器→宿主网桥流量（否则 60s connect 超时循环）
+ufw allow from 172.18.0.0/16 to 172.18.0.1 port 16381 proto tcp
+
+# ④ 新机容器：设置主库认证并开启复制（会先 FLUSH 从库现有数据）
+docker exec sub2api-redis redis-cli CONFIG SET masterauth '<旧机Redis密码>'
+docker exec sub2api-redis redis-cli REPLICAOF 172.18.0.1 16381
+```
+
+### 10.2 验证
+
+```bash
+docker exec sub2api-redis redis-cli INFO replication | grep -E 'role|master_link_status|master_sync_in_progress|slave_repl_offset'
+docker exec sub2api-redis redis-cli DBSIZE
+# 旧机对比
+sudo docker exec -e REDISCLI_AUTH="$REDIS_PW" sub2api-source-redis redis-cli INFO replication | grep -E 'connected_slaves|master_repl_offset'
+```
+
+预期：`role:slave`、`master_link_status:up`、`master_sync_in_progress:0`、`connected_slaves:1`、offset 接近、DBSIZE 接近。
+
+### 10.3 坑
+
+1. **密码来源**：新机 compose 只注入 `REDISCLI_AUTH`，没有 `REDIS_PASSWORD`；`docker inspect` 提不到密码，
+   直接用 `docker exec sub2api-redis redis-cli ...`（REDISCLI_AUTH 自动认证），不要加 `-a`。
+2. **ufw 拦截**：宿主自测 `172.18.0.1:16381` 通，但容器视角超时（`nc` rc=143），
+   日志表现为 `Timeout connecting to the MASTER` 每 61 秒循环——就是 ufw INPUT 链 DROP，第 ③ 步解决。
+3. **REPLICAOF 会清空从库**：执行前确认新机现有数据可丢弃（演练数据无妨）。
+4. 复制期间从库只读（`replica-read-only yes`），业务应用不能启动。
+
+### 10.4 切流时提升
+
+```bash
+# 1) 停旧机应用后，确认 offset 追平（差值为 0 或个位数）
+docker exec sub2api-redis redis-cli INFO replication | grep -E 'master_link_status|slave_repl_offset'
+
+# 2) 提升为主库
+docker exec sub2api-redis redis-cli REPLICAOF NO ONE
+docker exec sub2api-redis redis-cli INFO replication | grep role          # role:master
+docker exec sub2api-redis redis-cli CONFIG SET masterauth ''
+
+# 3) 清理隧道与放行规则
+pkill -f 'socat TCP-LISTEN:16381'
+ufw delete allow from 172.18.0.0/16 to 172.18.0.1 port 16381 proto tcp
+# 旧机：
+pkill -f 'ssh -N -R 16380'
+```
+
+提升后 Redis 数据即为切流时刻最新状态，无需再导 RDB；RDB 导入流程保留作兜底。
+
+### 10.5 事故记录：隧道/socat 进程丢失（2026-12-17）
+
+- **现象**：演练前置检查新机 Redis `master_link_status:down`
+  （`master_link_down_since_seconds:26711`，约 7.4 小时），日志刷 `Connection refused`；
+  旧机 `ssh -N -R` 隧道和新机 socat 进程都已不存在（16380/16381 无监听）。
+- **原因**：两者此前是在 SSH 会话里用 `nohup ... &` 启动的，会话断开/进程被带走后丢失；
+  旧机隧道日志有 `Timeout, server 38.150.116.213 not responding`。
+  另外第一次写 systemd unit 时 ExecStart 长行被 heredoc 粘贴断成两行，
+  systemd 报 `status=255/EXCEPTION`，改用 `/usr/local/sbin/redis-repl-tunnel.sh` 包裹后正常。
+- **处置**：改为 systemd 常驻服务（见 10.1 ① ②，`Restart=always` + `ServerAliveInterval=15`），
+  重启后从库自动重连：`master_link_status:up`、`connected_slaves:1`，
+  offset 追上主库（实测主 4253731493 / 从 4253776013，采样时差），DBSIZE 82221。
+- **教训**：跨机长连接一律用 systemd（或 autossh）常驻，不要依赖终端会话。

@@ -3,6 +3,10 @@
 > 目标：把 `openllm.shop` / `app.openllm.shop` / `pay.openllm.shop` / `api.openllm.shop` / `api-check.openllm.shop`
 > 从东京 ECS（`47.245.54.147`）切到新服务器（`sm99x13-02` / `38.150.116.213`）。
 > 关联文档：[postgres-sequence-reset.md](postgres-sequence-reset.md)、[redis-migration.md](redis-migration.md)、
+> [postgres-logical-replication.md](postgres-logical-replication.md)（官方逻辑复制备选方案）、
+> [postgres-logical-replication-runbook.md](postgres-logical-replication-runbook.md)（逻辑复制操作手册）、
+> [test-domain-dns-drill.md](test-domain-dns-drill.md)（正式切流前的 test 域名独立完整演练）、
+> [database-backup-dr.md](database-backup-dr.md)（切流后数据库灾备与备份方案）、
 > [sub2api-pay-8080/sub2api-8080-and-pay.DEPLOY.md](sub2api-pay-8080/sub2api-8080-and-pay.DEPLOY.md)、
 > [nginx/nginx-ops.md](nginx/nginx-ops.md)、[ARCHITECTURE.md](ARCHITECTURE.md)。
 
@@ -117,23 +121,28 @@ grep -vE '^\s*(#|$)' /opt/sub2api-18090/.env | cut -d= -f1 | sort | uniq -d
 
 备份后将重复键合并为一条（保留生效值），再 `docker compose up -d --force-recreate`。
 
-### 0.5 重启演练（切流前必做）
+### 0.5 重启演练（已决定跳过，改为静态检查）
 
-在维护窗口内重启服务器，确认全部服务自动恢复：
+> 2026-12-15 决定：为缩短切流窗口、避免影响正在进行的 DTS 同步，**不做真实重启演练**，
+> 改为检查 restart 策略与单元启用状态。残余风险：首次真实重启（意外宕机或日后维护）
+> 时可能发现某个组件未自恢复，届时按下面清单补齐。
+
+静态检查：
 
 ```bash
-reboot
+# 所有容器的重启策略（应为 unless-stopped 或 always）
+docker inspect -f '{{.Name}} -> {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
 
-# 回来后
-docker ps --format 'table {{.Names}}\t{{.Status}}'
-systemctl status nginx-openllm --no-pager
-curl -s -o /dev/null -w '8080:  %{http_code}\n' http://127.0.0.1:8080/health
-curl -s -o /dev/null -w '18090: %{http_code}\n' http://127.0.0.1:18090/health
-curl -s -o /dev/null -w 'app:   %{http_code}\n' https://test-app.openllm.shop/
-curl -s -o /dev/null -w 'api:   %{http_code}\n' https://test-api.openllm.shop/v1/models
+# 关键单元是否 enabled
+systemctl is-enabled nginx-openllm pg-whitelist certbot.timer
+
+# compose 中 restart 声明
+grep -rn 'restart:' /opt/sub2api-18090/*.yml /opt/sub2api-1808*/*.yml \
+  /opt/sub2api-8080/*.yml /opt/sub2api-infra/postgres/*.yml \
+  /opt/sub2api-infra/redis/*.yml /opt/sub2api-infra/monitoring/*.yml 2>/dev/null
 ```
 
-必须恢复的组件：
+必须满足的恢复条件（重启后备查）：
 
 | 组件 | 依赖 |
 |---|---|
@@ -141,9 +150,10 @@ curl -s -o /dev/null -w 'api:   %{http_code}\n' https://test-api.openllm.shop/v1
 | `sub2api-8080` | compose `restart: unless-stopped` |
 | `sub2api`（18090）、`sub2api-18081/82/83` | 各 compose 的 restart 策略 |
 | `sub2apipay-app-1`、`openllm-shop-c` | compose restart 策略 |
-| `nginx-openllm.service` | systemd enabled |
+| `nginx-openllm.service`、`pg-whitelist.service`、`certbot.timer` | systemd enabled |
 
-任一组件未自动恢复，先补齐 restart 策略/单元，再重新演练一次。
+注意：业务容器是用 `docker stop` 手工停的，`unless-stopped` 语义下重启后**保持停止**，
+这是切流窗口期望的行为；PG/Redis/监控会随 Docker 自动恢复。
 
 ---
 
@@ -151,13 +161,20 @@ curl -s -o /dev/null -w 'api:   %{http_code}\n' https://test-api.openllm.shop/v1
 
 - 测试域全链路验证通过（5173 / 8080 legacy / pay / api / 机器人 / 充值，渠道代理需登录属正常）；
 - 新服务器三副本 `18081-18083`、`18090`、`8080`（Docker）、`pay`、`5173` 全部 healthy；
-- **已确认 DTS 覆盖 `sub2api`、`sub2api_latest`、`sub2apipay` 三个库，同步结构与数据（含视图）**；
-  `sub2api` 与 `sub2api_latest` 是两个不同的用户群体，不做合并或一致性比对；DTS 不带序列当前值，切流后仍按第 3 节重置序列；
+- **三库同步已切换为 PostgreSQL 官方逻辑复制**（2026-12-16，见 [postgres-logical-replication.md](postgres-logical-replication.md)）：
+  三个库各一个 publication + subscription，`copy_data = true` 完成全量并持续增量；
+  结构由源端 `pg_dump --schema-only` 铺底（62 / 123 / 10 张表），逻辑复制**不同步序列**，切流后仍按第 3 节重置；
+  `sub2api` 与 `sub2api_latest` 是两个不同的用户群体，不做合并或一致性比对；
 - 生产 Nginx 配置（见第 6 节）已 `nginx -t` 通过；
 - 已备份新服务器 PG 三库与 Redis；
 - Cloudflare 各记录 TTL 提前调至 300s（至少提前 1 小时）。
 
-## 2. 数据库重建与全量+增量同步
+## 2. 数据库同步（主方案：PG 官方逻辑复制）
+
+> 2026-12-16 起，三库同步从 DTS 切换为 PostgreSQL 内置逻辑复制。原因：DTS 在 ~158ms RTT 下
+> 增量只有 ~25 行/秒（源端 ~110 行/秒），永远追不上，且全量窗口内的增量重放会撞主键。
+> 设计见 [postgres-logical-replication.md](postgres-logical-replication.md)，
+> 操作/监控见 [postgres-logical-replication-runbook.md](postgres-logical-replication-runbook.md)。
 
 目标库（本地 PG `127.0.0.1:15432`）：
 
@@ -167,26 +184,21 @@ curl -s -o /dev/null -w 'api:   %{http_code}\n' https://test-api.openllm.shop/v1
 | `sub2api_latest` | 18090 / 18081-18083 / monitor target |
 | `sub2apipay` | sub2apipay |
 
-步骤：
+要点：
 
-1. 停新服务器应用，避免重建库期间有连接：
-   ```bash
-   systemctl stop sub2api-8080
-   docker compose -p sub2apipay stop
-   for p in 18081 18082 18083; do docker compose -p sub2api-$p -f /opt/sub2api-$p/docker-compose.yml stop; done
-   cd /opt/sub2api-18090 && docker compose stop
-   ```
-2. 删除并重建三库（`DROP DATABASE ... WITH (FORCE)`），owner 保持 `sub2api`；
-3. 临时开放 PG 给 DTS：仅放行 DTS/旧服务器出口 IP（`docker-compose` 发布的端口绕过 UFW，规则写 `DOCKER-USER` 链），格式参考 [redis-migration.md](redis-migration.md) 的备选方案；
-4. 在阿里云 DTS 启动**全量同步**（三库）；全量完成后保持**增量同步**；
-5. 全量+增量期间不要在新服务器启动任何会写入的应用。
+1. 结构以源端为准：`pg_dump --schema-only` 导入，表数应为 62 / 123 / 10；目标表在订阅建立前必须为空；
+2. 每库一个 publication + subscription（`copy_data = true`），全量与增量由内核衔接；
+3. 迁移期目标端 `synchronous_commit = off`，切流启动应用前恢复 `on`；
+4. 全量完成判定：`pg_stat_progress_copy` 无行、`pg_subscription_rel` 全部 `r`、源端临时槽消失、主槽 lag 字节级；
+5. 同步期间不要在新服务器启动任何会写入的应用；
+6. DTS 旧任务保留作回退，确认逻辑复制健康并全量完成后删除。
 
 ## 3. 停写窗口与数据收尾
 
-1. 发布维护公告，确认所有 DTS 任务延迟为 0；
-2. 停止旧服务器写入：18081-18083、18090、8080、pay、5173；
-3. 确认 DTS 再追平（延迟 0、无待同步 binlog）；
-4. 停止 DTS，关闭 15432 的公网放行；
+1. 发布维护公告，确认三个订阅主槽 `lag_bytes` 接近 0（`pg_replication_slots`）；
+2. 停止旧服务器写入：按 9.1 的脚本，B 机先停、A 机后停（Nginx 最后断）；
+3. 等 tail 落库，确认 `confirmed_flush_lsn = pg_current_wal_lsn()`（lag 归零）；
+4. 拆除复制：各库执行 `DROP SUBSCRIPTION <库>_sub`（自动删除源端槽；源端不可达时按 runbook 6.1 处理）；
 5. 校验行数（旧 RDS ↕ 新库）：
    ```bash
    for db in sub2api sub2api_latest sub2apipay; do
@@ -194,20 +206,27 @@ curl -s -o /dev/null -w 'api:   %{http_code}\n' https://test-api.openllm.shop/v1
        "select '$db', (select count(*) from users), (select count(*) from api_keys), (select count(*) from usage_logs);"
    done
    ```
-6. 序列重置（先把 `deploy/new_server/reset-sequences.sql` 拷到服务器 `/root/reset-sequences.sql`，三库分别执行）：
+6. 序列重置（先把 `deploy/new_server/reset-sequences.sql` 拷到服务器 `/root/reset-sequences.sql`，三库分别执行）。
+   **注意 `sub2apipay` 输出 0 条是正常的**：它是 Prisma 项目，主键为 `text`/`varchar`（cuid），
+   库内无序列（`pg_sequences` 为空），只需关注 `sub2api`（46 个候选）与 `sub2api_latest`（87 个候选）的 NOTICE 输出：
    ```bash
    for db in sub2api sub2api_latest sub2apipay; do
      docker exec -i sub2api-postgres psql -U sub2api -d "$db" < /root/reset-sequences.sql
    done
    ```
-   注意：DTS 重建表会丢 `OWNED BY`，以 [postgres-sequence-reset.md](postgres-sequence-reset.md) 的脚本与校验为准；
-7. Redis 最终重导：按 [redis-migration.md](redis-migration.md) 在停写后重新导出/导入（上一轮数据不含切流前最后一段写入）；
-8. 启动新服务器应用（顺序）：18090/18081-83 → 8080（`systemctl start sub2api-8080`）→ pay → 5173；
-9. 本机健康检查（见第 8 节）。
+   注意：逻辑复制不同步序列，这一步不能省；结构由 `pg_dump` 铺底，`OWNED BY` 可能保留，仍以 [postgres-sequence-reset.md](postgres-sequence-reset.md) 的脚本与校验为准；
+7. 恢复持久性参数：`ALTER SYSTEM SET synchronous_commit = on;` + `SELECT pg_reload_conf();`（迁移期是 off）；
+8. Redis 提升主库：`REPLICAOF NO ONE` → 清 masterauth → 停隧道/socat → 删 ufw 放行规则（见 [redis-migration.md](redis-migration.md) 10.4）；RDB 导入流程保留作兜底；
+9. 启动新服务器应用（顺序）：18090/18081-83 → 8080（`cd /opt/sub2api-pay-8080-source/sub2api && docker compose -p sub2api-8080 -f deploy/docker-compose.8080.yml up -d`）→ pay → 5173；
+10. 本机健康检查（见第 8 节）。
 
 ## 4. api.openllm.shop 证书
 
-**现状**：现有 Sectigo 证书 **2026-12-18 到期**；`api-check` 的 LE 证书到 2027-03-03。
+**现状（2026-12-16 更新）**：新 Sectigo 证书（2026-12-14 → **2027-06-03**）已同时安装到
+新机（`/etc/ssl/sub2api/api.openllm.shop/fullchain.pem`）与旧机
+（`/etc/nginx/ssl/api.openllm.shop/api.openllm.shop.pem`），两处均验证 `issuer=Sectigo`、
+`notAfter=Jun 3 2027`，且与私钥公钥 md5 配对一致（`ba72265d...`）；旧机已平滑 reload，
+公网 `/health` 返回 200。`api-check` 的 LE 证书到 2027-03-03。
 `api.openllm.shop` 走 Cloudflare **灰云直连 443**，必须使用公共 CA 证书；橙云域名（openllm/app/pay）由 CF 终止 TLS，不依赖此处证书。
 
 两条路线，二选一（推荐先按 4.1 买/续 Sectigo，LE 作为兜底）：
@@ -447,6 +466,26 @@ curl -sS -m 60 https://api.openllm.shop/v1/messages \
 > **前提变化（2026-12-11 确认）**：旧的两台服务器切流完成后会完全下掉，`openllm_api` 也不再包含远端节点。
 > 因此“DNS 改回旧 IP”只在**旧机尚未关机/仍可启动**时有效。
 
+### 9.1 旧机停止与回滚脚本（2026-12-15 已准备）
+
+**旧机 A（47.245.54.147 / iZ6webw9nymcqx43nwbhbwZ）**
+
+- 脚本：`/root/cutover-stop-old-a.sh`、`/root/cutover-start-old-a.sh`（只 stop 不 rm，保留回滚能力）；
+- Nginx 为手工 `-c /opt/backend/nginx-prod.config -p /opt/backend` 启动，`-s quit|stop` 必须带相同参数；
+- 8080 为手工 nohup 的 Go 二进制（`/opt/sub2api/sub2api/backend/bin/server`，`SERVER_PORT=8080`，无 systemd）；
+  停止前脚本会将其环境变量导出到 `/root/legacy-server.env`（600），回滚时 `source` 后启动；
+- 必须同时停 `sub2api-feishu-report.service`，该服务持续写库；
+- 应用自身日志写入 `LOG_OUTPUT_FILE_PATH=/opt/sub2api/sub2api/tmp/source-main/sub2api.log`；
+- 保留 `sub2api-source-redis`（回滚需要）。
+
+**旧机 B（iZ6weftyf8ay6awu575mv6Z）**
+
+- 脚本：`/root/cutover-stop-old-b.sh`、`/root/cutover-start-old-b.sh`；
+- 只停 `sub2api-18081/18082/18083` 与 `sub2api-account-check.service`；`aigm-*` 为独立业务，不动；
+- aigm 业务随旧机下线需单独决策。
+
+**执行顺序**：B 先停 → A 后停（A 的 Nginx 最后断）→ 等 30–60 秒让异步写入落库 → 确认逻辑复制三槽 lag 归零 → 拆除订阅（`DROP SUBSCRIPTION`）。
+
 - 触发条件：任一核心域 5xx、API 大面积失败、支付不可用、数据写入异常；
 - 切流前必须完成：
   1. 对旧的两台 ECS **制作快照/镜像**，保留至少 7 天；
@@ -459,9 +498,16 @@ curl -sS -m 60 https://api.openllm.shop/v1/messages \
 
 ## 10. 切流后清理
 
-- 关闭 15432 的 DTS 白名单，确认公网不可达；
+- 关闭 15432 公网放行：停 `pg-whitelist`、compose 端口改回 `127.0.0.1:15432:5432`，确认公网不可达；
+  （逻辑复制由新机主动连源端，目标端无需对外；若仍保留 DTS 回退任务，待其删除后再收紧）；
+- 从 `nginx/nginx-production.config` 的 pay server 块删除 `pay.sproutlife.net`（2026-12-15 确认不再使用，
+  该域名当前无 A 记录），删掉 `server_name` 中的该主机名后 `nginx -t` 并 reload；
 - 测试域（`test*`）DNS 记录删除或保留仅内部访问；
 - 删除废弃域名的 Cloudflare 记录：`traderslife` 全系、`molong.shop`、`grok-conversion`、`newapi`、`cpa`、`video.easylife.work`、`drama.easylife.work`；
 - 轮换迁移期间暴露过的密钥：RDS/PG/Redis 密码、admin key、Stripe/Airwallex 密钥、链上私钥、第三方 API key、Lark webhook；
+- **数据库灾备/备份实施（切流完成后）**：按 [database-backup-dr.md](database-backup-dr.md) 落地——
+  对象存储 + pgBackRest WAL 连续归档（`archive_mode=on`、`archive_timeout=60s`）+ 每周 full / 每日 diff
+  + 每日 `pg_dump`（小库）+ Redis RDB + Prometheus 备份告警（BackupLastSuccess / WALArchiveLag）+
+  首次 restore 演练；目标 RPO ≤ 1 分钟、RTO 1–2 小时；
 - 更新本手册与各 DEPLOY 文档的「当前状态」；
 - 观察 72 小时（保留旧机快照至少 7 天）后下线并释放旧的两台服务器。

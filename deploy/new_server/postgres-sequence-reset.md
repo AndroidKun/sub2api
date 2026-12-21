@@ -6,6 +6,9 @@
 
 > **当前状态（2026-12-11）**：序列已在本轮迁移后修复。最终切流重同步会重建表，必须对
 > `sub2api`、`sub2api_latest`、`sub2apipay` 三个库重新执行本脚本，见 [CUTOVER.md](CUTOVER.md) 第 3 节。
+>
+> **补充（2026-12-15）**：`sub2apipay` 为 Prisma 项目，主键是 `text`/`varchar`（cuid），库内无序列，
+> 脚本在该库执行输出 0 条属正常，无需处理。需要核对的是 `sub2api`、`sub2api_latest`。
 
 ---
 
