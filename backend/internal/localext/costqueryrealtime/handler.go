@@ -176,8 +176,13 @@ func (h *Handler) GetStats(c *gin.Context) {
 		"end_date":            job.EndDate,
 	}
 	if !isShareRequest(c) {
-		groups, err := db.Query(`SELECT COALESCE(CAST(group_id AS TEXT), 'ungrouped'), COALESCE(MAX(group_name), '')
-			FROM usage GROUP BY group_id ORDER BY group_id IS NULL, MAX(group_name), group_id`)
+		groups, err := db.Query(`SELECT COALESCE(CAST(group_id AS TEXT), 'ungrouped'), name
+			FROM group_stats ORDER BY group_id IS NULL, name, group_id`)
+		if err != nil {
+			// 兼容升级前已生成的旧任务（结果库没有 group_stats 表）。
+			groups, err = db.Query(`SELECT COALESCE(CAST(group_id AS TEXT), 'ungrouped'), COALESCE(MAX(group_name), '')
+				FROM usage GROUP BY group_id ORDER BY group_id IS NULL, MAX(group_name), group_id`)
+		}
 		if err != nil {
 			response.Error(c, http.StatusInternalServerError, err.Error())
 			return

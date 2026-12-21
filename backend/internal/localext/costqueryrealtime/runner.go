@@ -272,6 +272,16 @@ func (r *Registry) runJob(job *Job) {
 		  COUNT(DISTINCT COALESCE(requested_model, '(空)')) AS model_count
 		FROM usage
 	`)
+	// 预汇总渠道分组选项，避免 GetStats 在百万行结果库上现场 GROUP BY 导致请求超时。
+	_, _ = sdb.Exec(`DROP TABLE IF EXISTS group_stats`)
+	_, _ = sdb.Exec(`
+		CREATE TABLE group_stats AS
+		SELECT
+		  group_id,
+		  COALESCE(MAX(group_name), '') AS name
+		FROM usage
+		GROUP BY group_id
+	`)
 	_ = metaSet(sdb, "columns", columnsJSON())
 	_ = metaSet(sdb, "row_count", fmt.Sprintf("%d", done))
 	_ = metaSet(sdb, "email", job.Email)
