@@ -1,0 +1,489 @@
+backend/internal/service/openai_models_list.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 14,133-135,140-141,146-151,345-361,376-453
+  s_5dc812424db52c::t_f1ccc0f5f4f43f 454
+backend/internal/pkg/apicompat/chatcompletions_responses_bridge_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 231-299
+backend/internal/service/openai_gpt63_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-923
+backend/internal/pkg/openaivideo/turn_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-594
+backend/internal/service/openai_models_list_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 386-529
+backend/Dockerfile
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1
+backend/internal/service/openai_gateway_scheduling.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 537-544,635,639,649-654,666,1001-1004,1008-1009,1011,1049-1057,1067,1252,1255-1256,1280-1286,1289,1294,1299,1302,1307,1532-1533,1571-1572,1781
+backend/internal/service/balance_notify_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 85-91
+frontend/src/views/admin/__tests__/ChannelsView.videoReadBridge.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-171
+backend/internal/config/nonstream_client_disconnect_config_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-46
+backend/internal/pkg/openaivideo/files_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-850
+backend/internal/service/admin_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 742-756
+backend/internal/service/gemini_error_policy_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 10,790-855
+  s_5dc812424db52c::t_6fe75d4667fe91 856-857
+backend/internal/service/openai_oauth_passthrough_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 2880-2954
+backend/internal/service/setting_gateway_runtime.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 341-342,382-386
+backend/internal/server/middleware/request_field_conflict.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 46-51
+backend/internal/service/nonstream_client_disconnect_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-277
+backend/internal/server/middleware/api_key_auth.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 183-186,344-345,361-365
+  s_5dc812424db52c::t_936d073706124a 366-367
+backend/internal/server/middleware/group_model_allowlist.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 44-46,106-111,113
+  s_5dc812424db52c::t_fdb3c053f00e1a 112,114-116
+backend/internal/handler/gateway_nonstream_drain_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-258
+backend/internal/service/openai_gateway_forward.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 17,24-26,32-52,459-462,483-491,603,819-828
+frontend/src/components/keys/UseKeyModal.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1495
+backend/internal/service/openai_gateway_chat_completions_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 921-925,951,997-1042
+  s_5dc812424db52c::t_09397c64bf7eda 1043
+backend/internal/service/gemini_compat_thinking.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 68-69
+backend/internal/service/openai_gateway_cc_pipeline.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 300-301,325-326,332,336,340,359,366,369-407
+backend/internal/service/billing_inflight_reservation.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 46-53,377-384,500-507,518,555-577,598-617,620,625-680,682,758-759
+backend/internal/service/openai_compat_model_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 269-275
+  s_5dc812424db52c::t_db944a1cfabe11 268
+backend/internal/service/upstream_models.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 854,1606-1608,1730
+frontend/src/components/admin/usage/UsageFilters.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 131,221,223
+backend/internal/service/chat_completions_metadata_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 193-232
+backend/internal/pkg/openaivideo/remote_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-806
+backend/internal/service/gemini_messages_compat_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1903,3332-3334,3433-3450,3646-3649,3657,3714-3728,3731-3733,3745-3749
+backend/internal/handler/gemini_mixed_models_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 144-145,148,150-152,370-404
+  s_5dc812424db52c::t_666b269d1a9a37 405
+backend/internal/server/routes/prompt_audit_route_coverage_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 60
+backend/internal/handler/failover_loop.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 206-208,231-249
+  s_5dc812424db52c::t_6b2c07cb6a916b 250
+backend/internal/handler/gateway_handler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 260-263,272,357,615,706,988,1037,1074,1120,1139,1181
+backend/internal/service/codex_video_read_bridge_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-2522
+frontend/src/views/__tests__/KeyUsageView.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 176-214
+frontend/src/components/account/openaiServiceTierBilling.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-23
+backend/internal/pkg/openaivideo/remote.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-1353
+backend/internal/pkg/openaivideo/turn.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-670
+frontend/public/manifest.webmanifest
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-4
+frontend/src/views/admin/ChannelsView.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 373-393,734-735,745,779-784,854,1251-1263,1337-1348,1360
+frontend/src/components/admin/usage/UsageCleanupDialog.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 4,7,10,108-110,124,133-134,139,150,153-157,177-188,313-314,351-368,371,373
+backend/internal/service/gateway_claude_oauth_body.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1253-1255,1257,1259-1268,1272-1282,1285-1286
+backend/internal/service/gemini_messages_compat_service_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 16,858-914
+  s_5dc812424db52c::t_51cecf5c00aecd 915-916
+backend/internal/service/openai_codex_models_service_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 987-1135
+frontend/src/components/account/__tests__/openaiServiceTierBilling.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-35
+backend/internal/handler/gateway_bound_cache_billing_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-137
+backend/internal/handler/openai_video_files.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-206
+backend/internal/service/openai_codex_version_floor_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-32
+backend/internal/repository/scheduler_cache_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 59-97
+backend/internal/service/cline.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 4-6,32-34,92-128
+  s_5dc812424db52c::t_a94edfc5a4ef66 129
+backend/internal/service/service_tier_billing.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 66-69,71
+backend/internal/pkg/openaivideo/files.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-1348
+backend/internal/service/account_test_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 218,221,223,225,329-399,651,665,966-968,970-972,989,2886
+backend/internal/service/openai_ws_v2_passthrough_adapter_effort_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 22,31,35-37
+backend/internal/handler/composite_generic_pool_messages_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 557-592
+backend/internal/pkg/openai/codex_gpt63_astra.json
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-178
+frontend/src/composables/useModelWhitelist.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 15,364
+backend/internal/handler/gemini_v1beta_handler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 584,831
+backend/internal/server/routes/gateway_video_read_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-1818
+backend/internal/service/ratelimit_cn_providers.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 131-132,144,378-383,398
+backend/internal/handler/openai_gateway_handler_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1961-2186
+frontend/src/components/account/__tests__/EditAccountModal.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1816-1869,2133-2134,2166-2167,2175-2202,2211-2298,2535-2673
+frontend/src/components/account/BulkEditAccountModal.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 241-296,1116-1145,1687,1848,1887,1899-1906,2130-2131,2213-2218,2321-2333,2451,2471,2619,2628-2629,2642
+frontend/src/composables/__tests__/useModelWhitelist.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 100,113
+backend/internal/service/gemini_models_endpoints.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 132,143,157-160
+backend/internal/service/openai_ws_v2_passthrough_adapter.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 761-765,1126-1131
+  s_5dc812424db52c::t_c81a4abbd33abc 1132
+backend/internal/handler/composite_platform.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 326-335
+backend/internal/service/openai_ws_forwarder_ingress.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 431-435
+frontend/src/i18n/locales/zh/admin/channels.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 222-226
+backend/internal/pkg/antigravity/schema_cleaner_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 10-31
+backend/internal/pkg/openaivideo/errors.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-183
+backend/internal/service/service_tier_billing_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 122-253
+backend/internal/service/upstream_response_model_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 149-202
+backend/internal/service/openai_gateway_messages.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1303-1312,1315,1336
+backend/internal/service/openai_gateway_messages_pre_content_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 119-179
+.github/workflows/release.yml
+  s_5dc812424db52c::t_dc2ec4687e9fe2 149
+frontend/src/router/index.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 373
+backend/internal/service/openai_codex_transform.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 8,17,74,307-318,322-330,1266-1268,1342-1368,1475-1519
+  s_5dc812424db52c::t_d9745b61c45ec7 1520
+backend/internal/pkg/apicompat/chatcompletions_anthropic_bridge.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 79,327-328,335-339
+  s_5dc812424db52c::t_93ad0a58cab560 340-341
+backend/internal/handler/gateway_compat_effort_policy_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 28-60,64,82-83,90
+backend/internal/handler/gateway_nonstream_drain_messages_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-287
+frontend/src/i18n/locales/zh/misc.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 407
+backend/internal/pkg/apicompat/anthropic_to_responses.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 85,529-534
+frontend/src/components/account/CreateAccountModal.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 3637-3684,3772-3793,4441-4444,5054-5060,5073-5079,5583,5590,5623-5626,6059,6068,6160-6164,6186-6193
+frontend/src/i18n/locales/en/admin/channels.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 222-226
+frontend/src/components/admin/usage/__tests__/UsageCleanupPreview.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-104
+backend/internal/service/billing_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 645-647,1512,1747,2334,2364,2376
+backend/internal/service/openai_codex_model_metadata.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 105,123-124,127,298-310,549-550
+backend/internal/service/balance_notify_transition_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-137
+backend/internal/service/openai_model_alias.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 40-42,175
+backend/internal/service/openai_quota_auto_reset.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 310-319,347,352,355-356,358-361,366,368,371-380,383-386,393-395,400-404,406-414,558-559,570-571
+backend/internal/service/openai_gateway_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 22,65,238-245,256-260,503,512-513,761-762
+  s_5dc812424db52c::t_cc11fb09006006 763
+backend/internal/service/antigravity_gateway_compat_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 593-612
+backend/internal/service/account.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 96-102,119-121,1601-1635,2138-2151
+backend/internal/repository/scheduler_cache.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1577-1582,1649-1652,1733-1736,1766-1767
+backend/internal/service/openai_compat_prompt_cache_key.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 18-19
+frontend/src/i18n/locales/en/admin/accounts.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 688-692,782-793,1139-1141,1144
+backend/internal/service/openai_account_scheduler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1866-1879,2414,2506
+backend/internal/service/openai_quota_auto_reset_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 22-23,37-58,70-87,133-200,295-310,327-339,363,368-370,621-1049
+frontend/index.html
+  s_5dc812424db52c::t_dc2ec4687e9fe2 6
+backend/internal/service/chat_completions_metadata.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 4-7,37-58
+  s_5dc812424db52c::t_c89fb40456c275 59-60
+backend/internal/service/ratelimit_cn_frequency_429_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 21-23,87-132,182
+deploy/Dockerfile
+  s_5dc812424db52c::t_dc2ec4687e9fe2 10
+backend/internal/handler/gateway_inflight_reservation.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 7,101-120
+  s_5dc812424db52c::t_7b5484a4d69ada 121-122
+backend/internal/service/openai_reasoning_effort_policy.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 10-11,524-525,527-530,532-539,545-578,591-593,595,606-644,662-706,711-716
+backend/internal/handler/admin/account_handler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1032-1035,1648-1651,2110
+  s_5dc812424db52c::t_d57ac12026e986 2111-2113
+backend/internal/service/antigravity_gateway_compat.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 316
+backend/internal/server/routes/gateway.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 4,13,55-59,240-241,394-395,669-672,676-679,686,758-765,779-787,928-954
+  s_5dc812424db52c::t_5cb7d289750a38 955
+backend/internal/service/openai_gateway_usage.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 291-302,435,437,627,629,697,707,773,775,869-1046
+  s_5dc812424db52c::t_737563c67191ab 1047
+backend/internal/service/openai_reasoning_effort_candidates_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 46
+frontend/src/views/user/__tests__/KeysView.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 351-395
+  s_5dc812424db52c::t_731b54f6a5a388 350
+backend/internal/service/gateway_usage_billing.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 15,528,532,538,541-547,549-552,555,607-610
+backend/internal/service/openai_reasoning_effort_policy_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 85-113
+backend/internal/service/codex_video_read_bridge.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-1755
+frontend/src/components/account/__tests__/BulkEditAccountModal.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1178-1358
+backend/internal/pkg/antigravity/schema_cleaner.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 5-6,552
+frontend/src/router/__tests__/payment-result-title.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-44
+backend/internal/handler/admin/account_codex_import.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 128-131
+backend/internal/service/openai_compact_fallback.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 74-76,84-100,285-288
+backend/internal/service/openai_gateway_request_body.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1158-1161,1813-1823,1825,1922,1926,1935-1941,1957-1963,2204-2208,2213,2232-2236,2241,2257-2267,2269,2273,2275,2279-2280,2283,2286,2290,2350,2813-2838,3335-3336,3344-3355,3357,3361-3363,3365,3368-3372,3374-3383,3403
+backend/internal/service/account_service_tier_billing_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-579
+backend/internal/pkg/openai/constants_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 66-90
+backend/internal/service/openai_gateway_responses_chat_fallback.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 59-69,111,137-140
+frontend/src/components/admin/usage/UsageTable.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 706-719,723-725
+frontend/src/i18n/locales/en/misc.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 383
+backend/internal/service/openai_legacy_scheduler_decision_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 7,31,93-203
+  s_5dc812424db52c::t_a0babc5817e9b7 204
+backend/internal/service/account_test_service_openai_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 534-567
+backend/internal/service/gateway_compaction_cache_ttl_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 82-111
+backend/internal/service/openai_compact_fallback_platform_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-146
+backend/internal/service/ratelimit_cn_zhipu_quota_reset.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-67
+backend/internal/handler/gateway_models_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 291
+backend/internal/service/openai_gateway_cc_pipeline_idle_timeout_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-158
+backend/internal/service/account_test_service_anthropic_standard_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-255
+backend/internal/service/cn_provider_quota_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 169-172,203,397-421
+  s_5dc812424db52c::t_a4b3ebe855e8ce 422
+backend/internal/service/openai_quota_auto_reset_config.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 17-18,31-32,46-47,62,73-75,90-92,94-108,114-115,132-133
+backend/internal/pkg/apicompat/responses_stream_event_wire.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 38-49,72-76
+backend/internal/pkg/openai/constants.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 28,98-103,187-188,201-202,264-301,362,387,389-391,401-410
+  s_5dc812424db52c::t_24187e953eb9e4 411
+frontend/src/types/index.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1315-1316
+backend/internal/service/openai_bulk_account_settings.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 12-17,21,37-43,158-165,191-204
+  s_5dc812424db52c::t_f86411959f62bb 205
+backend/internal/service/openai_gateway_chat_completions_raw_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1379-1522
+backend/internal/service/openai_ws_additional_tools_ids_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-118
+backend/internal/service/openai_ws_http_bridge.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 555-557,1103-1120
+  s_5dc812424db52c::t_3062ef86114066 1121
+backend/internal/service/openai_gateway_messages_chat_fallback.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 76
+backend/internal/service/openai_codex_models_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 569-570,573-577,579-580,582,590-592,602,1220-1221,1379-1405,1456-1470,2268,2309-2310,2627-2630,2632-2636,2656-2659,2663-2667,2675-2685,2732-2753
+backend/internal/handler/ops_error_logger.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 841-860
+backend/internal/service/gateway_count_tokens.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 69-79
+deploy/config.example.yaml
+  s_5dc812424db52c::t_dc2ec4687e9fe2 334-346,561-566
+backend/internal/service/channel_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 104-106,286,512-525
+  s_5dc812424db52c::t_7a90e2219c4c60 526-528
+backend/internal/handler/gateway_nonstream_drain.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-196
+backend/internal/service/openai_gateway_responses_chat_fallback_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 92-144
+.github/workflows/security-scan.yml
+  s_5dc812424db52c::t_dc2ec4687e9fe2 26
+backend/internal/handler/openai_gateway_handler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 27,657-664,688-694,698-702,743-748,790,806-809,816-827,875-883,1027,1040-1048,1051-1054,1059,1232-1234,1275-1285,3219-3225,3610,3852,3869,3893-3895
+backend/resources/model-pricing/model_prices_and_context_window.json
+  s_5dc812424db52c::t_dc2ec4687e9fe2 119-169
+backend/internal/service/crs_sync_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 651,802-803,814-817,1214-1219
+frontend/src/components/admin/usage/__tests__/UsageTable.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 637-669
+frontend/src/utils/ccswitchImport.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 77-96
+backend/internal/repository/scheduler_cache_unit_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 517-518,537-538
+frontend/src/i18n/locales/zh/admin/accounts.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 817-821,902-913,1252-1254,1257
+frontend/src/components/admin/usage/__tests__/UsageCleanupDialog.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 3,5,8-15,21-22,24-30,37-81
+  s_5dc812424db52c::t_2c9d9ed5faaebc 82
+backend/internal/service/openai_stream_failed_temp_unsched_rule_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-242
+backend/internal/handler/endpoint_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 39-42,116
+backend/internal/handler/endpoint.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 33,117-118,194-203,223
+backend/internal/service/upstream_response_model.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 289-296,304-319
+  s_5dc812424db52c::t_21c7dca1a58452 320-321
+frontend/src/views/KeyUsageView.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 538,564,566,568,577,903,947
+frontend/src/components/account/__tests__/CreateAccountModal.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 538-564,1400-1519
+  s_5dc812424db52c::t_1dcdb229bf698d 1520
+backend/internal/handler/admin/account_handler_service_tier_billing_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-231
+backend/internal/service/openai_gpt56_max_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 19-26,29,38,47,81-89
+backend/internal/service/gateway_forward_as_chat_completions.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 106-108
+frontend/src/views/admin/UsageView.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 173
+backend/go.mod
+  s_5dc812424db52c::t_dc2ec4687e9fe2 3,57,59-62,211-212,214
+DEV_GUIDE.md
+  s_5dc812424db52c::t_dc2ec4687e9fe2 56
+backend/internal/service/gateway_count_tokens_vertex_service_account_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-122
+backend/internal/service/openai_gateway_passthrough.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 262-270,457,484,1984-1991,1995-1996,2000,2012-2043,2045-2048
+backend/internal/service/openai_compat_model.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 10-18,20-26,49,52,146
+backend/internal/handler/gateway_handler_responses.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 12,72-79,164-168,175,463,545,576
+backend/internal/pkg/apicompat/chatcompletions_responses_bridge.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1413-1414,1416,1435-1445,1460,1463-1470,1472,1641-1645,1813-1835,1932-1946,1959,1962,2061-2062,2282-2291,2304-2309,2321-2324
+backend/internal/service/openai_codex_version_sync_service_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 306-308,310,312,494-496
+backend/internal/pkg/apicompat/types.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 773
+backend/internal/service/openai_gateway_record_usage_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 3372-3533
+backend/internal/service/openai_gateway_chat_completions_raw.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 7,117-125,128-134,347-355,392,417-441,444-461,481-482
+backend/internal/service/model_rate_limit.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 175-182
+backend/internal/handler/failover_loop_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 549-622
+.github/workflows/backend-ci.yml
+  s_5dc812424db52c::t_dc2ec4687e9fe2 38,78
+backend/internal/repository/account_repo_upstream_billing_probe_update_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 288-308
+backend/internal/service/admin_account.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 325-328,361-363,429-490,501-505,582-585,657,716-719,728,948-960,1098-1100,1118-1122,1124-1131,1139-1152,1154,1172-1178,1456-1458,1592-1594,1640,1646-1652,1678-1680
+backend/internal/pkg/openaivideo/errors_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-63
+backend/internal/service/pricing_service.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1742-1747
+backend/internal/service/crs_sync_service_tier_billing_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-135
+backend/internal/service/openai_compact_fallback_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 68
+backend/internal/handler/gateway_count_tokens_vertex_service_account_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-49
+backend/internal/middleware/rate_limiter_integration_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 19,21,98-101
+backend/internal/service/antigravity_gemini_thinking_variant_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 219-285
+backend/internal/handler/ops_capture_writer_nil_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 205-252
+backend/internal/service/nonstream_client_disconnect.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-70
+frontend/src/views/user/KeysView.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1411-1413,1417-1421,1423,1425-1431,2049
+backend/internal/service/openai_gateway_chat_completions.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 355-367
+backend/internal/service/upstream_models_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1335-1424
+backend/internal/service/antigravity_gemini_thinking_variant.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 24-29,46,48-58,61
+backend/internal/service/openai_codex_transform_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1980-2053
+backend/internal/pkg/apicompat/chatcompletions_anthropic_bridge_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 332-387
+backend/internal/service/openai_capacity_shed_model_rule_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 16,19,121-208
+  s_5dc812424db52c::t_51f1fd390f6d55 209-210
+backend/internal/service/account_stats_pricing.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 309-422
+backend/internal/service/cn_provider_zhipu_team_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-206
+backend/internal/config/config.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1121-1123,1177-1179,2637,2751,3664-3670
+backend/internal/handler/gateway_handler_chat_completions.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 141-144,151,395,484,515
+backend/cmd/server/VERSION
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1
+backend/internal/repository/account_repo.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 3165-3174,3307-3310,3312-3314,3329-3335
+frontend/src/components/account/EditAccountModal.vue
+  s_5dc812424db52c::t_dc2ec4687e9fe2 2181-2240,2670-2717,3036-3045,3054,3059-3068,3077,3685-3688,4309-4310,4313,4387-4393,4412-4413,4534-4582,4956-4957,4973,4986,5021-5039,5390-5392,6015-6032,6639-6643,6689-6705,6726-6749,6868-6880
+  s_5dc812424db52c::t_9e3f66309bb214 6881
+frontend/src/utils/__tests__/ccswitchImport.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 133-182
+backend/internal/handler/openai_gpt63_policy_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 1-74
+Dockerfile
+  s_5dc812424db52c::t_dc2ec4687e9fe2 11
+backend/internal/pkg/openai/instructions_test.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 22
+frontend/src/components/keys/__tests__/UseKeyModal.spec.ts
+  s_5dc812424db52c::t_dc2ec4687e9fe2 726,732,735-736
+backend/internal/handler/admin/openai_oauth_handler.go
+  s_5dc812424db52c::t_dc2ec4687e9fe2 391-394
+backend/go.sum
+  s_5dc812424db52c::t_60f47cc630fac7 579-580,595-596,618-619,633-634,666-667,680-681,692-693,708-709
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d33fff626bcfefc41715951c09e56442fee2ba35",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_5dc812424db52c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f1fc3aa-f9e1-4089-849f-7626d7e31179",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
