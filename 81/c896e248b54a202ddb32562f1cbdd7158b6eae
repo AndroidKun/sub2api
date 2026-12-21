@@ -1,0 +1,26 @@
+backend/internal/localext/costqueryrealtime/handler.go
+  s_baf8745996c38f::t_4e61b3969c6148 179-185
+backend/internal/localext/costqueryrealtime/runner.go
+  s_baf8745996c38f::t_f00123e21c1908 275-284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81c896e248b54a202ddb32562f1cbdd7158b6eae",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_baf8745996c38f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f73288d-82a0-45e3-8671-420c87763d18",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
