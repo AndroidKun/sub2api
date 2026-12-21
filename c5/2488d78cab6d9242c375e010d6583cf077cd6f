@@ -1,0 +1,24 @@
+Dockerfile.localbuild
+  s_5dc812424db52c::t_115486bc75305b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c52488d78cab6d9242c375e010d6583cf077cd6f",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_5dc812424db52c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7f1fc3aa-f9e1-4089-849f-7626d7e31179",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
