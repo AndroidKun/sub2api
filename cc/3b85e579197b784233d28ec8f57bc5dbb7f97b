@@ -1,0 +1,78 @@
+deploy/new_server/postgres-logical-replication.md
+  s_d9e47d27257c52::t_a54f1955ff6492 9
+  s_d9e47d27257c52::t_ac59ad87d2e12b 1-6,10-297
+  s_d9e47d27257c52::t_fe9fe74157ab3b 7-8
+  s_efbd5279251361::t_6947ab6d8fea94 298-303
+deploy/new_server/postgres-logical-replication-runbook.md
+  s_d9e47d27257c52::t_f0e04d7296592f 1-346,348-371
+  s_d9e47d27257c52::t_b21884be9b8ae4 347
+deploy/new_server/CUTOVER.md
+  s_efbd5279251361::t_5a0d2d21ef8da8 220
+  s_efbd5279251361::t_d130faa0b6aaae 469-486,488
+  s_efbd5279251361::t_3f6dfae13d9ad8 209-211
+  s_efbd5279251361::t_cd1682c332fcdd 198-201
+  s_d9e47d27257c52::t_4a0f902b62fa11 6-7
+  s_efbd5279251361::t_f7b8f2f5c936ff 9
+  s_efbd5279251361::t_9d187d33986f12 124,126-130,133-134,136-142,145,153,155-156
+  s_efbd5279251361::t_b30c880bed3927 225-229
+  s_efbd5279251361::t_e01dd4df33d2be 501-502
+  s_efbd5279251361::t_4b5144505789dd 8
+  s_efbd5279251361::t_ae2b5e8cef9d3d 164-167
+  s_efbd5279251361::t_57a3af8c4622b9 487
+  s_efbd5279251361::t_36fcfcbb4fa76b 172-177,187,189-194
+  s_efbd5279251361::t_a8fc7a94d6e61a 503-504
+  s_efbd5279251361::t_abc0a6cf44c0b1 508-511
+  s_efbd5279251361::t_bcdefa5bd3c693 217-219,221
+deploy/new_server/postgres-sequence-reset.md
+  s_efbd5279251361::t_9fcab47b6d2482 9-11
+deploy/new_server/database-backup-dr.md
+  s_efbd5279251361::t_38aed56f71559a 1-192
+deploy/new_server/monitoring/docker-compose.yml
+  s_efbd5279251361::t_4e135ac8e29c96 51-57
+deploy/new_server/test-domain-dns-drill.md
+  s_efbd5279251361::t_ae876981783f0e 149,156
+  s_efbd5279251361::t_28160fffd09c7a 285-302
+  s_efbd5279251361::t_e29f02da82c4d3 1-68,73-148,150-155,157-284
+  s_efbd5279251361::t_a01f57cb9cd7b7 69-72
+deploy/new_server/probe-prod-domains.sh
+  s_efbd5279251361::t_399e3a71bc3924 1-136
+deploy/new_server/redis-migration.md
+  s_efbd5279251361::t_9338423bbae645 281-294
+  s_efbd5279251361::t_f1566780b96906 9-12
+  s_d9e47d27257c52::t_82a18eed8a7bcb 33
+  s_efbd5279251361::t_eb1eaf05a11c76 163-179,183,191,233-280
+  s_efbd5279251361::t_ebd430688ec0db 180-182,184-190,192-232
+deploy/new_server/probe-test-domains.sh
+  s_efbd5279251361::t_8109250b4b3f2e 10
+  s_efbd5279251361::t_b057915f8e603e 67-68,72,74,78,80,83
+  s_efbd5279251361::t_19ee4f1a1f7579 1-9,11-66,69-71,73,75-77,79,81-82,84-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cc3b85e579197b784233d28ec8f57bc5dbb7f97b",
+  "prompts": {},
+  "humans": {
+    "h_9c7af6b86e2ae9": {
+      "author": "Lennon <zekun@sproutlife.net>"
+    }
+  },
+  "sessions": {
+    "s_d9e47d27257c52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee99689c-5b46-4b88-a7ee-ad0373ed8dd0",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    },
+    "s_efbd5279251361": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2fefded2-3d42-471c-95b2-1f5faf2c62cb",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Lennon <zekun@sproutlife.net>"
+    }
+  }
+}
